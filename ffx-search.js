@@ -298,6 +298,8 @@
       'html.ffx-stuck .ffx-hdr .ffx-main__in{padding-top:8px;padding-bottom:8px}' +
       'html.ffx-stuck .ffx-hdr .ffx-logo img{height:40px}' +
       '.ffx-hdr .ffx-sbtn{display:none!important}' +
+      /* desktop: când meniul (ex. RU, cu „Конфигуратор ПК”) strâmtează căutarea, rămâne lupa de 44px și se deschide peste la click */
+      '@media (min-width:961px){.ffx-hdr .ffx-tools{position:relative}.ffx-hdr .ffx-tools .ffx-search{min-width:44px}.ffx-hdr .ffx-tools .ffx-search.ffx-sq{cursor:text}.ffx-hdr .ffx-tools .ffx-search.ffx-sq:focus-within{position:absolute;right:0;top:50%;transform:translateY(-50%);width:320px;z-index:6;box-shadow:0 8px 24px rgba(17,17,17,.12)}}' +
       '@media (max-width:960px){' +
         'html.ffx-stuck .ffx-hdr .ffx-sec,html.ffx-stuck .ffx-hdr .ffx-br,html.ffx-stuck .ffx-hdr a.ffx-cta--m{display:none!important}' +
         'html.ffx-stuck .ffx-hdr .ffx-sbtn{display:flex!important}' +
@@ -332,6 +334,13 @@
       });
       b.addEventListener('focus', lab);
       tools.insertBefore(b, tools.firstChild);
+    }
+    // căutarea strâmtă pe desktop: marcăm .ffx-sq; click pe lupă = cursor în câmp (nu trimite formularul gol)
+    var sf = tools && tools.querySelector('form.ffx-search');
+    if (sf) {
+      var sq = function () { if (!sf.matches(':focus-within')) sf.classList.toggle('ffx-sq', innerWidth > 960 && sf.getBoundingClientRect().width < 120); };
+      sq(); addEventListener('resize', sq); addEventListener('load', sq); setTimeout(sq, 1500);
+      sf.addEventListener('click', function (e) { var i = sf.querySelector('input'); if (i && sf.classList.contains('ffx-sq') && document.activeElement !== i && !i.value.trim()) { e.preventDefault(); i.focus(); } }, true);
     }
     function set(v) {
       if (v === on) return;
