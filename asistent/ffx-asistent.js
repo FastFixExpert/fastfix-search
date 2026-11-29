@@ -1,0 +1,129 @@
+/* FastFix Expert – Consultant AI în configuratorul de PC.
+   Se pune pe pagina /configurator-pc după blocul configuratorului (vezi CITESTE.md):
+     window.FFX_AI={endpoint:'https://ffx-asistent.CONT.workers.dev/chat'}  și apoi acest fișier.
+   Folosește window.ffxPC (API-ul configuratorului) ca să caute piese și să completeze configurația pe ecran.
+   Mod probă (fără server): window.FFX_AI={sample:<funcție>, rules:<text>, tools:[...]} – vezi build-proba.py. */
+(function(){
+if(window.__ffxAI)return;window.__ffxAI=1;
+var CFG=window.FFX_AI||{},H=document.documentElement,MAXU=+CFG.maxTurns||20,PHONE='+373 78 348 348';
+var RU=function(){return /^ru/i.test(H.getAttribute('data-ffx-lang')||H.lang||'')||/[?&]lang=ru/i.test(location.search)};
+var TX={ro:{btn:'Consultant AI',title:'Consultantul FastFix',sub:'Te ajută să alegi piesele și completează configurația pe ecran',
+  hi:'Bună! Spune-mi pentru ce vrei calculatorul și ce buget ai, iar eu îți pun în configurator piesele potrivite. Poți scrie în română sau rusă.',
+  ph:'Scrie întrebarea…',send:'Trimite',think:'Mă gândesc…',tools:{search_parts:'Caut piese…',build_for_budget:'Fac configurația pentru bugetul tău…',set_part:'Pun piesa în configurator…',auto_complete:'Completez configurația…',apply_upgrade:'Pun varianta mai bună…',remove_part:'Scot piesa…',reset_configuration:'Golesc configurația…',get_configuration:'Mă uit la configurația ta…'},
+  chips:['Calculator pentru jocuri până la 15 000 lei','Calculator de birou, buget 8 000 lei','Ce placă video merge cu procesorul ales?','Nou sau second-hand: ce merită?'],
+  note:'Consultant AI: poate greși. Prețul final îl confirmăm la comandă.',err:'Nu am putut răspunde acum. Încearcă din nou peste un minut sau sună-ne la '+PHONE+'.',
+  busy:'Sunt multe întrebări acum. Încearcă din nou peste un minut.',limit:'Am ajuns la limita de mesaje pentru o conversație. Pentru alte întrebări sună-ne la '+PHONE+' sau apasă „Începe din nou”.',
+  wait:'Configuratorul încă se încarcă…',na:'Proba folosește contul tău Claude: deschide pagina în claude.ai și apasă „Permite” când ți se cere.',newc:'Începe din nou',close:'Închide',stop:'Oprește'},
+ ru:{btn:'AI-консультант',title:'Консультант FastFix',sub:'Поможет подобрать детали и сам заполнит конфигуратор',
+  hi:'Здравствуйте! Напишите, для чего нужен компьютер и какой у вас бюджет, а я подберу детали прямо в конфигураторе. Можно писать по-русски или по-румынски.',
+  ph:'Напишите вопрос…',send:'Отправить',think:'Думаю…',tools:{search_parts:'Ищу детали…',build_for_budget:'Собираю конфигурацию под ваш бюджет…',set_part:'Ставлю деталь в конфигуратор…',auto_complete:'Заполняю конфигурацию…',apply_upgrade:'Ставлю более мощный вариант…',remove_part:'Убираю деталь…',reset_configuration:'Очищаю конфигурацию…',get_configuration:'Смотрю вашу конфигурацию…'},
+  chips:['Игровой ПК до 15 000 лей','Офисный ПК за 8 000 лей','Какая видеокарта подойдёт к моему процессору?','Новое или б/у: что выгоднее?'],
+  note:'AI-консультант может ошибаться. Итоговую цену подтвердим при заказе.',err:'Не удалось ответить. Попробуйте через минуту или позвоните нам: '+PHONE+'.',
+  busy:'Сейчас много вопросов. Попробуйте через минуту.',limit:'Достигнут лимит сообщений в одном разговоре. Позвоните нам: '+PHONE+' или нажмите «Начать заново».',
+  wait:'Конфигуратор ещё загружается…',na:'Проба работает через ваш аккаунт Claude: откройте страницу в claude.ai и нажмите «Разрешить», когда спросят.',newc:'Начать заново',close:'Закрыть',stop:'Стоп'}};
+var T=function(k){var o=RU()?TX.ru:TX.ro;return o[k]};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+/* text simplu → HTML sigur: **îngroșat**, liste cu „- ”, rânduri noi */
+function md(s){var L=esc(s).split(/\n/),h='',ul=0;L.forEach(function(l){var m=l.match(/^\s*[-•*]\s+(.*)/);
+ if(m){if(!ul){h+='<ul>';ul=1}h+='<li>'+m[1]+'</li>'}else{if(ul){h+='</ul>';ul=0}if(l.trim())h+='<p>'+l+'</p>'}});if(ul)h+='</ul>';
+ return h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\+373 ?78 ?348 ?348/g,'<a href="tel:+37378348348">$&</a>')}
+
+/* ---------- unelte: rulează în pagină, pe configurator ---------- */
+var RUN={get_configuration:function(){return pc().config()},search_parts:function(a){return pc().find(a)},set_part:function(a){return pc().setPart(a)},
+ remove_part:function(a){return pc().removePart(a)},build_for_budget:function(a){return pc().budget(a)},apply_upgrade:function(a){return pc().applyUpgrade(a)},
+ auto_complete:function(a){return pc().auto(a)},reset_configuration:function(){return pc().reset()}};
+function pc(){if(!window.ffxPC||!ffxPC.isReady())throw new Error('Configuratorul nu s-a încărcat încă.');return ffxPC}
+function runTool(name,input){var f=RUN[name];if(!f)throw new Error('Unealtă necunoscută: '+name);var r=f(input||{});var s=JSON.stringify(r);
+ if(s.length>24000)s=s.slice(0,24000)+'…(tăiat)';return s}
+
+/* ---------- interfață ---------- */
+var css='#ffx-ai{--r:#D0240E;--rd:#B01E0B;--k:#111;--m:#5B5F66;--l:#E6E7EA;--bg:#F5F6F8;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--k)}'+
+'#ffx-ai *{box-sizing:border-box}'+
+'#ffx-ai .fab{position:fixed;right:18px;bottom:18px;z-index:99980;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--r);color:#fff;font:inherit;font-weight:800;font-size:15px;padding:13px 18px 13px 14px;box-shadow:0 8px 24px rgba(208,36,14,.35);cursor:pointer}'+
+'#ffx-ai .fab:hover{background:var(--rd)}#ffx-ai .fab svg{width:22px;height:22px}#ffx-ai .fab i{width:8px;height:8px;border-radius:50%;background:#7CFFA0;box-shadow:0 0 0 0 rgba(124,255,160,.7);animation:ffxp 1.8s infinite}'+
+'@keyframes ffxp{70%{box-shadow:0 0 0 8px rgba(124,255,160,0)}100%{box-shadow:0 0 0 0 rgba(124,255,160,0)}}'+
+'#ffx-ai .box{position:fixed;right:18px;bottom:18px;z-index:99985;width:400px;max-width:calc(100vw - 24px);height:min(640px,calc(100vh - 36px));background:#fff;border:1px solid var(--l);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.2);display:none;flex-direction:column;overflow:hidden}'+
+'#ffx-ai.open .box{display:flex}#ffx-ai.open .fab{display:none}'+
+'#ffx-ai .hd{display:flex;gap:10px;align-items:center;padding:14px 14px 12px;border-bottom:1px solid var(--l)}#ffx-ai .av{width:38px;height:38px;border-radius:50%;background:var(--r);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 38px}#ffx-ai .av svg{width:22px;height:22px}'+
+'#ffx-ai .hd b{display:block;font-size:15.5px}#ffx-ai .hd small{display:block;color:var(--m);font-size:12.5px;line-height:1.3}#ffx-ai .hd .sp{flex:1;min-width:0}'+
+'#ffx-ai .ib{border:0;background:none;color:var(--m);cursor:pointer;padding:6px;border-radius:8px;font:inherit;font-size:12.5px;font-weight:700}#ffx-ai .ib:hover{background:var(--bg);color:var(--k)}#ffx-ai .ib svg{width:20px;height:20px;display:block}'+
+'#ffx-ai .ms{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}'+
+'#ffx-ai .m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45;word-wrap:break-word}#ffx-ai .m p{margin:0 0 6px}#ffx-ai .m p:last-child{margin:0}#ffx-ai .m ul{margin:4px 0 6px;padding-left:18px}#ffx-ai .m li{margin:2px 0}#ffx-ai .m a{color:var(--r);font-weight:700}'+
+'#ffx-ai .m.a{background:#fff;border:1px solid var(--l);align-self:flex-start;border-bottom-left-radius:4px}#ffx-ai .m.u{background:var(--k);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}'+
+'#ffx-ai .m.s{align-self:flex-start;color:var(--m);font-size:13px;background:none;padding:2px 4px;display:flex;align-items:center;gap:8px}#ffx-ai .m.s i{width:14px;height:14px;border:2px solid #ccc;border-top-color:var(--r);border-radius:50%;animation:ffxs .8s linear infinite}@keyframes ffxs{to{transform:rotate(360deg)}}'+
+'#ffx-ai .m.e{background:#FDECEA;color:var(--rd);align-self:flex-start}'+
+'#ffx-ai .ch{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;background:var(--bg)}#ffx-ai .ch button{border:1px solid #f3c9c1;background:#fff6f4;color:var(--k);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left}#ffx-ai .ch button:hover{border-color:var(--r)}'+
+'#ffx-ai form{display:flex;gap:8px;padding:10px 12px 4px;border-top:1px solid var(--l);background:#fff}#ffx-ai textarea{flex:1;resize:none;border:1px solid var(--l);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;max-height:120px;min-height:44px;outline:none}#ffx-ai textarea:focus{border-color:var(--r)}'+
+'#ffx-ai .go{border:0;border-radius:12px;background:var(--r);color:#fff;width:46px;flex:0 0 46px;cursor:pointer;display:flex;align-items:center;justify-content:center}#ffx-ai .go:disabled{opacity:.4;cursor:default}#ffx-ai .go svg{width:20px;height:20px}#ffx-ai .go.stop{background:var(--k)}'+
+'#ffx-ai .nt{font-size:11.5px;color:var(--m);text-align:center;padding:2px 12px 10px;background:#fff}'+
+'@media (max-width:640px){#ffx-ai .box{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;height:100dvh;border-radius:0;border:0}#ffx-ai .fab{right:12px;bottom:12px;font-size:14px;padding:12px 16px 12px 12px}}';
+var IC={bot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><rect x="4" y="6" width="16" height="12" rx="4"/><circle cx="9" cy="12" r="1.3" fill="currentColor"/><circle cx="15" cy="12" r="1.3" fill="currentColor"/><path d="M9 18v3M15 18v3"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>'};
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var W=document.createElement('div');W.id='ffx-ai';document.body.appendChild(W);
+
+/* starea conversației: ce vede clientul (V) și ce trimitem la AI (API) */
+var V=[],API=[],busy=false,ctl=null,KEY='ffx_ai_v1';
+try{var sv=JSON.parse(sessionStorage.getItem(KEY)||'null');if(sv&&sv.V){V=sv.V;API=sv.API||[]}}catch(e){}
+function keep(){try{sessionStorage.setItem(KEY,JSON.stringify({V:V,API:API}))}catch(e){}}
+var users=function(){return V.filter(function(m){return m.r=='u'}).length};
+
+function render(){var open=W.classList.contains('open');
+ W.innerHTML='<button class="fab" type="button" data-open>'+IC.bot+'<span>'+esc(T('btn'))+'</span><i></i></button>'+
+ '<div class="box" role="dialog" aria-label="'+esc(T('title'))+'"><div class="hd"><div class="av">'+IC.bot+'</div><div class="sp"><b>'+esc(T('title'))+'</b><small>'+esc(T('sub'))+'</small></div>'+
+ (V.length?'<button class="ib" type="button" data-new>'+esc(T('newc'))+'</button>':'')+'<button class="ib" type="button" data-close aria-label="'+esc(T('close'))+'">'+IC.x+'</button></div>'+
+ '<div class="ms" aria-live="polite"><div class="m a">'+md(T('hi'))+'</div>'+V.map(function(m){return '<div class="m '+m.r+'">'+(m.r=='s'?'<i></i>'+esc(m.t):m.r=='u'?esc(m.t).replace(/\n/g,'<br>'):md(m.t))+'</div>'}).join('')+'</div>'+
+ (!V.length?'<div class="ch">'+T('chips').map(function(c){return '<button type="button" data-chip>'+esc(c)+'</button>'}).join('')+'</div>':'')+
+ '<form><textarea rows="1" maxlength="1000" placeholder="'+esc(T('ph'))+'"></textarea><button class="go'+(busy?' stop':'')+'" type="submit" aria-label="'+esc(busy?T('stop'):T('send'))+'">'+(busy?IC.stop:IC.send)+'</button></form>'+
+ '<div class="nt">'+esc(T('note'))+'</div></div>';
+ if(open)W.classList.add('open');var ms=W.querySelector('.ms');ms.scrollTop=ms.scrollHeight}
+function status(t){var last=V[V.length-1];if(last&&last.r=='s'){last.t=t}else V.push({r:'s',t:t});render()}
+function unstatus(){V=V.filter(function(m){return m.r!='s'})}
+function say(r,t){unstatus();V.push({r:r,t:t});keep();render()}
+
+W.addEventListener('click',function(e){var t=e.target,a;
+ if(t.closest('[data-open]')){W.classList.add('open');render();var ta=W.querySelector('textarea');if(ta&&window.innerWidth>640)ta.focus();return}
+ if(t.closest('[data-close]')){W.classList.remove('open');render();return}
+ if(t.closest('[data-new]')){if(ctl)ctl.abort();V=[];API=[];busy=false;keep();render();return}
+ if(a=t.closest('[data-chip]')){ask(a.textContent);return}});
+W.addEventListener('submit',function(e){e.preventDefault();if(busy){if(ctl)ctl.abort();return}var ta=W.querySelector('textarea');var v=ta.value.trim();if(v)ask(v)});
+W.addEventListener('keydown',function(e){if(e.key=='Enter'&&!e.shiftKey&&e.target.matches('textarea')){e.preventDefault();W.querySelector('form').requestSubmit?W.querySelector('form').requestSubmit():W.querySelector('.go').click()}});
+W.addEventListener('input',function(e){if(e.target.matches('textarea')){e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'}});
+
+function ask(text){if(busy)return;CFG=window.FFX_AI||CFG;text=String(text).slice(0,1000);
+ if(users()>=MAXU){say('e',T('limit'));return}
+ V.push({r:'u',t:text});busy=true;keep();status(T('think'));
+ var done=function(){busy=false;ctl=null;unstatus();keep();render()};
+ var go=function(){(CFG.sample?viaSample(text):viaServer(text)).then(function(ans){if(ans)say('a',ans);done()},function(err){
+  unstatus();if(!(err&&err.code=='cancelled'))V.push({r:'e',t:err&&err.code=='busy'?T('busy'):err&&err.code=='limit'?T('limit'):err&&err.code=='na'?T('na'):T('err')});done()})};
+ if(window.ffxPC&&ffxPC.isReady())go();else{status(T('wait'));(function w(n){if(window.ffxPC&&ffxPC.isReady()){status(T('think'));go()}else if(n>75){unstatus();V.push({r:'e',t:T('err')});done()}else setTimeout(function(){w(n+1)},200)})(0)}}
+
+/* ---------- mod real: serverul nostru (worker) ținе cheia; uneltele rulează aici ---------- */
+function viaServer(text){ctl=new AbortController();var sig=ctl.signal;
+ var first=!API.length,blocks=[{type:'text',text:(first?'[Limba paginii: '+(RU()?'ru':'ro')+']\n':'')+text}];
+ var hist=API.concat([{role:'user',content:blocks}]),rounds=0,said=[];
+ var post=function(){return fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist}),signal:sig})
+  .then(function(r){return r.json().then(function(j){if(!r.ok){throw {code:j.error=='too_many_turns'?'limit':(r.status==429?'busy':'err')}}return j})})};
+ var step=function(){return post().then(function(j){var c=j.content||[];hist.push({role:'assistant',content:c});
+  c.forEach(function(b){if(b.type=='text'&&b.text.trim())said.push(b.text.trim())});
+  var uses=c.filter(function(b){return b.type=='tool_use'});
+  if(j.stop_reason=='tool_use'&&uses.length&&rounds++<8){
+   status((T('tools')[uses[uses.length-1].name])||T('think'));
+   var res=uses.map(function(u){try{return {type:'tool_result',tool_use_id:u.id,content:runTool(u.name,u.input)}}catch(e){return {type:'tool_result',tool_use_id:u.id,content:'Error: '+(e&&e.message||e),is_error:true}}});
+   hist.push({role:'user',content:res});return step()}
+  API=hist;return said.join('\n\n')||T('err')})};
+ return step().catch(function(e){if(sig.aborted)throw {code:'cancelled'};throw e})}
+
+/* ---------- mod probă: AI-ul contului claude.ai (capabilitatea „sample”), fără server ---------- */
+function viaSample(text){ctl=new AbortController();
+ var turns=[{role:'user',content:CFG.rules+'\n\n[Limba paginii: '+(RU()?'ru':'ro')+']\n\nÎncepe conversația cu clientul. Primul lui mesaj urmează.'},{role:'assistant',content:'Am înțeles.'}];
+ V.forEach(function(m){if(m.r=='u')turns.push({role:'user',content:m.t});else if(m.r=='a')turns.push({role:'assistant',content:m.t})});
+ turns=turns.reduce(function(o,t){var p=o[o.length-1];if(p&&p.role==t.role)p.content+='\n\n'+t.content;else o.push({role:t.role,content:t.content});return o},[]);
+ var tools=(CFG.tools||[]).map(function(t){return {name:t.name,description:t.description,inputSchema:t.input_schema,execute:function(input){status((T('tools')[t.name])||T('think'));return runTool(t.name,input)}}});
+ return CFG.sample(turns,{tools:tools,signal:ctl.signal}).then(function(r){return r.text},function(e){var c=e&&e.code;if(window.console)console.warn('ffx-ai',e);throw {code:c=='cancelled'?'cancelled':c=='rate_limited'?'busy':/not_granted|unavailable|tools_unavailable/.test(c||'')?'na':'err',raw:e}})}
+
+render();
+window.ffxAI={open:function(q){W.classList.add('open');render();if(q)ask(q)}};
+})();
