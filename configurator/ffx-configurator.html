@@ -13,7 +13,7 @@
 #ffx-pcb .slot.on{border-color:var(--r);box-shadow:0 0 0 1px var(--r)}
 #ffx-pcb .ic{width:52px;height:52px;flex:0 0 52px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden}
 #ffx-pcb .ic{position:relative}#ffx-pcb .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
-#ffx-pcb .ic svg{width:26px;height:26px;stroke:var(--m);fill:none;stroke-width:1.7}#ffx-pcb .ic svg.art{width:40px;height:40px;stroke:none;stroke-width:0}#ffx-pcb .ic{background:#fff;border:1px solid var(--l)}
+#ffx-pcb .ic svg{width:26px;height:26px;stroke:var(--m);fill:none;stroke-width:1.7}#ffx-pcb .ic svg.art{width:40px;height:40px;stroke:none;stroke-width:0}#ffx-pcb .ic{background:#fff;border:1px solid var(--l)}#ffx-pcb .ic.big{width:84px;height:84px;flex-basis:84px}
 #ffx-pcb .st{flex:1;min-width:0}
 #ffx-pcb .sl{font-size:12px;color:var(--m);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
 #ffx-pcb .sn{font-weight:700;font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -201,7 +201,7 @@ function classify0(r){var t=r[1],ch=r[11]||{},sub=ch.Subcategorie||'',tip=r[10]|
   p.c='sto';p.mk=kind+'|'+c2;p.mn=kind+' '+cap2;p.ms=[sub=='HDD'?ch['Turație']||'':''];p.cap=c2;return p}
  if(sub=='Surse'){var w=num(ch.Putere);if(!w||/tfx|sfx/i.test(ch.Format||''))return null;p.c='psu';p.watt=w;var ce=ch.Certificare||'';p.mk=w+'|'+ce;p.mn=w+' W'+(ce?' · '+ce:'');p.ms=[ch.Modularitate||''];return p}
  if(sub=='Carcase'){if(!/^carcas[aă] pc/i.test(t))return null;p.c='cas';p.fm=caseFmts(ch);p.psuin=/cu surs/i.test(ch.Putere||'');var big=p.fm.ATX?'ATX':p.fm['Micro-ATX']?'Micro-ATX':'Mini-ITX';
-  p.mk=(ch.Format||'')+'|'+big+'|'+p.psuin;p.mn=(ch.Format||'Carcasă')+' · '+(RU()?'до ':'până la ')+big;p.ms=[p.psuin?T('psuin'):T('nopsu')];return p}
+  /* carcasele: exact modelele din magazin, cu poză (ION) */p.mk='c|'+p.uid;p.mn=p.t.replace(/^Carcas[aă] PC\s*/i,'').replace(/,?\s*Fără PSU/i,'').replace(/\s*,\s*/g,' · ');p.ms=[(RU()?'до ':'până la ')+big,p.psuin?T('psuin'):T('nopsu')];return p}
  if(sub=='Coolere și ventilatoare'){var aio=/aio|lichid|liquid|loop|\b(LS|LT|LQ|LE|LM)\d{3}/i.test(tip+' '+t)&&!/AG\d|AK\d|Dark Rock|Pure Rock/i.test(t);if(!(/cooler procesor|aio/i.test(tip+' '+t))||/kit|montare|past[aă]/i.test(tip+' '+t))return null;
   var sz=(t.match(/\b(120|240|280|360|420)\s?(mm)?\b(?!\s*mm\s*$)/i)||t.match(/(240|280|360|420)/)||[])[1];p.c='coo';p.aio=aio;
   p.mk=aio?'aio'+(sz||''):'air';p.mn=aio?T('aio')+(sz&&sz!='120'?' '+sz+' mm':''):T('air');p.ms=[];return p}
@@ -241,7 +241,6 @@ var XR=[],EST={};function X(sub,t,est,ch,tip){ch.Subcategorie=sub;XR.push(['x-'+
 [['NVMe','256 GB',500],['NVMe','512 GB',800],['NVMe','1 TB',1300],['NVMe','2 TB',2400],['NVMe','4 TB',4800],['SATA','240 GB',450],['SATA','480 GB',650],['SATA','1 TB',1200]].forEach(function(d){X('SSD','Unitate SSD',d[2],d[0]=='NVMe'?{Format:'M.2 2280','Interfață':'NVMe',Capacitate:d[1]}:{Format:'2.5"','Interfață':'SATA',Capacitate:d[1]})});
 [['1 TB',900],['2 TB',1300],['4 TB',2100]].forEach(function(d){X('HDD','Unitate HDD',d[1],{Format:'3.5"',Capacitate:d[0],'Interfață':'SATA','Turație':'7200 RPM'})});
 [[450,'',550],[500,'80+ Bronze',750],[550,'80+ Bronze',850],[650,'80+ Bronze',1000],[650,'80+ Gold',1300],[750,'80+ Gold',1500],[850,'80+ Gold',1800],[1000,'80+ Gold',2400],[1200,'80+ Platinum',3500]].forEach(function(w){X('Surse','Sursă Alimentare PC',w[2],{Putere:w[0]+' W',Certificare:w[1],Format:'ATX'})});
-[['Mini-Tower','Micro-ATX, Mini-ITX','Fără sursă',700],['Mini-Tower','Micro-ATX, Mini-ITX','Cu sursă',900],['Midi-Tower','ATX, Micro-ATX, Mini-ITX','Fără sursă',900],['Midi-Tower','ATX, Micro-ATX, Mini-ITX','Cu sursă',1200],['Full-Tower','E-ATX, ATX, Micro-ATX, Mini-ITX','Fără sursă',2200],['Mini-ITX','Mini-ITX','Fără sursă',1300]].forEach(function(k){X('Carcase','Carcasă PC',k[3],{Format:k[0],'Placă de bază suportată':k[1],Putere:k[2]})});
 [[240,1300],[280,1700],[360,2000]].forEach(function(a){X('Coolere și ventilatoare','Cooler procesor AIO '+a[0],a[1],{},'Răcire cu lichid (AIO)')});
 X('Coolere și ventilatoare','Cooler procesor',350,{},'Cooler procesor');
 /* ---------- asortiment lărgit (inclusiv platforme vechi, populare second-hand) ---------- */
@@ -367,7 +366,7 @@ function panel(){var c=cur,M=models(c),bad=0,ctx=CATS.filter(function(k){return 
  h+='</div><div class="pl"><div class="why" style="margin:0 0 10px">'+T('order')+'</div>';
  if(!L.length)h+='<div class="emp">'+T('none')+'</div>';
  h+=L.map(function(o){var s=o.s.filter(Boolean).join(' · '),on=sel[c]&&sel[c].mk==o.k;
-  return '<div class="mo'+(o.bad?' bad':'')+'"><div class="mh">'+ic(c)+'<div class="st"><div class="mn">'+esc(o.n)+'</div>'+(s?'<div class="ms">'+esc(s)+'</div>':'')+
+  return '<div class="mo'+(o.bad?' bad':'')+'"><div class="mh">'+(c=='cas'&&o.v[0].img?'<div class="ic big"><img src="'+esc(o.v[0].img)+'" alt="" loading="lazy"></div>':ic(c))+'<div class="st"><div class="mn">'+esc(o.n)+'</div>'+(s?'<div class="ms">'+esc(s)+'</div>':'')+
    (o.bad?'<div class="mr">'+esc(o.bad.join(' · '))+'</div>':'')+(o.v.every(function(p){return p.old})?'<div class="mpr">'+T('shs2')+' '+T('from')+' '+lei(shOf(o.min))+'</div>':'<div class="mpr">'+T('from')+' '+lei(o.min)+' <small>· '+T('shs')+' '+T('from')+' '+lei(shOf(o.min))+'</small></div>')+(o.v.every(function(p){return p.x})?'<div class="ms"><span class="tg">'+T(o.v.every(function(p){return p.old})?'onlysh':'ord')+'</span></div>':'')+'</div>'+
    (o.bad?'':'<button class="btn'+(on?' g':'')+'" data-pk="'+esc(o.v[0].uid)+'">'+(on?'✓ ':'')+T('pick')+'</button>')+'</div></div>'}).join('');
  h+='<div class="own"><div class="mn" style="font-size:15px">'+T('ownq')+'</div><div class="ms">'+T('ownd')+'</div><div class="tools"><input class="own-in" maxlength="80" placeholder="'+T('ownph')+'"><button class="btn" data-own="1">'+T('ownadd')+'</button></div></div>';
