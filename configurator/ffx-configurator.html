@@ -422,7 +422,7 @@ function autoFill(style,redo){if(redo&&LAST){LAST.cats.forEach(function(c){delet
   var o=M[pickIdx(M.length,pct)];if(o)put(c,o.v[0],1)};
  var eco=style=='eco',prem=style=='prem';
  /* piesele scumpe la Economic: second-hand; sursa, SSD, carcasa, răcirea: noi */
- var any=function(c,pct,f){if(sel[c])return;if(eco&&/cpu|mb|ram|gpu/.test(c))shPick(c,pct,f);else newPick(c,pct,f);if(!sel[c]&&f)any(c,pct)};
+ var any=function(c,pct,f){if(sel[c])return;if(eco&&/cpu|mb|ram|gpu/.test(c))shPick(c,pct,f);else newPick(c,pct,f);if(!sel[c]&&f)any(c,pct);if(!sel[c])shPick(c,pct)};
  any('cpu',P1);
  any('mb',prem?.7:.35,function(p){return p.fmt!='Mini-ITX'});
  var rc=prem?[32,64]:eco?[16,16]:[32,32];any('ram',prem?.5:.3,function(p){return p.cap>=rc[0]&&p.cap<=rc[1]});
