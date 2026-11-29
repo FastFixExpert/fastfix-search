@@ -211,7 +211,7 @@ function classify0(r){var t=r[1],ch=r[11]||{},sub=ch.Subcategorie||'',tip=r[10]|
   if(sub=='HDD'){if(!/3\.5/.test(f))return null;kind='HDD'}else if(/2230|2242/.test(f))return null;else kind=/nvme/i.test(i+f)?'SSD NVMe M.2':/m\.2/i.test(f)?'SSD M.2 SATA':'SSD SATA 2.5"';
   p.c='sto';p.mk=kind+'|'+c2;p.mn=kind+' '+cap2;p.ms=[sub=='HDD'?ch['Turație']||'':''];p.cap=c2;return p}
  if(sub=='Surse'){var w=num(ch.Putere);if(!w||/tfx|sfx/i.test(ch.Format||''))return null;p.c='psu';p.watt=w;var ce=ch.Certificare||'';p.mk=w+'|'+ce;p.mn=w+' W'+(ce?' · '+ce:'');p.ms=[ch.Modularitate||''];return p}
- if(sub=='Carcase'){if(!/^carcas[aă] pc/i.test(t))return null;p.c='cas';p.fm=caseFmts(ch);p.psuin=/cu surs/i.test(ch.Putere||'');var big=p.fm.ATX?'ATX':p.fm['Micro-ATX']?'Micro-ATX':'Mini-ITX';
+ if(sub=='Carcase'){if(!/^carcas[aă] pc/i.test(t))return null;p.c='cas';p.fm=caseFmts(ch);p.psuin=/cu surs/i.test(ch.Putere||'')&&!/fără psu|fara psu|fără surs|w\/o psu|without psu|no psu/i.test(t);/* în magazin 4 carcase scrise „Fără PSU” au caracteristica greșită „Cu sursă”: titlul are prioritate */var big=p.fm.ATX?'ATX':p.fm['Micro-ATX']?'Micro-ATX':'Mini-ITX';
   p.mk=(ch.Format||'')+'|'+big+'|'+p.psuin;p.mn=(ch.Format||'Carcasă')+' · '+(RU()?'до ':'până la ')+big;p.ms=[p.psuin?T('psuin'):T('nopsu')];return p}
  if(sub=='Coolere și ventilatoare'){var aio=/aio|lichid|liquid|loop|\b(LS|LT|LQ|LE|LM)\d{3}/i.test(tip+' '+t)&&!/AG\d|AK\d|Dark Rock|Pure Rock/i.test(t);if(!(/cooler procesor|aio/i.test(tip+' '+t))||/kit|montare|past[aă]/i.test(tip+' '+t))return null;
   var sz=(t.match(/\b(120|240|280|360|420)\s?(mm)?\b(?!\s*mm\s*$)/i)||t.match(/(240|280|360|420)/)||[])[1];p.c='coo';p.aio=aio;
