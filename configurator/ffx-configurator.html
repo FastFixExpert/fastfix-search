@@ -115,7 +115,7 @@ var RU=function(){return /^ru/i.test(H.getAttribute('data-ffx-lang')||H.lang||''
 var TXT={
 ro:{h1:'Configurează-ți calculatorul',sub:'Alege piesele în ce ordine vrei. După fiecare alegere îți arătăm doar piesele compatibile, din stoc.',
  cpu:'Procesor',mb:'Placă de bază',ram:'Memorie RAM',gpu:'Placă video',sto:'Stocare (SSD / HDD)',psu:'Sursă de alimentare',cas:'Carcasă',coo:'Răcire procesor',
- choose:'Alege',change:'Schimbă',empty:'Nealeasă',yourpc:'Calculatorul tău',parts:'piese alese',chosen:'piese alese',seeprice:'Vezi prețul',pricehint:'Prețul apare după ce alegi toate piesele necesare.',newp:'Cu piese noi',newd:'garanție completă',shp:'Cu piese second-hand',shd:'verificate în service-ul FastFix',onreq:'la cerere',order:'Ordonate de la cele mai simple la cele mai puternice.',total:'Total configurație',rate:'sau în rate 0%',mo:'lei/lună',pw:'Consum estimat',psuw:'Sursă aleasă',rec:'recomandat minim',
+ choose:'Alege',change:'Schimbă',empty:'Nealeasă',yourpc:'Calculatorul tău',parts:'piese alese',chosen:'piese alese',seeprice:'Vezi prețul',pricehint:'Prețul apare după ce alegi toate piesele necesare.',newp:'Cu piese noi',newd:'piese + asamblare, garanție de la 6 la 24 de luni',asm:'Asamblare și testare FastFix',asmd:'inclusă în preț',shp:'Cu piese second-hand',shd:'verificate în service-ul FastFix, cu garanție',onreq:'la cerere',order:'Ordonate de la cele mai simple la cele mai puternice.',total:'Total configurație',rate:'sau în rate 0%',mo:'lei/lună',pw:'Consum estimat',psuw:'Sursă aleasă',rec:'recomandat minim',
  cart:'Comandă cu piese noi',added:'Adăugat în coș',share:'Copiază linkul configurației',copied:'Link copiat',reset:'Începe de la zero',
  from:'de la',var:'variante',var1:'variantă',pick:'Alege',pickc:'Alege cel mai ieftin',show:'Vezi modelele concrete',hide:'Ascunde',
  search:'Caută în listă…',sort1:'Preț crescător',sort2:'Preț descrescător',sort3:'Popularitate',all:'Toate',
@@ -132,7 +132,7 @@ ro:{h1:'Configurează-ți calculatorul',sub:'Alege piesele în ce ordine vrei. D
  air:'Cooler cu aer',aio:'Răcire cu lichid',cores:'nuclee',igpu:'grafică integrată',noigpu:'fără grafică integrată',psuin:'cu sursă inclusă',nopsu:'fără sursă',boards:'plăci'},
 ru:{h1:'Соберите свой компьютер',sub:'Выбирайте комплектующие в любом порядке. После каждого выбора показываем только совместимые детали в наличии.',
  cpu:'Процессор',mb:'Материнская плата',ram:'Оперативная память',gpu:'Видеокарта',sto:'Накопитель (SSD / HDD)',psu:'Блок питания',cas:'Корпус',coo:'Охлаждение процессора',
- choose:'Выбрать',change:'Изменить',empty:'Не выбрано',yourpc:'Ваш компьютер',parts:'деталей выбрано',chosen:'деталей выбрано',seeprice:'Узнать цену',pricehint:'Цена появится, когда выберете все нужные детали.',newp:'С новыми деталями',newd:'полная гарантия',shp:'С деталями б/у',shd:'проверены в сервисе FastFix',onreq:'по запросу',order:'От простых к самым мощным.',total:'Итого за сборку',rate:'или в рассрочку 0%',mo:'лей/мес.',pw:'Расчётное потребление',psuw:'Выбранный БП',rec:'рекомендуем минимум',
+ choose:'Выбрать',change:'Изменить',empty:'Не выбрано',yourpc:'Ваш компьютер',parts:'деталей выбрано',chosen:'деталей выбрано',seeprice:'Узнать цену',pricehint:'Цена появится, когда выберете все нужные детали.',newp:'С новыми деталями',newd:'детали + сборка, гарантия от 6 до 24 месяцев',asm:'Сборка и тестирование FastFix',asmd:'включены в цену',shp:'С деталями б/у',shd:'проверены в сервисе FastFix, с гарантией',onreq:'по запросу',order:'От простых к самым мощным.',total:'Итого за сборку',rate:'или в рассрочку 0%',mo:'лей/мес.',pw:'Расчётное потребление',psuw:'Выбранный БП',rec:'рекомендуем минимум',
  cart:'Заказать с новыми деталями',added:'Добавлено в корзину',share:'Скопировать ссылку на сборку',copied:'Ссылка скопирована',reset:'Начать заново',
  from:'от',var:'вариантов',var1:'вариант',pick:'Выбрать',pickc:'Выбрать самый дешёвый',show:'Посмотреть конкретные модели',hide:'Скрыть',
  search:'Поиск в списке…',sort1:'Сначала дешёвые',sort2:'Сначала дорогие',sort3:'Популярные',all:'Все',
@@ -234,7 +234,8 @@ function draw(){
  if(cur){var inp=root.querySelector('.tools input');if(inp&&q){inp.focus();inp.setSelectionRange(q.length,q.length)}}
  if(reveal){var r=root.querySelector('.final');if(r&&reveal==2){reveal=1;r.scrollIntoView({behavior:'smooth',block:'center'})}}
 }
-function total(){var s=0;CATS.forEach(function(c){if(sel[c])s+=sel[c].p});return s}
+var ASM=750;   /* asamblare FastFix, de la (lei) */
+function total(){var s=ASM;CATS.forEach(function(c){if(sel[c])s+=sel[c].p});return s}
 /* piese obligatorii: placa video doar dacă procesorul nu are grafică, sursa doar dacă nu e în carcasă, răcirea doar dacă procesorul vine fără cooler */
 function state(){var miss=[],n=0,of=0;CATS.forEach(function(c){var opt=(c=='gpu'&&sel.cpu&&sel.cpu.ig)||(c=='psu'&&sel.cas&&sel.cas.psuin)||(c=='coo'&&sel.cpu&&sel.cpu.cool);
   if(sel[c])n++;if(!opt||sel[c])of++;if(!sel[c]&&!opt)miss.push(T(c).toLowerCase())});
@@ -257,7 +258,8 @@ function summary(){var st=state(),m=[];
  if(!st.n)m.push(['wa',T('start')]);else{if(!errs().length)m.unshift(['ok',T('ok')]);if(st.miss.length)m.push(['wa',T('need',{a:st.miss.join(', ')})])}
  h+=m.map(function(x){return '<div class="msg '+x[0]+'">'+esc(x[1])+'</div>'}).join('');
  if(st.done&&reveal){var tot=total();
-  h+='<div class="final"><div class="fr"><div><b>'+T('newp')+'</b><small>'+T('newd')+'</small></div><div class="fp">'+lei(tot)+'<small>'+T('rate')+': '+lei(tot/12).replace(' lei','')+' '+T('mo')+'</small></div></div>'+
+  h+='<div class="final"><div class="fr"><div><b>'+T('asm')+'</b><small>'+T('asmd')+'</small></div><div class="fp" style="font-size:16px">'+T('from')+' '+lei(ASM)+'</div></div>'+
+   '<div class="fr"><div><b>'+T('newp')+'</b><small>'+T('newd')+'</small></div><div class="fp"><small style="display:inline">'+T('from')+'</small> '+lei(tot)+'<small>'+T('rate')+': '+lei(tot/12).replace(' lei','')+' '+T('mo')+'</small></div></div>'+
    '<div class="fr"><div><b>'+T('shp')+'</b><small>'+T('shd')+'</small></div><div class="fp">'+T('onreq')+'</div></div></div>'+
    '<button class="btn" data-cart="1">'+T('cart')+'</button>'}
  else h+='<button class="btn" data-price="1"'+(st.done?'':' disabled')+'>'+T('seeprice')+'</button>'+(st.done?'':'<div class="hint">'+T('pricehint')+'</div>');
@@ -287,7 +289,7 @@ function choose(uid){var p=P.filter(function(x){return x.uid==uid})[0];if(!p)ret
 function save(){var ids=CATS.map(function(c){return sel[c]?sel[c].uid:''}).join('.');try{history.replaceState(null,'',location.pathname+location.search+(ids.replace(/\./g,'')?'#pc='+ids:''))}catch(e){}}
 function load(){var m=location.hash.match(/pc=([\d.]+)/);if(!m)return;var ids=m[1].split('.');CATS.forEach(function(c,i){var p=P.filter(function(x){return x.uid==ids[i]&&x.c==c})[0];if(p)sel[c]=p})}
 function cart(){var tot=total(),parts=CATS.filter(function(c){return sel[c]}).map(function(c){return T(c)+': '+spec(sel[c])});
- var name=(RU()?'Компьютер под заказ (новые детали)':'Calculator configurat (piese noi)')+' – '+parts.join('; ');
+ var name=(RU()?'Компьютер под заказ (новые детали + сборка)':'Calculator configurat (piese noi + asamblare)')+' – '+parts.join('; ');
  if(window.tcart__addProduct)window.tcart__addProduct({name:name,price:tot,amount:tot,quantity:1,uid:'pcb-'+CATS.map(function(c){return sel[c]?sel[c].uid:''}).join('-').slice(0,60),sku:'PC-CONFIG',link:location.href});
  var b=root.querySelectorAll('[data-cart]');for(var i=0;i<b.length;i++)b[i].textContent=T('added');
  setTimeout(function(){for(var i=0;i<b.length;i++)b[i].textContent=T('cart')},2200)}
