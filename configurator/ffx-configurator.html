@@ -181,7 +181,7 @@ function classify(r){var t=r[1],ch=r[11]||{},sub=ch.Subcategorie||'',tip=r[10]||
  if(sub=='Procesoare'){var n=cpuModel(t);p.c='cpu';p.sock=ch.Socket||'';p.ig=ch['Grafică integrată']!='Nu'&&!/F\b|KF\b|Fără grafic/i.test(n+' '+t);p.cool=/box/i.test(ch.Ambalaj||'')&&!/fără cooler/i.test(t);p.w=cpuTdp(n);
   p.mk=n;p.mn=n;p.ms=[p.sock,(ch.Nuclee?ch.Nuclee+' '+T('cores'):''),p.ig?T('igpu'):T('noigpu')];p.vn=(ch.Ambalaj||'')+(p.cool?'':' · '+(RU()?'без кулера':'fără cooler'));return p}
  if(sub=='Plăci de bază'){if(!ch.Socket)return null;p.c='mb';p.sock=ch.Socket;p.ram=ch['Tip RAM']||'';p.fmt=normFmt(ch.Format)||'ATX';p.chip=ch.Chipset||'';
-  p.mk=[p.sock,p.chip,p.fmt,p.ram].join('|');p.mn=(/AM\d/.test(p.sock)?'AMD ':'Intel ')+p.chip+' · '+p.fmt;p.ms=[p.sock,p.ram,ch['Wi-Fi']=='Da'?'Wi-Fi':''];return p}
+  p.mk=[p.sock,p.chip,p.fmt,p.ram].join('|');p.mn=(/AM\d/.test(p.sock)?'AMD ':'Intel ')+p.chip+' · '+p.ram+' · '+p.fmt;p.ms=[p.sock,(RU()?'память ':'memorie ')+p.ram,ch['Wi-Fi']=='Da'?'Wi-Fi':''];return p}
  if(sub=='Memorie RAM'){if(/laptop/i.test(ch.Utilizare||'')||!ch['Tip RAM']||ch['Tip RAM']=='DDR3')return null;p.c='ram';p.ram=ch['Tip RAM'];
   var cap=gb(ch.Capacitate),km=String(ch.Kit||'').match(/(\d)\s*x\s*(\d+)/i),kit=km?km[1]+'×'+km[2]+' GB':'1×'+cap+' GB',fr=num(ch['Frecvență']);if(km)cap=km[1]*km[2];
   p.mk=[p.ram,cap,kit,fr].join('|');p.mn=p.ram+' '+cap+' GB ('+kit+')'+(fr?' · '+fr+' MHz':'');p.ms=[];p.cap=cap;return p}
@@ -281,7 +281,7 @@ function panel(){var c=cur,M=models(c),bad=0,ctx=CATS.filter(function(k){return 
    (o.bad?'<div class="mr">'+esc(o.bad.join(' · '))+'</div>':'')+'</div>'+
    (o.bad?'':'<button class="btn'+(on?' g':'')+'" data-pk="'+esc(o.v[0].uid)+'">'+(on?'✓ ':'')+T('pick')+'</button>')+'</div></div>'}).join('');
  return h+'</div>'}
-function facet(o){var p=o.v[0];switch(p.c){case'cpu':return /AMD/.test(p.mn)?'AMD '+p.sock:'Intel '+p.sock;case'mb':return p.sock;case'ram':return p.ram;case'gpu':return p.ch['Producător']=='AMD'?'AMD Radeon':'NVIDIA GeForce';
+function facet(o){var p=o.v[0];switch(p.c){case'cpu':return /AMD/.test(p.mn)?'AMD '+p.sock:'Intel '+p.sock;case'mb':return p.sock+' '+p.ram;case'ram':return p.ram;case'gpu':return p.ch['Producător']=='AMD'?'AMD Radeon':'NVIDIA GeForce';
  case'sto':return o.k.split('|')[0];case'psu':return p.watt<600?'< 600 W':p.watt<800?'600–750 W':p.watt<1000?'800–950 W':'1000 W+';case'cas':return p.ch.Format||'';case'coo':return p.aio?T('aio'):T('air')}return''}
 
 /* ---------- acțiuni ---------- */
