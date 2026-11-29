@@ -5,8 +5,8 @@
    pe care îl folosește asistentul ca să caute piese și să completeze configurația pe ecran. */
 window.ffxPC=(function(){
  var low=function(s){return String(s||'').toLowerCase()};
- var shp=function(c,k,min){return shOf(EST[c+'|'+k]||min,c)};
- var curPrice=function(c){var p=sel[c];if(!p||p.custom)return null;return SH[c]?shOf(EST[c+'|'+p.mk]||p.p,c):p.p};
+ var shp=function(c,k,min,p){return shOf(EST[c+'|'+k]||min,c,p)};
+ var curPrice=function(c){var p=sel[c];if(!p||p.custom)return null;return pp(c)};
  var score=function(){return (sel.cpu?cpuS(sel.cpu):0)+(sel.gpu?gpuS(sel.gpu):0)};
  function part(c){var p=sel[c];if(!p)return null;
   return {category:c,category_name:T(c),id:p.uid||null,name:label(c),model:spec(p),second_hand:!!SH[c],
@@ -26,7 +26,7 @@ window.ffxPC=(function(){
    var tx=nz(o.n+' '+(o.s||[]).join(' ')+' '+o.k+' '+v.map(function(p){return p.t}).join(' '));
    if(words.length&&!words.every(function(w){return !w||tx.indexOf(w)>-1}))return;
    var nw=v.filter(function(p){return !p.x}),first=nw[0]||v[0],old=!!first.old,
-    pn=old?null:(nw[0]?nw[0].p:(EST[c+'|'+o.k]||first.p)),ps=shp(c,o.k,o.min);
+    pn=old?null:(nw[0]?nw[0].p:(EST[c+'|'+o.k]||first.p)),ps=shp(c,o.k,o.min,first);
    if(max&&Math.min(pn||1e12,ps)>max)return;
    out.push({id:first.uid,model:[o.n].concat((o.s||[]).filter(Boolean)).join(' · '),product:nw[0]?clean(nw[0].t):null,
     new_price:pn,new_in_stock:!!nw.length,new_variants_in_stock:nw.length,second_hand_price_from:ps,only_second_hand:old,
