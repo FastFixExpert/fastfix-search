@@ -53,7 +53,7 @@
 #ffx-pcb .fr small{display:block;color:var(--m);font-size:12px;font-weight:500}
 #ffx-pcb .fp{font-weight:800;font-size:19px;text-align:right;white-space:nowrap}
 #ffx-pcb .slot .btn.g{padding:8px 12px}
-#ffx-pcb .gen{background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px 16px;margin:0 0 16px}#ffx-pcb .gen>b{display:block;font-size:17px}#ffx-pcb .gen>small{display:block;color:var(--m);font-size:13px;margin:2px 0 10px}#ffx-pcb .gr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}#ffx-pcb .gr>span:first-child{font-weight:700;min-width:78px}#ffx-pcb .gen .seg button.on{background:var(--r);color:#fff}#ffx-pcb .ga{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}#ffx-pcb .ga .btn{display:inline-flex;align-items:center}#ffx-pcb .ga .btn.g2{background:#fff;color:var(--r);border:1px solid var(--r)}#ffx-pcb .ga .btn .ri{margin-right:6px}#ffx-pcb .bud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}#ffx-pcb .bud input{font:inherit;font-size:16px;font-weight:700;width:140px;padding:8px 12px;border:1px solid var(--l);border-radius:10px}#ffx-pcb .bud input.bad{border-color:var(--r)}#ffx-pcb .upg{background:#fff;border:1px dashed var(--r);border-radius:10px;padding:10px;margin-top:8px}#ffx-pcb .upg ul{margin:4px 0 8px;padding-left:18px;font-size:13px}#ffx-pcb .ask{position:fixed;inset:0;z-index:99991;display:flex;align-items:center;justify-content:center;padding:16px}#ffx-pcb .ask .ov{position:absolute;inset:0}#ffx-pcb .ask .gen{position:relative;max-width:520px;width:100%;margin:0;box-shadow:0 10px 40px rgba(0,0,0,.25)}#ffx-pcb .ask .ax{position:absolute;top:8px;right:10px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--m)}@media(max-width:560px){#ffx-pcb .gr>span:first-child{min-width:0;width:100%}#ffx-pcb .gen .seg{flex-wrap:wrap}#ffx-pcb .gen .seg button{padding:7px 11px}}
+#ffx-pcb .gen{background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px 16px;margin:0 0 16px}#ffx-pcb .gen>b{display:block;font-size:17px}#ffx-pcb .gen>small{display:block;color:var(--m);font-size:13px;margin:2px 0 10px}#ffx-pcb .gr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}#ffx-pcb .gr>span:first-child{font-weight:700;min-width:78px}#ffx-pcb .gen .seg button.on{background:var(--r);color:#fff}#ffx-pcb .ga{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}#ffx-pcb .ga .btn{display:inline-flex;align-items:center}#ffx-pcb .ga .btn.g2{background:#fff;color:var(--r);border:1px solid var(--r)}#ffx-pcb .ga .btn .ri{margin-right:6px}#ffx-pcb .bud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}#ffx-pcb .bud input{font:inherit;font-size:16px;font-weight:700;width:140px;padding:8px 12px;border:1px solid var(--l);border-radius:10px}#ffx-pcb .bud input.bad{border-color:var(--r)}#ffx-pcb .upg{background:#fff;border:1px dashed var(--r);border-radius:10px;padding:10px;margin-top:8px}#ffx-pcb .upg ul{margin:4px 0 8px;padding-left:18px;font-size:13px}#ffx-pcb .addsto{display:block;width:100%;border:1px dashed var(--r);background:#fff;color:var(--r);font:inherit;font-weight:800;font-size:14px;border-radius:12px;padding:11px;cursor:pointer;margin:-4px 0 0}#ffx-pcb .addsto:hover{background:#fff6f4}#ffx-pcb .ask{position:fixed;inset:0;z-index:99991;display:flex;align-items:center;justify-content:center;padding:16px}#ffx-pcb .ask .ov{position:absolute;inset:0}#ffx-pcb .ask .gen{position:relative;max-width:520px;width:100%;margin:0;box-shadow:0 10px 40px rgba(0,0,0,.25)}#ffx-pcb .ask .ax{position:absolute;top:8px;right:10px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--m)}@media(max-width:560px){#ffx-pcb .gr>span:first-child{min-width:0;width:100%}#ffx-pcb .gen .seg{flex-wrap:wrap}#ffx-pcb .gen .seg button{padding:7px 11px}}
 #ffx-pcb .chip{border:1px solid var(--l);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer;font-weight:600}
 #ffx-pcb .chip:hover{border-color:#999}
 #ffx-pcb .chip.on{background:var(--k);color:#fff;border-color:var(--k)}
@@ -124,7 +124,7 @@ var H=document.documentElement,CDN='https://static.tildacdn.com/';
 var RU=function(){return /^ru/i.test(H.getAttribute('data-ffx-lang')||H.lang||'')||/[?&]lang=ru/i.test(location.search)};
 var TXT={
 ro:{h1:'Configurează-ți calculatorul',sub:'Alege piesele în ce ordine vrei. După fiecare alegere îți arătăm doar piesele compatibile: din stoc sau la comandă.',
- cpu:'Procesor',mb:'Placă de bază',ram:'Memorie RAM',gpu:'Placă video',sto:'Stocare (SSD / HDD)',psu:'Sursă de alimentare',cas:'Carcasă',coo:'Răcire procesor',
+ cpu:'Procesor',mb:'Placă de bază',ram:'Memorie RAM',gpu:'Placă video',sto:'Stocare (SSD / HDD)',sto2:'Disc suplimentar',sto3:'Disc suplimentar',sto4:'Disc suplimentar',addsto:'Adaugă încă un disc (SSD / HDD)',psu:'Sursă de alimentare',cas:'Carcasă',coo:'Răcire procesor',
  ord:'la comandă',unk:'Prețul pentru {a} îl confirmăm la telefon.',ownq:'Nu găsești modelul?',ownd:'Scrie-l și îl căutăm noi, nou sau second-hand. Compatibilitatea o verificăm noi.',ownph:'ex.: RTX 3060 Ti, i7-9700K…',ownadd:'Adaugă',ownnote:'scris de tine, verificăm noi',
  choose:'Alege',change:'Schimbă',empty:'Nealeasă',yourpc:'Calculatorul tău',parts:'piese alese',chosen:'piese alese',seeprice:'Vezi prețul',pricehint:'Prețul final, cu piese noi și second-hand, apare după ce alegi toate piesele necesare.',newp:'Cu piese noi',newd:'piese + asamblare, garanție 24 de luni',asm:'Asamblare și testare FastFix',asmd:'inclusă în preț',shp:'Cu piese second-hand',shd:'verificate în service-ul FastFix, garanție 6 luni',onreq:'la cerere',order:'Ordonate de la cele mai simple la cele mai puternice.',total:'Total configurație',rate:'sau în rate 0%',mo:'lei/lună',pw:'Consum estimat',psuw:'Sursă aleasă',rec:'recomandat minim',
  cart:'Comandă cu piese noi',pickrep:'Alege (înlocuiește ce nu se potrivește)',morehint:'Mai sunt {n} modele care nu se potrivesc cu piesele alese',morehintd:'Dacă alegi unul, scoatem automat piesele incompatibile, ca să le alegi din nou.',buildfor:'Asamblează PC în jurul ei',gen:'Generează calculatorul automat',gend:'Alege pentru ce e și bugetul. Piesele se potrivesc între ele ca nivel. Ce ai ales tu rămâne.',gfor:'Pentru ce:',gbud:'Buget:',pur_office:'Birou',pur_game:'Gaming',pur_work:'Lucru / randare',genbtn:'Generează',gendone:'Generat: {a}.',chg:'Schimbă',askq:'Pentru ce e calculatorul?',asum:'Suma mea',budin:'Cât vrei să cheltui, cu asamblare:',budph:'ex. 20000',budover:'Cu {b} nu iese un calculator complet pentru acest scop. Cea mai ieftină variantă găsită: {t}.',upq:'Sfat: cu încă {d} peste sumă ai un calculator mai puternic',upgo:'Vreau varianta asta',altsh:'Sau, pe aceeași sumă, cu unele piese second-hand (garanție 6 luni) iese mult mai puternic, {t}:',upnew:'Sfat: cu încă {d} peste sumă, totul e cu piese noi (garanție 24 de luni)',needbud:'Scrie suma în lei',instead:'în loc de',fillq:'Lipsesc piese? Le alegem noi, potrivite cu ce ai ales.',fillbtn:'Completează automat',regen:'Generează alta',autoq:'Completează restul automat:',autod:'Alegem piese compatibile, le poți schimba oricând.',apq:'Preț / calitate',aprem:'Premium',aeco:'Economic (nou + b/u)',autodone:'Completat automat: {a}.',another:'Altă variantă',want:'Vreau piese:',mnew:'Noi',msh:'Second-hand',tnew:'Noi, din magazin',tsh:'Second-hand',tgn:'Nou',tgs:'B/u',pnew:'Piese noi',pnewd:'din magazin, garanție 24 de luni',psh:'Piese second-hand',tot:'Total',order:'Comandă calculatorul',allsh:'Arată prețul cu toate piesele second-hand',allnew:'Arată prețul cu toate piesele noi',newnote:'Produse noi din magazin, garanție 24 de luni.',shnote:'Piese second-hand verificate în service, garanție 6 luni. Le aducem la comandă.',shs2:'Second-hand',onlysh:'doar second-hand, la comandă',nonew:'Cu piese noi nu se poate: {a} se găsește doar second-hand.',shs:'second-hand',sofar:'Până acum',withasm:'cu asamblare',estn:'Prețul pentru {a} e orientativ (la comandă), îl confirmăm la telefon.',cartsh:'Comandă cu piese second-hand',added:'Adăugat în coș',share:'Copiază linkul configurației',copied:'Link copiat',reset:'Începe de la zero',
@@ -142,7 +142,7 @@ ro:{h1:'Configurează-ți calculatorul',sub:'Alege piesele în ce ordine vrei. D
  pre:'Pornește de la o configurație gata:',p1:'Birou',p2:'Gaming',p3:'Gaming puternic',p4:'Editare video',
  air:'Cooler cu aer',aio:'Răcire cu lichid',cores:'nuclee',igpu:'grafică integrată',noigpu:'fără grafică integrată',psuin:'cu sursă inclusă',nopsu:'fără sursă',boards:'plăci'},
 ru:{h1:'Соберите свой компьютер',sub:'Выбирайте комплектующие в любом порядке. После каждого выбора показываем только совместимые детали: в наличии или под заказ.',
- cpu:'Процессор',mb:'Материнская плата',ram:'Оперативная память',gpu:'Видеокарта',sto:'Накопитель (SSD / HDD)',psu:'Блок питания',cas:'Корпус',coo:'Охлаждение процессора',
+ cpu:'Процессор',mb:'Материнская плата',ram:'Оперативная память',gpu:'Видеокарта',sto:'Накопитель (SSD / HDD)',sto2:'Дополнительный диск',sto3:'Дополнительный диск',sto4:'Дополнительный диск',addsto:'Добавить ещё диск (SSD / HDD)',psu:'Блок питания',cas:'Корпус',coo:'Охлаждение процессора',
  ord:'под заказ',unk:'Цену для {a} подтвердим по телефону.',ownq:'Не нашли модель?',ownd:'Напишите её, мы найдём новую или б/у. Совместимость проверим сами.',ownph:'напр.: RTX 3060 Ti, i7-9700K…',ownadd:'Добавить',ownnote:'вы указали, мы проверим',
  choose:'Выбрать',change:'Изменить',empty:'Не выбрано',yourpc:'Ваш компьютер',parts:'деталей выбрано',chosen:'деталей выбрано',seeprice:'Узнать цену',pricehint:'Итоговая цена, с новыми и б/у деталями, появится, когда выберете все нужные детали.',newp:'С новыми деталями',newd:'детали + сборка, гарантия 24 месяца',asm:'Сборка и тестирование FastFix',asmd:'включены в цену',shp:'С деталями б/у',shd:'проверены в сервисе FastFix, гарантия 6 месяцев',onreq:'по запросу',order:'От простых к самым мощным.',total:'Итого за сборку',rate:'или в рассрочку 0%',mo:'лей/мес.',pw:'Расчётное потребление',psuw:'Выбранный БП',rec:'рекомендуем минимум',
  cart:'Заказать с новыми деталями',pickrep:'Выбрать (заменить несовместимое)',morehint:'Есть ещё {n} моделей, которые не подходят к выбранным деталям',morehintd:'Если выберете одну из них, несовместимые детали уберём автоматически, чтобы выбрать их заново.',buildfor:'Собрать ПК под эту деталь',gen:'Собрать компьютер автоматически',gend:'Выберите, для чего он и бюджет. Детали подбираются одного уровня. Выбранное вами остаётся.',gfor:'Для чего:',gbud:'Бюджет:',pur_office:'Офис',pur_game:'Игровой',pur_work:'Работа / рендеринг',genbtn:'Сгенерировать',gendone:'Собрано: {a}.',chg:'Изменить',askq:'Для чего компьютер?',asum:'Своя сумма',budin:'Сколько хотите потратить, со сборкой:',budph:'напр. 20000',budover:'За {b} не получится полный компьютер для этой задачи. Самый дешёвый найденный вариант: {t}.',upq:'Совет: добавив {d}, получите компьютер мощнее',upgo:'Хочу этот вариант',altsh:'Или за ту же сумму, с частью деталей б/у (гарантия 6 месяцев), получится намного мощнее, {t}:',upnew:'Совет: добавив {d}, всё будет из новых деталей (гарантия 24 месяца)',needbud:'Введите сумму в леях',instead:'вместо',fillq:'Не хватает деталей? Подберём сами, под то, что вы выбрали.',fillbtn:'Подобрать автоматически',regen:'Сгенерировать другую',autoq:'Подобрать остальное автоматически:',autod:'Подберём совместимые детали, их можно поменять.',apq:'Цена / качество',aprem:'Премиум',aeco:'Эконом (новое + б/у)',autodone:'Подобрано автоматически: {a}.',another:'Другой вариант',want:'Хочу детали:',mnew:'Новые',msh:'Б/у',tnew:'Новые',tsh:'Б/у',tgn:'Новая',tgs:'Б/у',pnew:'Новые детали',pnewd:'из магазина, гарантия 24 месяца',psh:'Детали б/у',tot:'Итого',order:'Заказать компьютер',allsh:'Показать цену со всеми деталями б/у',allnew:'Показать цену со всеми новыми деталями',newnote:'Новые товары из магазина, гарантия 24 месяца.',shnote:'Б/у детали, проверенные в сервисе, гарантия 6 месяцев. Привозим под заказ.',shs2:'Б/у',onlysh:'только б/у, под заказ',nonew:'С новыми деталями нельзя: {a} есть только б/у.',shs:'б/у',sofar:'Пока что',withasm:'со сборкой',estn:'Цена для {a} ориентировочная (под заказ), подтвердим по телефону.',cartsh:'Заказать с деталями б/у',added:'Добавлено в корзину',share:'Скопировать ссылку на сборку',copied:'Ссылка скопирована',reset:'Начать заново',
@@ -160,7 +160,10 @@ ru:{h1:'Соберите свой компьютер',sub:'Выбирайте к
  pre:'Начните с готовой сборки:',p1:'Офис',p2:'Игровой',p3:'Мощный игровой',p4:'Монтаж видео',
  air:'Воздушный кулер',aio:'Жидкостное охлаждение',cores:'ядер',igpu:'встроенная графика',noigpu:'без встроенной графики',psuin:'с блоком питания',nopsu:'без блока питания',boards:'платы'}};
 var T=function(k,o){var s=(RU()?TXT.ru:TXT.ro)[k]||TXT.ro[k]||k;if(o)for(var i in o)s=s.replace('{'+i+'}',o[i]);return s};
-var CATS=['cpu','mb','ram','gpu','sto','psu','cas','coo'];
+var CATS=['cpu','mb','ram','gpu','sto','psu','cas','coo','sto2','sto3','sto4'],XST=['sto2','sto3','sto4'];
+/* discuri în plus (ION): sto2–sto4 folosesc aceeași listă ca stocarea, sunt opționale; în link sunt la final, ca linkurile vechi să meargă */
+function base(c){return /^sto\d/.test(c)?'sto':c}
+var ORD=['cpu','mb','ram','gpu','sto','sto2','sto3','sto4','psu','cas','coo'];
 var ICON={cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
  mb:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="5" height="5"/><path d="M15 7h2M15 10h2M7 16h10"/>',
  ram:'<rect x="2" y="7" width="20" height="9" rx="1"/><path d="M6 16v3M10 16v3M14 16v3M18 16v3M6 10v3M10 10v3M14 10v3M18 10v3"/>',
@@ -224,7 +227,7 @@ function clash(a,s){var A=a.c,S=s.c;if(a.custom||s.custom)return '';
  if(A=='mb'&&S=='cas')return !s.fm[a.fmt]?T('rFmt'):'';
  if(A=='cas'&&S=='mb')return !a.fm[s.fmt]?T('rFmt'):'';
  return ''}
-function needW(sel){var w=60+(sel.cpu?sel.cpu.w:90)+(sel.gpu?sel.gpu.w:0);return Math.ceil(w*1.4/50)*50}
+function needW(sel){var w=60+(sel.cpu?sel.cpu.w:90)+(sel.gpu?sel.gpu.w:0)+['sto2','sto3','sto4'].filter(function(k){return sel[k]}).length*8;return Math.ceil(w*1.4/50)*50}
 
 
 /* ---------- modele populare care nu sunt în stoc (la comandă / second-hand); al 4-lea număr = preț orientativ (lei, piese noi) ---------- */
@@ -289,7 +292,7 @@ X('Coolere și ventilatoare','Cooler procesor',350,{},'Cooler procesor');
 [[120,900],[420,2800]].forEach(function(a){X('Coolere și ventilatoare','Cooler procesor AIO '+a[0],a[1],{},'Răcire cu lichid (AIO)')});
 /* ---------- stare ---------- */
 var P=[],BY={},sel={},SEL=null,cur=null,showBad=false,q='',flt='',reveal=0,SH={},PREF='new',tab='new';
-/* fiecare piesă e nouă (din magazin) sau second-hand (SH[c]=1, preț −40%) */
+/* fiecare piesă e nouă (din magazin) sau second-hand (SH[c]=1, preț −25%) */
 function pp(c){var p=sel[c];return !p||p.custom?0:SH[c]?shOf(p.p):p.p}
 function anySh(){return CATS.some(function(c){return sel[c]&&!sel[c].custom&&SH[c]})}
 function anyNew(){return CATS.some(function(c){return sel[c]&&!sel[c].custom&&!SH[c]})}
@@ -297,7 +300,7 @@ function sumOf(sh){var s=0;CATS.forEach(function(c){if(sel[c]&&!sel[c].custom&&!
 function clean(t){return String(t||'').replace(/^(Procesor|Plac[aă] de baz[aă]|Memorie RAM|Memorie operativ[aă]|Plac[aă] video|Unitate SSD|Unitate HDD|SSD|HDD|Surs[aă] Alimentare PC|Surs[aă] de alimentare|Carcas[aă] PC|Cooler procesor|Cooler pentru procesor|Sistem de r[aă]cire cu lichid|R[aă]cire cu lichid)\s*/i,'')}
 function label(c){var p=sel[c];return (SH[c]||p.x||p.custom)?spec(p):clean(p.t)}
 function setMode(v){PREF=v;if(v=='sh')STY='eco';tab=v;CATS.forEach(function(c){if(sel[c]&&!sel[c].custom)SH[c]=(v=='sh'||sel[c].old)?1:0});reveal=reveal?2:0;save();draw()}
-function models(c){var m={},L=BY[c]||[];L.forEach(function(p){var k=p.mk,o=m[k]||(m[k]={k:k,n:p.mn,s:p.ms,v:[],min:1e12});o.v.push(p);if(p.p<o.min)o.min=p.p});
+function models(c){var m={},L=BY[base(c)]||[];L.forEach(function(p){var k=p.mk,o=m[k]||(m[k]={k:k,n:p.mn,s:p.ms,v:[],min:1e12});o.v.push(p);if(p.p<o.min)o.min=p.p});
  return Object.keys(m).map(function(k){var o=m[k];o.v.sort(function(a,b){return a.p-b.p});return o})}
 function why(p){var r=[];CATS.forEach(function(c){if(c!=p.c&&sel[c]){var x=clash(p,sel[c]);if(x)r.push(x)}});
  if(p.c=='psu'&&(sel.cpu||sel.gpu)&&p.watt<needW(sel))r.push(T('rPw'));return r}
@@ -313,16 +316,17 @@ sto:'<rect x="3" y="16" width="42" height="14" rx="2" fill="#1d3f6e"/><rect x="8
 psu:'<rect x="4" y="9" width="40" height="30" rx="3" fill="#3a3e46"/><circle cx="20" cy="24" r="11" fill="#1b1d22"/><g stroke="#8b929c" stroke-width="1.4" fill="none"><circle cx="20" cy="24" r="8"/><circle cx="20" cy="24" r="4.5"/><path d="M12 24h16M20 16v16"/></g><rect x="35" y="14" width="6" height="8" rx="1" fill="#111"/><rect x="36" y="26" width="4" height="8" rx="1" fill="#D0240E"/>',
 cas:'<rect x="11" y="2" width="26" height="44" rx="3" fill="#202329"/><rect x="14" y="6" width="16" height="36" rx="2" fill="#3b4a5e"/><rect x="14" y="6" width="16" height="36" rx="2" fill="none" stroke="#D0240E" stroke-width="1.5"/><circle cx="22" cy="14" r="4" fill="none" stroke="#ff8a3d" stroke-width="1.5"/><circle cx="22" cy="26" r="4" fill="none" stroke="#ff8a3d" stroke-width="1.5"/><rect x="32" y="8" width="3" height="3" rx="1.5" fill="#3ddc84"/><rect x="32" y="13" width="3" height="10" rx="1" fill="#555"/>',
 coo:'<g fill="#c9ced6"><rect x="8" y="6" width="32" height="2.4" rx="1"/><rect x="8" y="10.5" width="32" height="2.4" rx="1"/><rect x="8" y="15" width="32" height="2.4" rx="1"/><rect x="8" y="19.5" width="32" height="2.4" rx="1"/><rect x="8" y="24" width="32" height="2.4" rx="1"/><rect x="8" y="28.5" width="32" height="2.4" rx="1"/><rect x="8" y="33" width="32" height="2.4" rx="1"/></g><g fill="#c47a3a"><rect x="17" y="4" width="2" height="38"/><rect x="29" y="4" width="2" height="38"/></g><rect x="14" y="38" width="20" height="6" rx="1" fill="#8b929c"/><rect x="2" y="9" width="8" height="24" rx="2" fill="#1d6fd6"/><circle cx="6" cy="21" r="2.5" fill="#0f3f80"/>'};
-function ic(c){return '<div class="ic"><svg class="art" viewBox="0 0 48 48" aria-hidden="true">'+(ART[c]||'')+'</svg></div>'}
+function ic(c){return '<div class="ic"><svg class="art" viewBox="0 0 48 48" aria-hidden="true">'+(ART[base(c)]||'')+'</svg></div>'}
 function spec(p){return [p.mn].concat((p.ms||[]).filter(Boolean)).join(' · ')}
 function draw(){
  var h='<div class="w"><h1>'+T('h1')+'</h1><p class="sub">'+T('sub')+'</p>';
  h+=genBox(0);
  h+='<div class="mode"><span>'+T('want')+'</span><span class="seg"><button data-mode="new" class="'+(PREF=='new'?'on':'')+'">'+T('mnew')+'</button><button data-mode="sh" class="'+(PREF=='sh'?'on':'')+'">'+T('msh')+'</button></span></div>';
  var MISS=state().miss.length;
- h+='<div class="grid"><div class="slots">'+CATS.map(function(c){var p=sel[c];
+ var nx=XST.filter(function(k){return !sel[k]})[0],lastSto=['sto'].concat(XST).filter(function(k){return sel[k]}).pop();
+ h+='<div class="grid"><div class="slots">'+ORD.filter(function(c){return XST.indexOf(c)<0||sel[c]}).map(function(c){var p=sel[c];
   return '<div class="slot'+(cur==c?' on':'')+'" data-c="'+c+'">'+ic(c)+'<div class="st"><div class="sl">'+T(c)+'</div><div class="sn'+(p?'':' e')+'">'+(p?esc(label(c)):T('empty'))+'</div>'+(p&&!p.custom?'<div class="seg sm"><button data-tg="'+c+'" data-v="0" class="'+(SH[c]?'':'on')+'"'+(p.old?' disabled':'')+'>'+T('tgn')+'</button><button data-tg="'+c+'" data-v="1" class="'+(SH[c]?'on':'')+'">'+T('tgs')+'</button><span class="pr">'+lei(pp(c))+'</span></div>':'')+(p&&MISS?'<button class="bf" data-ask="1">'+RI+T('buildfor')+'</button>':'')+'</div>'+
-   (p?'<button class="btn g" data-c="'+c+'">'+T('change')+'</button><button class="x" data-x="'+c+'" aria-label="×">×</button>':'<button class="btn g" data-c="'+c+'">'+T('choose')+'</button>')+'</div>'}).join('')+'</div>';
+   (p?'<button class="btn g" data-c="'+c+'">'+T('change')+'</button><button class="x" data-x="'+c+'" aria-label="×">×</button>':'<button class="btn g" data-c="'+c+'">'+T('choose')+'</button>')+'</div>'+(c==lastSto&&nx?'<button class="addsto" data-addsto="'+nx+'">+ '+T('addsto')+'</button>':'')}).join('')+'</div>';
  h+='<div class="sum">'+summary()+'</div></div></div>';
  var st=state();
  var shown=st.done&&reveal;
@@ -336,12 +340,12 @@ function draw(){
 var ASM=750;   /* asamblare FastFix, de la (lei) */
 function sel0(){return sel}
 function total(){var s=ASM;CATS.forEach(function(c){s+=pp(c)});return s}
-function shOf(v){return Math.round(v*0.6/10)*10}
+function shOf(v){return Math.round(v*0.75/10)*10}
 function estd(){return CATS.filter(function(c){return sel[c]&&sel[c].x&&!sel[c].custom}).map(function(c){return sel[c].mn})}
 function shTot(){return shOf(total()-ASM)+ASM}
 function unknown(){return CATS.filter(function(c){return sel[c]&&sel[c].custom}).map(function(c){return sel[c].mn})}
 /* piese obligatorii: placa video doar dacă procesorul nu are grafică, sursa doar dacă nu e în carcasă, răcirea doar dacă procesorul vine fără cooler */
-function state(){var miss=[],n=0,of=0;CATS.forEach(function(c){var opt=(c=='gpu'&&sel.cpu&&sel.cpu.ig)||(c=='psu'&&sel.cas&&sel.cas.psuin)||(c=='coo'&&sel.cpu&&sel.cpu.cool);
+function state(){var miss=[],n=0,of=0;CATS.forEach(function(c){var opt=XST.indexOf(c)>=0||(c=='gpu'&&sel.cpu&&sel.cpu.ig)||(c=='psu'&&sel.cas&&sel.cas.psuin)||(c=='coo'&&sel.cpu&&sel.cpu.cool);
   if(sel[c])n++;if(!opt||sel[c])of++;if(!sel[c]&&!opt)miss.push(T(c).toLowerCase())});
  return {n:n,of:of,miss:miss,done:!miss.length&&!errs().length}}
 function errs(){var SEL=window.__ffxsel=sel0(),m=[],sel={};CATS.forEach(function(c){if(SEL[c]&&!SEL[c].custom)sel[c]=SEL[c]});
@@ -380,7 +384,7 @@ function nz(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0
 function match(o){if(!q)return true;var tx=o._nz||(o._nz=nz(o.n+' '+o.s.join(' ')+' '+o.k+' '+o.v.map(function(p){return p.t}).join(' ')));
  return q.split(/[\s,;]+/).every(function(w){w=nz(w);return !w||tx.indexOf(w)>-1})}
 function panel(){var c=cur,bad=0,ctx=CATS.filter(function(k){return k!=c&&sel[k]}).map(function(k){return T(k)+(sel[k].sock&&(k=='cpu'||k=='mb')?' '+sel[k].sock:'')});
- var nw=tab!='sh',M=nw?(BY[c]||[]).filter(function(p){return !p.x}).map(function(p){return {k:p.mk,n:clean(p.t),s:p.ms,v:[p],min:p.p,one:1}}):models(c);
+ var nw=tab!='sh',M=nw?(BY[base(c)]||[]).filter(function(p){return !p.x}).map(function(p){return {k:p.mk,n:clean(p.t),s:p.ms,v:[p],min:p.p,one:1}}):models(c);
  M.forEach(function(o){o.bad=null;var good=o.v.filter(function(p){return !why(p).length});if(!good.length){o.bad=why(o.v[0]);bad++}else{o.v=good;o.min=good[0].p}});
  var fl={};M.forEach(function(o){if(o.bad&&!showBad)return;var f=facet(o);if(f)fl[f]=(fl[f]||0)+1});
  var L=M.filter(function(o){return (showBad||!o.bad)&&(!flt||facet(o)==flt)&&match(o)});
@@ -405,9 +409,9 @@ function facet(o){var p=o.v[0];switch(p.c){case'cpu':return /AMD/.test(p.mn)?'AM
  case'sto':return p.mk.split('|')[0];case'psu':return p.watt<600?'< 600 W':p.watt<800?'600–750 W':p.watt<1000?'800–950 W':'1000 W+';case'cas':return p.ch.Format||'';case'coo':return p.aio?T('aio'):T('air')}return''}
 
 /* ---------- acțiuni ---------- */
-function choose(uid,sh,force){LASTPRE='';UPG=null;ALT=null;var p=P.filter(function(x){return x.uid==uid})[0];if(!p)return;if(force){sel[p.c]=p;CATS.forEach(function(c){if(c!=p.c&&sel[c]&&!sel[c].custom&&why(sel[c]).length){delete sel[c];delete SH[c]}})}if(LAST)LAST.cats=LAST.cats.filter(function(c){return c!=p.c});sel[p.c]=p;SH[p.c]=(sh||p.old)?1:0;reveal=0;cur=null;q='';flt='';showBad=false;save();draw()}
+function choose(uid,sh,force){LASTPRE='';UPG=null;ALT=null;var p=P.filter(function(x){return x.uid==uid})[0];if(!p)return;var K=cur&&base(cur)==p.c?cur:p.c;if(force){sel[K]=p;CATS.forEach(function(c){if(c!=K&&sel[c]&&!sel[c].custom&&why(sel[c]).length){delete sel[c];delete SH[c]}})}if(LAST)LAST.cats=LAST.cats.filter(function(c){return c!=K});sel[K]=p;SH[K]=(sh||p.old)?1:0;reveal=0;cur=null;q='';flt='';showBad=false;save();draw()}
 function save(){var ids=CATS.map(function(c){return sel[c]?sel[c].uid:''}).join('.');var b=CATS.map(function(c){return SH[c]?1:0}).join('');try{history.replaceState(null,'',location.pathname+location.search+(ids.replace(/\./g,'')?'#pc='+ids+'&sh='+b:''))}catch(e){}}
-function load(){var m=location.hash.match(/pc=([\w.-]+)/);if(!m)return;var ids=m[1].split('.');var b=(location.hash.match(/sh=([01]+)/)||[])[1]||'';CATS.forEach(function(c,i){var p=P.filter(function(x){return x.uid==ids[i]&&x.c==c})[0];if(p){sel[c]=p;SH[c]=(b.charAt(i)=='1'||p.old)?1:0}})}
+function load(){var m=location.hash.match(/pc=([\w.-]+)/);if(!m)return;var ids=m[1].split('.');var b=(location.hash.match(/sh=([01]+)/)||[])[1]||'';CATS.forEach(function(c,i){var p=P.filter(function(x){return x.uid==ids[i]&&x.c==base(c)})[0];if(p){sel[c]=p;SH[c]=(b.charAt(i)=='1'||p.old)?1:0}})}
 function cart(){var tot=total(),parts=CATS.filter(function(c){return sel[c]}).map(function(c){return T(c)+': '+label(c)+(sel[c].custom?'':' ('+(SH[c]?T('tgs'):T('tgn'))+')')});
  var name=(RU()?'Компьютер под заказ (сборка FastFix)':'Calculator configurat (asamblare FastFix)')+' – '+parts.join('; ')+(unknown().length?' | '+T('unk',{a:unknown().join(', ')}):'')+(estd().length?' | '+T('estn',{a:estd().join(', ')}):'');
  var sku=anySh()?(anyNew()?'PC-CONFIG-MIX':'PC-CONFIG-SH'):'PC-CONFIG';
@@ -443,7 +447,7 @@ function autoFill(pur,sty){pur=pur||PUR;sty=sty||STY;UPG=null;ALT=null;
  if(sty=='sum'&&!(BUD>=1000)){var bi=root.querySelector('.bud-in');if(bi){bi.classList.add('bad');bi.placeholder=T('needbud');bi.focus()}return}
  /* piesele generate data trecută le alegem din nou; ce a ales clientul rămâne */
  if(LAST)LAST.cats.forEach(function(c){delete sel[c];delete SH[c]});LAST=null;
- if(!CATS.some(function(c){return !sel[c]})){sel={};SH={}}
+ if(!state().miss.length){sel={};SH={}}
  if(sty=='sum')return bySum(pur);
  var f=build(pur,sty,{eco:0,pq:.5,prem:1}[sty]);LAST={pur:pur,sty:sty,cats:f};LASTPRE='';ASK=0;reveal=0;save();draw()}
 /* după suma clientului: încercăm multe variante, de la simplu la puternic, și o luăm pe cea mai puternică ce încape; plus sfat dacă puțin mai mult dă mult mai bine */
@@ -522,8 +526,9 @@ root.addEventListener('click',function(e){var t=e.target,a;
  if(a=t.closest('[data-tg]')){var k=a.getAttribute('data-tg');if(!a.disabled&&sel[k]){SH[k]=a.getAttribute('data-v')=='1'?1:0;save();draw()}return}
  if(a=t.closest('[data-mode]')){setMode(a.getAttribute('data-mode'));return}
  if(a=t.closest('[data-tab]')){tab=a.getAttribute('data-tab');flt='';showBad=false;draw();return}
- if(a=t.closest('[data-x]')){UPG=null;ALT=null;var xk=a.getAttribute('data-x');if(LAST&&LAST.cats.indexOf(xk)<0){LAST.cats.forEach(function(c){delete sel[c];delete SH[c]});LAST=null}else if(LAST)LAST.cats=LAST.cats.filter(function(c){return c!=xk});delete SH[xk];delete sel[xk];reveal=0;save();draw();return}
+ if(a=t.closest('[data-x]')){UPG=null;ALT=null;var xk=a.getAttribute('data-x');if(XST.indexOf(xk)>=0){var L=XST.filter(function(k){return sel[k]&&k!=xk}).map(function(k){return [sel[k],SH[k]]});XST.forEach(function(k,i){if(L[i]){sel[k]=L[i][0];SH[k]=L[i][1]}else{delete sel[k];delete SH[k]}});reveal=0;save();draw();return}if(LAST&&LAST.cats.indexOf(xk)<0){LAST.cats.forEach(function(c){delete sel[c];delete SH[c]});LAST=null}else if(LAST)LAST.cats=LAST.cats.filter(function(c){return c!=xk});delete SH[xk];delete sel[xk];reveal=0;save();draw();return}
  if(a=t.closest('[data-pk]')){choose(a.getAttribute('data-pk'),a.getAttribute('data-sh')=='1',a.hasAttribute('data-force'));return}
+ if(a=t.closest('[data-addsto]')){cur=a.getAttribute('data-addsto');tab=PREF;q='';flt='';draw();return}
  if(a=t.closest('[data-pur]')){PUR=a.getAttribute('data-pur');draw();return}
  if(a=t.closest('[data-sty]')){STY=a.getAttribute('data-sty');draw();return}
  if(t.closest('[data-gen]')){autoFill(PUR,STY);return}
