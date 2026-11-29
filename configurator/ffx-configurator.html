@@ -18,7 +18,7 @@
 #ffx-pcb .seg.sm{margin-top:6px;align-items:center}#ffx-pcb .seg.sm button{font-size:12.5px;padding:4px 10px}#ffx-pcb .seg.sm .pr{font-size:13px;font-weight:800;padding:0 8px 0 6px}
 #ffx-pcb .seg.tabs{display:flex;margin:0 0 10px}#ffx-pcb .seg.tabs button{flex:1;font-size:15px;padding:9px 10px}#ffx-pcb .seg.tabs button.on{background:var(--k);color:#fff}
 #ffx-pcb .auto{background:#fff6f4;border:1px solid #f3c9c1;border-radius:12px;padding:12px;margin:0 0 12px}#ffx-pcb .auto b{display:block;font-size:15px}#ffx-pcb .auto small{display:block;color:var(--m);font-size:13px;margin:2px 0 8px}#ffx-pcb .auto div{display:flex;flex-wrap:wrap;gap:6px}#ffx-pcb .auto .chip{background:#fff;border-color:var(--r);color:var(--r);font-weight:800}
-#ffx-pcb .chip.regen{border-color:var(--r);color:var(--r);font-weight:800}
+#ffx-pcb .ri{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:6px}#ffx-pcb .chip.regen{border-color:var(--r);color:var(--r);font-weight:800}
 #ffx-pcb .mode{display:flex;align-items:center;gap:10px;margin:0 0 16px;flex-wrap:wrap}#ffx-pcb .mode>span:first-child{font-weight:700}#ffx-pcb .mode .seg button.on{background:var(--r);color:#fff}
 #ffx-pcb .st{flex:1;min-width:0}
 #ffx-pcb .sl{font-size:12px;color:var(--m);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
@@ -315,7 +315,7 @@ function ic(c){return '<div class="ic"><svg class="art" viewBox="0 0 48 48" aria
 function spec(p){return [p.mn].concat((p.ms||[]).filter(Boolean)).join(' · ')}
 function draw(){
  var h='<div class="w"><h1>'+T('h1')+'</h1><p class="sub">'+T('sub')+'</p>';
- h+='<div class="presets"><span class="sub" style="margin:0;align-self:center">'+T('pre')+'</span>'+['p1','p2','p3','p4'].map(function(k){return '<button class="chip'+(LASTPRE==k?' on':'')+'" data-pre="'+k+'">'+T(k)+'</button>'}).join('')+(LASTPRE?'<button class="chip regen" data-pre="'+LASTPRE+'">🔀 '+T('regen')+'</button>':'')+'</div>';
+ h+='<div class="presets"><span class="sub" style="margin:0;align-self:center">'+T('pre')+'</span>'+['p1','p2','p3','p4'].map(function(k){return '<button class="chip'+(LASTPRE==k?' on':'')+'" data-pre="'+k+'">'+T(k)+'</button>'}).join('')+(LASTPRE?'<button class="chip regen" data-pre="'+LASTPRE+'"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg>'+T('regen')+'</button>':'')+'</div>';
  h+='<div class="mode"><span>'+T('want')+'</span><span class="seg"><button data-mode="new" class="'+(PREF=='new'?'on':'')+'">'+T('mnew')+'</button><button data-mode="sh" class="'+(PREF=='sh'?'on':'')+'">'+T('msh')+'</button></span></div>';
  h+='<div class="grid"><div class="slots">'+CATS.map(function(c){var p=sel[c];
   return '<div class="slot'+(cur==c?' on':'')+'" data-c="'+c+'">'+ic(c)+'<div class="st"><div class="sl">'+T(c)+'</div><div class="sn'+(p?'':' e')+'">'+(p?esc(label(c)):T('empty'))+'</div>'+(p&&!p.custom?'<div class="seg sm"><button data-tg="'+c+'" data-v="0" class="'+(SH[c]?'':'on')+'"'+(p.old?' disabled':'')+'>'+T('tgn')+'</button><button data-tg="'+c+'" data-v="1" class="'+(SH[c]?'on':'')+'">'+T('tgs')+'</button><span class="pr">'+lei(pp(c))+'</span></div>':'')+'</div>'+
@@ -358,7 +358,7 @@ function summary(){var st=state(),m=[];
  if(!st.n)m.push(['wa',T('start')]);else{if(!errs().length)m.unshift(['ok',T('ok')]);if(st.miss.length)m.push(['wa',T('need',{a:st.miss.join(', ')})])}
  h+=m.map(function(x){return '<div class="msg '+x[0]+'">'+esc(x[1])+'</div>'}).join('');
  if(st.n&&st.miss.length)h+='<div class="auto"><b>'+T('autoq')+'</b><small>'+T('autod')+'</small><div>'+['pq','prem','eco'].map(function(k){return '<button class="chip" data-auto="'+k+'">'+T('a'+k)+'</button>'}).join('')+'</div></div>';
- else if(LAST&&LAST.cats.length&&!(st.done&&reveal))h+='<div class="auto"><small>'+T('autodone',{a:T('a'+LAST.style)})+'</small><div><button class="chip" data-auto="redo">🔀 '+T('another')+'</button></div></div>';
+ else if(LAST&&LAST.cats.length&&!(st.done&&reveal))h+='<div class="auto"><small>'+T('autodone',{a:T('a'+LAST.style)})+'</small><div><button class="chip" data-auto="redo"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg>'+T('another')+'</button></div></div>';
  if(st.done&&reveal){var tot=total(),sn=sumOf(false),ss=sumOf(true);
   h+='<div class="final">'+(anyNew()?'<div class="fr"><div><b>'+T('pnew')+'</b><small>'+T('pnewd')+'</small></div><div class="fp" style="font-size:16px">'+lei(sn)+'</div></div>':'')+
    (anySh()?'<div class="fr"><div><b>'+T('psh')+'</b><small>'+T('shd')+'</small></div><div class="fp" style="font-size:16px"><small style="display:inline">'+T('from')+'</small> '+lei(ss)+'</div></div>':'')+

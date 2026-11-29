@@ -299,7 +299,7 @@
       'html.ffx-stuck .ffx-hdr .ffx-logo img{height:40px}' +
       '.ffx-hdr .ffx-sbtn{display:none!important}' +
       /* desktop: când meniul (ex. RU, cu „Конфигуратор ПК”) strâmtează căutarea, rămâne lupa de 44px și se deschide peste la click */
-      '@media (min-width:961px){.ffx-hdr .ffx-tools{position:relative}.ffx-hdr .ffx-tools .ffx-search{min-width:44px}.ffx-hdr .ffx-tools .ffx-search.ffx-sq{cursor:text}.ffx-hdr .ffx-tools .ffx-search.ffx-sq:focus-within{position:absolute;right:0;top:50%;transform:translateY(-50%);width:320px;z-index:6;box-shadow:0 8px 24px rgba(17,17,17,.12)}}' +
+      '@media (min-width:961px){.ffx-hdr .ffx-tools{position:relative}.ffx-hdr .ffx-tools .ffx-search{min-width:44px}.ffx-hdr.ffx-t1 .ffx-links{gap:10px}.ffx-hdr.ffx-t1 .ffx-main__in{column-gap:10px}.ffx-hdr.ffx-t1 .ffx-tools{gap:6px}.ffx-hdr.ffx-t2 .ffx-links a,.ffx-hdr.ffx-t2 .ffx-sec a{font-size:14px}.ffx-hdr.ffx-t2 .ffx-sec a{padding:0 10px}.ffx-hdr.ffx-t2 .ffx-tools .ffx-cta{padding:0 12px;font-size:14px}.ffx-hdr.ffx-t3 .ffx-logo img{max-width:130px;height:auto}.ffx-hdr.ffx-t3 .ffx-links{gap:8px}.ffx-hdr .ffx-tools .ffx-search.ffx-sq{cursor:text}.ffx-hdr .ffx-tools .ffx-search.ffx-sq:focus-within{position:absolute;right:0;top:50%;transform:translateY(-50%);width:320px;z-index:6;box-shadow:0 8px 24px rgba(17,17,17,.12)}}' +
       '@media (max-width:960px){' +
         'html.ffx-stuck .ffx-hdr .ffx-sec,html.ffx-stuck .ffx-hdr .ffx-br,html.ffx-stuck .ffx-hdr a.ffx-cta--m{display:none!important}' +
         'html.ffx-stuck .ffx-hdr .ffx-sbtn{display:flex!important}' +
@@ -338,7 +338,17 @@
     // căutarea strâmtă pe desktop: marcăm .ffx-sq; click pe lupă = cursor în câmp (nu trimite formularul gol)
     var sf = tools && tools.querySelector('form.ffx-search');
     if (sf) {
-      var sq = function () { if (!sf.matches(':focus-within')) sf.classList.toggle('ffx-sq', innerWidth > 960 && sf.getBoundingClientRect().width < 120); };
+      // dacă meniul intră sub căutare (fonturi mai late, zoom), strângem antetul în trepte: t1 → t2 → t3
+      var fit = function () {
+        h.classList.remove('ffx-t1', 'ffx-t2', 'ffx-t3');
+        if (innerWidth <= 960) return;
+        var la = h.querySelectorAll('.ffx-links a'), L = la[la.length - 1];
+        if (!L) return;
+        var bad = function () { return L.getBoundingClientRect().right > tools.getBoundingClientRect().left - 6 || sf.getBoundingClientRect().width < 43; };
+        ['ffx-t1', 'ffx-t2', 'ffx-t3'].forEach(function (c) { if (bad()) h.classList.add(c); });
+      };
+      var sq = function () { if (sf.matches(':focus-within')) return; fit(); sf.classList.toggle('ffx-sq', innerWidth > 960 && sf.getBoundingClientRect().width < 120); };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(sq);
       sq(); addEventListener('resize', sq); addEventListener('load', sq); setTimeout(sq, 1500);
       sf.addEventListener('click', function (e) { var i = sf.querySelector('input'); if (i && sf.classList.contains('ffx-sq') && document.activeElement !== i && !i.value.trim()) { e.preventDefault(); i.focus(); } }, true);
     }
