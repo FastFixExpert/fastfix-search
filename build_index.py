@@ -5,6 +5,7 @@ păstrează doar produsele în stoc și scrie un index compact:
   {"v":1,"n":<nr>,"p":[[uid,titlu,sku,pret,pret_vechi,poza,url,eticheta,brand,extra,tip,{caracteristica:valoare}], ...]}
 Rulare: python build_index.py [fișier_ieșire]
 """
+import os
 import json, sys, time, urllib.request, urllib.parse
 
 PART = "170600784142"      # secțiunea „toate produsele”
@@ -89,6 +90,9 @@ def row(p):
             num(p.get("priceold")), img, url, (p.get("mark") or "").strip(), brand or brand_in_title(p.get("title", "")), " ".join(extra)[:80], tip[:60], ch]
 
 
+CFG_SUBS = {"Procesoare", "Plăci de bază", "Memorie RAM", "Plăci video", "SSD", "HDD", "Surse", "Carcase", "Coolere și ventilatoare"}
+
+
 def main(out):
     BRANDS[:] = brands()
     rows, seen, n, total = [], set(), 1, None
@@ -113,6 +117,10 @@ def main(out):
     line = lambda r: json.dumps(r, ensure_ascii=False, separators=(",", ":"))
     with open(out, "w", encoding="utf-8") as f:      # un produs pe rând, fără dată: commit doar la schimbări reale
         f.write('{"v":1,"n":%d,"p":[\n' % len(rows) + ",\n".join(line(r) for r in rows) + "\n]}\n")
+    # fișier mic doar cu piesele de PC, pentru configurator (~0,4 MB în loc de ~1,8 MB)
+    cfg = [r for r in rows if (r[11] or {}).get("Subcategorie") in CFG_SUBS]
+    with open(os.path.join(os.path.dirname(os.path.abspath(out)), "ffx-cfg-index.json"), "w", encoding="utf-8") as f:
+        f.write('{"v":1,"n":%d,"p":[\n' % len(cfg) + ",\n".join(line(r) for r in cfg) + "\n]}\n")
     print("produse în catalog: %d, în index (în stoc): %d" % (total, len(rows)))
 
 

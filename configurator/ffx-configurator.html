@@ -1,5 +1,5 @@
 <!-- FastFix Expert – Configurator PC (bloc T123 Tilda). Date: indexul public al căutării (doar produse în stoc). -->
-<div id="ffx-pcb" data-index="https://fastfixexpert.github.io/fastfix-search/ffx-search-index.json"></div>
+<div id="ffx-pcb" data-index="https://fastfixexpert.github.io/fastfix-search/ffx-cfg-index.json"></div>
 <style>
 #ffx-pcb{--bg:#F5F6F8;--k:#111;--l:#E6E7EA;--m:#5B5F66;--r:#D0240E;--rd:#B01E0B;--ok:#167C3A;--w:#B26A00;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--k);background:var(--bg);padding:24px 16px 96px;box-sizing:border-box}
 #ffx-pcb *{box-sizing:border-box}
@@ -551,7 +551,9 @@ document.addEventListener('keydown',function(e){if(e.key=='Escape'&&cur){cur=nul
 if(window.MutationObserver)new MutationObserver(function(){if(P.length){P.forEach(function(p,i){P[i]=Object.assign(p,classify(p.raw)||{})});draw()}}).observe(H,{attributes:true,attributeFilter:['lang','data-ffx-lang']});
 
 root.innerHTML='<div class="load">'+T('load')+'</div>';
-fetch(root.getAttribute('data-index')).then(function(r){return r.json()}).then(function(d){
+/* fișier mic doar cu piese de PC; dacă lipsește, luăm indexul mare al căutării */
+var IXU=root.getAttribute('data-index');
+fetch(IXU).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch(IXU.replace('ffx-cfg-index','ffx-search-index')).then(function(r){return r.json()})}).then(function(d){
  (d.p||[]).forEach(function(r){var p=classify(r);if(p){p.raw=r;P.push(p);(BY[p.c]=BY[p.c]||[]).push(p)}});
  var have={};P.forEach(function(p){have[p.c+'|'+p.mk]=1});
  XR.forEach(function(r){var p=classify(r);if(p)EST[p.c+'|'+p.mk]=r[3];if(p&&!have[p.c+'|'+p.mk]){have[p.c+'|'+p.mk]=1;p.raw=r;P.push(p);(BY[p.c]=BY[p.c]||[]).push(p)}});
