@@ -247,7 +247,7 @@
         if (!ok || inp.value.trim() !== q) { if (!ok) box.hidden = true; return; }
         var RU = isRU(), TX = RU ? TXT.ru : TXT.ro, r = search(q, { limit: 6 }), url = '/catalog?q=' + encodeURIComponent(q) + (RU ? '&lang=ru' : '');
         // configuratorul PC: rând fix sus când cineva caută un calculator / asamblare
-        var cfg = /configur|asambl|constru|calculat|\bpc\b|desktop|компьют|собра|сбор|конфигур|(^|\s)пк($|\s)/i.test(q) ? '<a class="ffxs__cfg" href="/configurator-pc' + (RU ? '?lang=ru' : '') + '">' + (RU ? '🛠 Соберите свой компьютер →' : '🛠 Configurează-ți calculatorul →') + '</a>' : '';
+        var cfg = /configur|asambl|constru|calculat|\bpc\b|desktop|компьют|собра|сбор|конфигур|(^|\s)пк($|\s)/i.test(q) ? '<a class="ffxs__cfg" href="/configurator-pc' + (RU ? '?lang=ru' : '') + '">' + (RU ? '🛠 Собери свой ПК: конфигуратор →' : '🛠 Construiește-ți PC-ul: configurator →') + '</a>' : '';
         box.innerHTML = cfg + (r.items.length ? r.items.map(function (p) { return '<a href="' + esc(p.u) + '"><img src="' + esc(TH(p.img, 100)) + '" alt="" loading="lazy"><span>' + esc(p.t) + '</span><b>' + fmt(p.p) + ' ' + TX.lei + '</b></a>'; }).join('') +
           '<a class="ffxs__all" href="' + url + '">' + TX.all + ' (' + r.total + ') →</a>' : '<div class="ffxs__nf">' + TX.nf + '</div>');
         box.hidden = false; place();
