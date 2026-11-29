@@ -1,0 +1,339 @@
+<!-- FastFix Expert – Configurator PC (bloc T123 Tilda). Date: indexul public al căutării (doar produse în stoc). -->
+<div id="ffx-pcb" data-index="https://fastfixexpert.github.io/fastfix-search/ffx-search-index.json"></div>
+<style>
+#ffx-pcb{--bg:#F5F6F8;--k:#111;--l:#E6E7EA;--m:#5B5F66;--r:#D0240E;--rd:#B01E0B;--ok:#167C3A;--w:#B26A00;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--k);background:var(--bg);padding:24px 16px 96px;box-sizing:border-box}
+#ffx-pcb *{box-sizing:border-box}
+#ffx-pcb .w{max-width:1240px;margin:0 auto}
+#ffx-pcb h1{font-size:30px;line-height:1.15;margin:0 0 6px;font-weight:800}
+#ffx-pcb .sub{color:var(--m);margin:0 0 18px;font-size:15px}
+#ffx-pcb .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+#ffx-pcb .slots{display:flex;flex-direction:column;gap:10px}
+#ffx-pcb .slot{background:#fff;border:1px solid var(--l);border-radius:14px;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;transition:border-color .15s}
+#ffx-pcb .slot:hover{border-color:#bbb}
+#ffx-pcb .slot.on{border-color:var(--r);box-shadow:0 0 0 1px var(--r)}
+#ffx-pcb .ic{width:52px;height:52px;flex:0 0 52px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#ffx-pcb .ic{position:relative}#ffx-pcb .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+#ffx-pcb .ic svg{width:26px;height:26px;stroke:var(--m);fill:none;stroke-width:1.7}
+#ffx-pcb .st{flex:1;min-width:0}
+#ffx-pcb .sl{font-size:12px;color:var(--m);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+#ffx-pcb .sn{font-weight:700;font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ffx-pcb .sn.e{color:var(--m);font-weight:600}
+#ffx-pcb .sp{font-weight:800;white-space:nowrap}
+#ffx-pcb .x{border:0;background:none;color:var(--m);font-size:20px;cursor:pointer;padding:4px 6px;line-height:1}
+#ffx-pcb .x:hover{color:var(--r)}
+#ffx-pcb .btn{border:0;border-radius:10px;background:var(--r);color:#fff;font:inherit;font-weight:700;padding:10px 14px;cursor:pointer;white-space:nowrap}
+#ffx-pcb .btn:hover{background:var(--rd)}
+#ffx-pcb .btn.g{background:#fff;color:var(--k);border:1px solid var(--l)}
+#ffx-pcb .btn.g:hover{border-color:#999}
+#ffx-pcb .btn:disabled{opacity:.45;cursor:default}
+#ffx-pcb .sum{position:sticky;top:90px;background:#fff;border:1px solid var(--l);border-radius:16px;padding:18px}
+#ffx-pcb .tot{font-size:30px;font-weight:800;margin:2px 0}
+#ffx-pcb .rate{color:var(--m);font-size:14px;margin-bottom:12px}
+#ffx-pcb .pw{margin:12px 0;font-size:14px}
+#ffx-pcb .bar{height:8px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:6px}
+#ffx-pcb .bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+#ffx-pcb .msg{font-size:13.5px;padding:8px 10px;border-radius:10px;margin:6px 0;line-height:1.35}
+#ffx-pcb .msg.ok{background:#E9F6EE;color:var(--ok)}
+#ffx-pcb .msg.wa{background:#FFF4E0;color:#7A4A00}
+#ffx-pcb .msg.er{background:#FDECEA;color:var(--rd)}
+#ffx-pcb .sum .btn{width:100%;margin-top:8px;padding:13px}
+#ffx-pcb .hint{font-size:12.5px;color:var(--m);margin-top:6px;text-align:center}
+#ffx-pcb .final{border:2px solid var(--k);border-radius:14px;padding:4px 14px;margin:12px 0 4px}
+#ffx-pcb .fr{display:flex;justify-content:space-between;gap:10px;padding:10px 0;align-items:center}
+#ffx-pcb .fr+.fr{border-top:1px solid var(--l)}
+#ffx-pcb .fr>div:first-child{flex:1;min-width:0}
+#ffx-pcb .fr small{display:block;color:var(--m);font-size:12px;font-weight:500}
+#ffx-pcb .fp{font-weight:800;font-size:19px;text-align:right;white-space:nowrap}
+#ffx-pcb .slot .btn.g{padding:8px 12px}
+#ffx-pcb .presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+#ffx-pcb .chip{border:1px solid var(--l);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer;font-weight:600}
+#ffx-pcb .chip:hover{border-color:#999}
+#ffx-pcb .chip.on{background:var(--k);color:#fff;border-color:var(--k)}
+/* panou alegere */
+#ffx-pcb .pick{position:fixed;inset:0;z-index:99990;display:none}
+#ffx-pcb .pick.open{display:block}
+#ffx-pcb .ov{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#ffx-pcb .pan{position:absolute;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--bg);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+#ffx-pcb .ph{background:#fff;padding:16px 18px 12px;border-bottom:1px solid var(--l)}
+#ffx-pcb .ph h2{margin:0;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#ffx-pcb .ph .why{font-size:13px;color:var(--m);margin-top:4px}
+#ffx-pcb .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#ffx-pcb .tools input,#ffx-pcb .tools select{font:inherit;font-size:14px;border:1px solid var(--l);border-radius:10px;padding:8px 10px;background:#fff}
+#ffx-pcb .tools input{flex:1;min-width:150px}
+#ffx-pcb .fl{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+#ffx-pcb .fl .chip{font-size:13px;padding:5px 11px;white-space:nowrap}
+#ffx-pcb .pl{flex:1;overflow-y:auto;padding:14px 18px 30px}
+#ffx-pcb .mo{background:#fff;border:1px solid var(--l);border-radius:14px;margin-bottom:10px}
+#ffx-pcb .mo.bad{opacity:.55}
+#ffx-pcb .mh{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+#ffx-pcb .mn{font-weight:800;font-size:16px}
+#ffx-pcb .ms{font-size:13px;color:var(--m);margin-top:3px}
+#ffx-pcb .mr{font-size:13px;color:var(--rd);margin-top:3px;font-weight:600}
+#ffx-pcb .mp{text-align:right;white-space:nowrap}
+#ffx-pcb .mp b{display:block;font-size:16px}
+#ffx-pcb .mp small{color:var(--m);font-size:12px}
+#ffx-pcb .vs{border-top:1px solid var(--l);padding:6px 14px 10px;display:none}
+#ffx-pcb .mo.op .vs{display:block}
+#ffx-pcb .v{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--l)}
+#ffx-pcb .v:last-child{border-bottom:0}
+#ffx-pcb .v .ic{width:44px;height:44px;flex-basis:44px}
+#ffx-pcb .vt{flex:1;min-width:0;font-size:14px}
+#ffx-pcb .vt a{color:var(--m);font-size:12px}
+#ffx-pcb .vp{font-weight:800;white-space:nowrap}
+#ffx-pcb .old{color:var(--m);text-decoration:line-through;font-weight:500;font-size:12px;margin-right:4px}
+#ffx-pcb .tg{display:inline-block;font-size:11px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 6px;margin-right:4px;color:var(--m)}
+#ffx-pcb .emp{color:var(--m);text-align:center;padding:30px 10px}
+#ffx-pcb .mbar{display:none}
+#ffx-pcb .load{padding:60px 0;text-align:center;color:var(--m)}
+@media (max-width:900px){
+ #ffx-pcb{padding:18px 16px 110px}
+ #ffx-pcb h1{font-size:24px}
+ #ffx-pcb .grid{grid-template-columns:minmax(0,1fr)}
+ #ffx-pcb .sum{position:static}
+ #ffx-pcb .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;border-top:1px solid var(--l);padding:10px 16px;gap:10px;align-items:center;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+ #ffx-pcb .mbar .t{flex:1;font-weight:800;font-size:18px}
+ #ffx-pcb .mbar .t small{display:block;font-size:12px;color:var(--m);font-weight:600}
+ #ffx-pcb .pan{width:100%}
+ #ffx-pcb .mh{padding:12px}
+ #ffx-pcb .mn{font-size:15px}
+ #ffx-pcb .sn{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ #ffx-pcb .slot .btn.g{display:none}
+ #ffx-pcb .fr{flex-direction:column;align-items:flex-start;gap:4px}
+ #ffx-pcb .fp{text-align:left}
+ #ffx-pcb .mbar .t{white-space:nowrap}
+ #ffx-pcb .mbar .btn{white-space:normal;line-height:1.2}
+ #ffx-pcb .v{flex-wrap:wrap}
+ #ffx-pcb .vt{flex:1 1 calc(100% - 60px)}
+ #ffx-pcb .vp{margin-left:54px;flex:1}
+}
+</style>
+<script>
+(function(){
+var root=document.getElementById('ffx-pcb');if(!root||root.getAttribute('data-ok'))return;root.setAttribute('data-ok','1');
+var H=document.documentElement,CDN='https://static.tildacdn.com/';
+var RU=function(){return /^ru/i.test(H.getAttribute('data-ffx-lang')||H.lang||'')||/[?&]lang=ru/i.test(location.search)};
+var TXT={
+ro:{h1:'Configurează-ți calculatorul',sub:'Alege piesele în ce ordine vrei. După fiecare alegere îți arătăm doar piesele compatibile, din stoc.',
+ cpu:'Procesor',mb:'Placă de bază',ram:'Memorie RAM',gpu:'Placă video',sto:'Stocare (SSD / HDD)',psu:'Sursă de alimentare',cas:'Carcasă',coo:'Răcire procesor',
+ choose:'Alege',change:'Schimbă',empty:'Nealeasă',yourpc:'Calculatorul tău',parts:'piese alese',chosen:'piese alese',seeprice:'Vezi prețul',pricehint:'Prețul apare după ce alegi toate piesele necesare.',newp:'Cu piese noi',newd:'piese + asamblare, garanție 24 de luni',asm:'Asamblare și testare FastFix',asmd:'inclusă în preț',shp:'Cu piese second-hand',shd:'verificate în service-ul FastFix, garanție 6 luni',onreq:'la cerere',order:'Ordonate de la cele mai simple la cele mai puternice.',total:'Total configurație',rate:'sau în rate 0%',mo:'lei/lună',pw:'Consum estimat',psuw:'Sursă aleasă',rec:'recomandat minim',
+ cart:'Comandă cu piese noi',added:'Adăugat în coș',share:'Copiază linkul configurației',copied:'Link copiat',reset:'Începe de la zero',
+ from:'de la',var:'variante',var1:'variantă',pick:'Alege',pickc:'Alege cel mai ieftin',show:'Vezi modelele concrete',hide:'Ascunde',
+ search:'Caută în listă…',sort1:'Preț crescător',sort2:'Preț descrescător',sort3:'Popularitate',all:'Toate',
+ incomp:'incompatibile ascunse',showinc:'Arată și incompatibilele',hideinc:'Ascunde incompatibilele',why:'Arătăm doar ce se potrivește cu:',
+ none:'Nimic compatibil în stoc cu alegerile tale. Schimbă una dintre piese sau arată și incompatibilele.',
+ ok:'Toate piesele sunt compatibile.',start:'Alege prima piesă: oricare vrei.',
+ wSock:'Socketul procesorului ({a}) nu se potrivește cu placa de bază ({b}).',wRam:'Memoria {a} nu intră în placa de bază ({b}).',
+ wCpuRam:'Procesorul {a} lucrează cu {b}.',wCase:'Placa de bază {a} nu intră în carcasa aleasă ({b}).',wPsu:'Sursa are {a} W, recomandăm cel puțin {b} W.',
+ wIgpu:'Procesorul nu are grafică integrată: ai nevoie de o placă video.',wCool:'Procesorul vine fără cooler: alege și o răcire.',wHot:'Pentru acest procesor recomandăm răcire cu lichid sau un cooler mare.',
+ wCasePsu:'Carcasa are deja sursă inclusă.',need:'Lipsesc: {a}.',
+ rSock:'Alt socket ({a})',rRam:'Altă memorie ({a})',rFmt:'Nu intră în carcasă',rPw:'Putere prea mică',
+ load:'Se încarcă piesele din stoc…',err:'Nu am putut încărca piesele. Reîncarcă pagina.',
+ pre:'Pornește de la o configurație gata:',p1:'Birou',p2:'Gaming',p3:'Gaming puternic',p4:'Editare video',
+ air:'Cooler cu aer',aio:'Răcire cu lichid',cores:'nuclee',igpu:'grafică integrată',noigpu:'fără grafică integrată',psuin:'cu sursă inclusă',nopsu:'fără sursă',boards:'plăci'},
+ru:{h1:'Соберите свой компьютер',sub:'Выбирайте комплектующие в любом порядке. После каждого выбора показываем только совместимые детали в наличии.',
+ cpu:'Процессор',mb:'Материнская плата',ram:'Оперативная память',gpu:'Видеокарта',sto:'Накопитель (SSD / HDD)',psu:'Блок питания',cas:'Корпус',coo:'Охлаждение процессора',
+ choose:'Выбрать',change:'Изменить',empty:'Не выбрано',yourpc:'Ваш компьютер',parts:'деталей выбрано',chosen:'деталей выбрано',seeprice:'Узнать цену',pricehint:'Цена появится, когда выберете все нужные детали.',newp:'С новыми деталями',newd:'детали + сборка, гарантия 24 месяца',asm:'Сборка и тестирование FastFix',asmd:'включены в цену',shp:'С деталями б/у',shd:'проверены в сервисе FastFix, гарантия 6 месяцев',onreq:'по запросу',order:'От простых к самым мощным.',total:'Итого за сборку',rate:'или в рассрочку 0%',mo:'лей/мес.',pw:'Расчётное потребление',psuw:'Выбранный БП',rec:'рекомендуем минимум',
+ cart:'Заказать с новыми деталями',added:'Добавлено в корзину',share:'Скопировать ссылку на сборку',copied:'Ссылка скопирована',reset:'Начать заново',
+ from:'от',var:'вариантов',var1:'вариант',pick:'Выбрать',pickc:'Выбрать самый дешёвый',show:'Посмотреть конкретные модели',hide:'Скрыть',
+ search:'Поиск в списке…',sort1:'Сначала дешёвые',sort2:'Сначала дорогие',sort3:'Популярные',all:'Все',
+ incomp:'несовместимых скрыто',showinc:'Показать и несовместимые',hideinc:'Скрыть несовместимые',why:'Показываем только то, что подходит к:',
+ none:'Нет совместимых деталей в наличии. Замените одну из деталей или покажите несовместимые.',
+ ok:'Все детали совместимы.',start:'Выберите первую деталь: любую.',
+ wSock:'Сокет процессора ({a}) не подходит к материнской плате ({b}).',wRam:'Память {a} не подходит к материнской плате ({b}).',
+ wCpuRam:'Процессор {a} работает с {b}.',wCase:'Плата {a} не помещается в выбранный корпус ({b}).',wPsu:'Блок питания {a} Вт, рекомендуем не меньше {b} Вт.',
+ wIgpu:'У процессора нет встроенной графики: нужна видеокарта.',wCool:'Процессор без кулера: выберите охлаждение.',wHot:'Для этого процессора советуем жидкостное охлаждение или большой кулер.',
+ wCasePsu:'В корпусе уже есть блок питания.',need:'Не хватает: {a}.',
+ rSock:'Другой сокет ({a})',rRam:'Другая память ({a})',rFmt:'Не помещается в корпус',rPw:'Мало мощности',
+ load:'Загружаем детали в наличии…',err:'Не удалось загрузить детали. Обновите страницу.',
+ pre:'Начните с готовой сборки:',p1:'Офис',p2:'Игровой',p3:'Мощный игровой',p4:'Монтаж видео',
+ air:'Воздушный кулер',aio:'Жидкостное охлаждение',cores:'ядер',igpu:'встроенная графика',noigpu:'без встроенной графики',psuin:'с блоком питания',nopsu:'без блока питания',boards:'платы'}};
+var T=function(k,o){var s=(RU()?TXT.ru:TXT.ro)[k]||TXT.ro[k]||k;if(o)for(var i in o)s=s.replace('{'+i+'}',o[i]);return s};
+var CATS=['cpu','mb','ram','gpu','sto','psu','cas','coo'];
+var ICON={cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+ mb:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="5" height="5"/><path d="M15 7h2M15 10h2M7 16h10"/>',
+ ram:'<rect x="2" y="7" width="20" height="9" rx="1"/><path d="M6 16v3M10 16v3M14 16v3M18 16v3M6 10v3M10 10v3M14 10v3M18 10v3"/>',
+ gpu:'<rect x="2" y="6" width="20" height="11" rx="2"/><circle cx="9" cy="11.5" r="3"/><circle cx="16" cy="11.5" r="3"/><path d="M4 17v3"/>',
+ sto:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="11" r="4"/><path d="M8 18h8"/>',
+ psu:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="10" cy="12" r="4"/><path d="M16 9h2M16 12h2M16 15h2"/>',
+ cas:'<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="15" r="3"/><path d="M9 6h6"/>',
+ coo:'<circle cx="12" cy="12" r="9"/><path d="M12 12c0-4 2-6 4-6M12 12c4 0 6 2 6 4M12 12c0 4-2 6-4 6M12 12c-4 0-6-2-6-4"/>'};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var lei=function(n){return Math.round(n).toLocaleString('ro-RO').replace(/ |\./g,' ')+' lei'};
+var img=function(s){return !s?'':(s.charAt(0)=='~'?CDN+s.slice(1):s)};
+var num=function(s){var m=String(s||'').replace(',','.').match(/[\d.]+/);return m?parseFloat(m[0]):0};
+var gb=function(s){var n=num(s);return /tb/i.test(s)?n*1000:n};
+
+/* ---------- clasificare produse ---------- */
+var normFmt=function(s){s=String(s||'').toLowerCase();if(/e-?atx|extended|xl-atx|ceb/.test(s)&&!/micro|mini/.test(s))return'E-ATX';if(/mini|itx/.test(s)&&!/micro|m-atx|matx/.test(s))return'Mini-ITX';if(/micro|m-atx|matx/.test(s))return'Micro-ATX';if(/atx/.test(s))return'ATX';return''};
+var caseFmts=function(ch){var s=String(ch['Placă de bază suportată']||''),f=String(ch.Format||''),o={};
+ s.split(/[,、\/]+/).forEach(function(x){var n=normFmt(x);if(n)o[n]=1;if(/^\s*itx\s*$/i.test(x))o['Mini-ITX']=1});
+ if(o['E-ATX']){o.ATX=1}if(o.ATX){o['Micro-ATX']=1;o['Mini-ITX']=1}if(o['Micro-ATX'])o['Mini-ITX']=1;
+ if(/midi|full|big/i.test(f)){o.ATX=o['Micro-ATX']=o['Mini-ITX']=1}   /* datele furnizorului sunt uneori incomplete; un Midi-Tower primește ATX */
+ return o};
+var cpuModel=function(t){var m=t.match(/(Intel\s+(?:Core\s+)?Ultra\s+\d\s+\d{3}[A-Z]*(?:\s+Plus)?|Intel\s+Core\s+i\d-\d{4,5}[A-Z]*|Intel\s+(?:Pentium|Celeron)\s+\w+|AMD\s+Ryzen\s+\d\s+\d{4}[A-Z]*(?:\s?3D)?(?:\s+PRO)?)/i);
+ return m?m[1].replace(/Intel\s+Ultra/i,'Intel Core Ultra').replace(/\s?3D/,'3D').replace(/\s+/g,' '):t.replace(/^Procesor\s+/i,'').split(',')[0]};
+var cpuTdp=function(n){var hi=/i9|Ultra 9|Ryzen 9/.test(n),mid=/i7|Ultra 7|Ryzen 7/.test(n);
+ if(/Intel/.test(n)&&/\dK/.test(n))return hi?250:mid?220:150;if(/X3D/.test(n))return hi?170:120;if(/\d{4}X/.test(n))return hi?170:105;return hi?125:65};
+var GPUW={'GT 710':20,'GT 730':25,'GT 1030':30,'RTX 3050':130,'RTX 3060':170,'RTX 4060':115,'RTX 4060 Ti':165,'RTX 5060':145,'RTX 5060 Ti':180,'RTX 4070':200,'RTX 5070':250,'RTX 5070 Ti':300,'RTX 5080':360,'RTX 5090':575,'RX 7600':165,'RX 9060 XT':160,'RX 9070 GRE':220,'RX 9070':220,'RX 9070 XT':304};
+var cpuRam=function(sock){return /AM5|LGA1851/.test(sock)?'DDR5':/AM4|LGA1200|LGA1151/.test(sock)?'DDR4':''};
+function classify(r){var t=r[1],ch=r[11]||{},sub=ch.Subcategorie||'',tip=r[10]||'',p={uid:r[0],t:t.replace(/\s*,?\s*\|\s*/g,' ').replace(/,\s*,/g,',').replace(/,\s*$/,''),sku:r[2],p:r[3],o:r[4],img:img(r[5]),u:r[6],br:r[8]||'',ch:ch,pop:0};
+ if(!(p.p>0))return null;
+ if(sub=='Procesoare'){var n=cpuModel(t);p.c='cpu';p.sock=ch.Socket||'';p.ig=ch['Grafică integrată']!='Nu'&&!/F\b|KF\b|Fără grafic/i.test(n+' '+t);p.cool=/box/i.test(ch.Ambalaj||'')&&!/fără cooler/i.test(t);p.w=cpuTdp(n);
+  p.mk=n;p.mn=n;p.ms=[p.sock,(ch.Nuclee?ch.Nuclee+' '+T('cores'):''),p.ig?T('igpu'):T('noigpu')];p.vn=(ch.Ambalaj||'')+(p.cool?'':' · '+(RU()?'без кулера':'fără cooler'));return p}
+ if(sub=='Plăci de bază'){if(!ch.Socket)return null;p.c='mb';p.sock=ch.Socket;p.ram=ch['Tip RAM']||'';p.fmt=normFmt(ch.Format)||'ATX';p.chip=ch.Chipset||'';
+  p.mk=[p.sock,p.chip,p.fmt,p.ram].join('|');p.mn=(/AM\d/.test(p.sock)?'AMD ':'Intel ')+p.chip+' · '+p.fmt;p.ms=[p.sock,p.ram,ch['Wi-Fi']=='Da'?'Wi-Fi':''];return p}
+ if(sub=='Memorie RAM'){if(/laptop/i.test(ch.Utilizare||'')||!ch['Tip RAM']||ch['Tip RAM']=='DDR3')return null;p.c='ram';p.ram=ch['Tip RAM'];
+  var cap=gb(ch.Capacitate),km=String(ch.Kit||'').match(/(\d)\s*x\s*(\d+)/i),kit=km?km[1]+'×'+km[2]+' GB':'1×'+cap+' GB',fr=num(ch['Frecvență']);if(km)cap=km[1]*km[2];
+  p.mk=[p.ram,cap,kit,fr].join('|');p.mn=p.ram+' '+cap+' GB ('+kit+')'+(fr?' · '+fr+' MHz':'');p.ms=[];p.cap=cap;return p}
+ if(sub=='Plăci video'){var g=ch['Model GPU'];if(!g)return null;p.c='gpu';p.w=GPUW[g]||200;p.mk=g+'|'+ch['Memorie video'];p.mn=g+' '+(ch['Memorie video']||'');p.ms=[ch['Tip memorie']||'',(RU()?'~':'~')+p.w+' W'];return p}
+ if(sub=='SSD'||sub=='HDD'){if(/extern|portabil|carcas/i.test(t))return null;var f=ch.Format||'',i=ch['Interfață']||'',c2=gb(ch.Capacitate);if(!c2)return null;
+  var cap2=c2>=1000?(c2/1000)+' TB':c2+' GB',kind;
+  if(sub=='HDD'){if(!/3\.5/.test(f))return null;kind='HDD'}else if(/2230|2242/.test(f))return null;else kind=/nvme/i.test(i+f)?'SSD NVMe M.2':/m\.2/i.test(f)?'SSD M.2 SATA':'SSD SATA 2.5"';
+  p.c='sto';p.mk=kind+'|'+c2;p.mn=kind+' '+cap2;p.ms=[sub=='HDD'?ch['Turație']||'':''];p.cap=c2;return p}
+ if(sub=='Surse'){var w=num(ch.Putere);if(!w||/tfx|sfx/i.test(ch.Format||''))return null;p.c='psu';p.watt=w;var ce=ch.Certificare||'';p.mk=w+'|'+ce;p.mn=w+' W'+(ce?' · '+ce:'');p.ms=[ch.Modularitate||''];return p}
+ if(sub=='Carcase'){if(!/^carcas[aă] pc/i.test(t))return null;p.c='cas';p.fm=caseFmts(ch);p.psuin=/cu surs/i.test(ch.Putere||'');var big=p.fm.ATX?'ATX':p.fm['Micro-ATX']?'Micro-ATX':'Mini-ITX';
+  p.mk=(ch.Format||'')+'|'+big+'|'+p.psuin;p.mn=(ch.Format||'Carcasă')+' · '+(RU()?'до ':'până la ')+big;p.ms=[p.psuin?T('psuin'):T('nopsu')];return p}
+ if(sub=='Coolere și ventilatoare'){var aio=/aio|lichid|liquid|loop|\b(LS|LT|LQ|LE|LM)\d{3}/i.test(tip+' '+t)&&!/AG\d|AK\d|Dark Rock|Pure Rock/i.test(t);if(!(/cooler procesor|aio/i.test(tip+' '+t))||/kit|montare|past[aă]/i.test(tip+' '+t))return null;
+  var sz=(t.match(/\b(120|240|280|360|420)\s?(mm)?\b(?!\s*mm\s*$)/i)||t.match(/(240|280|360|420)/)||[])[1];p.c='coo';p.aio=aio;
+  p.mk=aio?'aio'+(sz||''):'air';p.mn=aio?T('aio')+(sz&&sz!='120'?' '+sz+' mm':''):T('air');p.ms=[];return p}
+ return null}
+
+/* ---------- reguli de compatibilitate (a = candidat, s = piesă aleasă) ---------- */
+function clash(a,s){var A=a.c,S=s.c;
+ if(A=='cpu'&&S=='mb'||A=='mb'&&S=='cpu')return a.sock!=s.sock?T('rSock',{a:s.sock}):'';
+ if(A=='ram'&&S=='mb'||A=='mb'&&S=='ram')return a.ram&&s.ram&&a.ram!=s.ram?T('rRam',{a:s.ram}):'';
+ if(A=='ram'&&S=='cpu'){var x=cpuRam(s.sock);return x&&x!=a.ram?T('rRam',{a:x}):''}
+ if(A=='cpu'&&S=='ram'){var y=cpuRam(a.sock);return y&&y!=s.ram?T('rRam',{a:s.ram}):''}
+ if(A=='mb'&&S=='cas')return !s.fm[a.fmt]?T('rFmt'):'';
+ if(A=='cas'&&S=='mb')return !a.fm[s.fmt]?T('rFmt'):'';
+ return ''}
+function needW(sel){var w=60+(sel.cpu?sel.cpu.w:90)+(sel.gpu?sel.gpu.w:0);return Math.ceil(w*1.4/50)*50}
+
+/* ---------- stare ---------- */
+var P=[],BY={},sel={},cur=null,showBad=false,q='',flt='',reveal=0;
+function models(c){var m={},L=BY[c]||[];L.forEach(function(p){var k=p.mk,o=m[k]||(m[k]={k:k,n:p.mn,s:p.ms,v:[],min:1e12});o.v.push(p);if(p.p<o.min)o.min=p.p});
+ return Object.keys(m).map(function(k){var o=m[k];o.v.sort(function(a,b){return a.p-b.p});return o})}
+function why(p){var r=[];CATS.forEach(function(c){if(c!=p.c&&sel[c]){var x=clash(p,sel[c]);if(x)r.push(x)}});
+ if(p.c=='psu'&&(sel.cpu||sel.gpu)&&p.watt<needW(sel))r.push(T('rPw'));return r}
+
+/* ---------- desen ---------- */
+function ic(c){return '<div class="ic"><svg viewBox="0 0 24 24">'+ICON[c]+'</svg></div>'}
+function spec(p){return [p.mn].concat((p.ms||[]).filter(Boolean)).join(' · ')}
+function draw(){
+ var h='<div class="w"><h1>'+T('h1')+'</h1><p class="sub">'+T('sub')+'</p>';
+ h+='<div class="presets"><span class="sub" style="margin:0;align-self:center">'+T('pre')+'</span>'+['p1','p2','p3','p4'].map(function(k){return '<button class="chip" data-pre="'+k+'">'+T(k)+'</button>'}).join('')+'</div>';
+ h+='<div class="grid"><div class="slots">'+CATS.map(function(c){var p=sel[c];
+  return '<div class="slot'+(cur==c?' on':'')+'" data-c="'+c+'">'+ic(c)+'<div class="st"><div class="sl">'+T(c)+'</div><div class="sn'+(p?'':' e')+'">'+(p?esc(spec(p)):T('empty'))+'</div></div>'+
+   (p?'<button class="btn g" data-c="'+c+'">'+T('change')+'</button><button class="x" data-x="'+c+'" aria-label="×">×</button>':'<button class="btn g" data-c="'+c+'">'+T('choose')+'</button>')+'</div>'}).join('')+'</div>';
+ h+='<div class="sum">'+summary()+'</div></div></div>';
+ var st=state();
+ var shown=st.done&&reveal;
+ h+='<div class="mbar"><div class="t">'+(shown?lei(total()):st.n+' / '+st.of)+'<small>'+(shown?T('newp'):T('chosen'))+'</small></div>'+(shown?'<button class="btn" data-cart="1">'+T('cart')+'</button>':'<button class="btn" data-price="1"'+(st.done?'':' disabled')+'>'+T('seeprice')+'</button>')+'</div>';
+ h+='<div class="pick'+(cur?' open':'')+'"><div class="ov" data-close="1"></div><div class="pan">'+(cur?panel():'')+'</div></div>';
+ root.innerHTML=h;
+ if(cur){var inp=root.querySelector('.tools input');if(inp&&q){inp.focus();inp.setSelectionRange(q.length,q.length)}}
+ if(reveal){var r=root.querySelector('.final');if(r&&reveal==2){reveal=1;r.scrollIntoView({behavior:'smooth',block:'center'})}}
+}
+var ASM=750;   /* asamblare FastFix, de la (lei) */
+function total(){var s=ASM;CATS.forEach(function(c){if(sel[c])s+=sel[c].p});return s}
+/* piese obligatorii: placa video doar dacă procesorul nu are grafică, sursa doar dacă nu e în carcasă, răcirea doar dacă procesorul vine fără cooler */
+function state(){var miss=[],n=0,of=0;CATS.forEach(function(c){var opt=(c=='gpu'&&sel.cpu&&sel.cpu.ig)||(c=='psu'&&sel.cas&&sel.cas.psuin)||(c=='coo'&&sel.cpu&&sel.cpu.cool);
+  if(sel[c])n++;if(!opt||sel[c])of++;if(!sel[c]&&!opt)miss.push(T(c).toLowerCase())});
+ return {n:n,of:of,miss:miss,done:!miss.length&&!errs().length}}
+function errs(){var m=[];
+ if(sel.cpu&&sel.mb&&sel.cpu.sock!=sel.mb.sock)m.push(T('wSock',{a:sel.cpu.sock,b:sel.mb.sock}));
+ if(sel.ram&&sel.mb&&sel.mb.ram&&sel.ram.ram!=sel.mb.ram)m.push(T('wRam',{a:sel.ram.ram,b:sel.mb.ram}));
+ if(sel.ram&&sel.cpu&&!sel.mb){var x=cpuRam(sel.cpu.sock);if(x&&x!=sel.ram.ram)m.push(T('wCpuRam',{a:sel.cpu.sock,b:x}))}
+ if(sel.mb&&sel.cas&&!sel.cas.fm[sel.mb.fmt])m.push(T('wCase',{a:sel.mb.fmt,b:sel.cas.mn}));
+ if(sel.psu&&(sel.cpu||sel.gpu)&&sel.psu.watt<needW(sel))m.push(T('wPsu',{a:sel.psu.watt,b:needW(sel)}));
+ return m}
+function summary(){var st=state(),m=[];
+ var h='<div class="sl">'+T('yourpc')+'</div><div class="tot" style="font-size:22px">'+st.n+' / '+st.of+' '+T('parts')+'</div><div class="bar" style="margin-bottom:12px"><i style="width:'+Math.round(st.n/Math.max(st.of,1)*100)+'%"></i></div>';
+ if(sel.cpu||sel.gpu){var need=needW(sel),use=60+(sel.cpu?sel.cpu.w:90)+(sel.gpu?sel.gpu.w:0);
+  h+='<div class="pw">'+T('pw')+': <b>~'+use+' W</b> · '+T('rec')+' <b>'+need+' W</b>'+(sel.psu?'<br>'+T('psuw')+': <b>'+sel.psu.watt+' W</b>':'')+'</div>'}
+ errs().forEach(function(x){m.push(['er',x])});
+ if(sel.cpu&&!sel.cpu.ig&&!sel.gpu)m.push(['wa',T('wIgpu')]);
+ if(sel.cpu&&sel.cpu.w>=150&&sel.coo&&!sel.coo.aio)m.push(['wa',T('wHot')]);
+ if(sel.cas&&sel.cas.psuin&&sel.psu)m.push(['wa',T('wCasePsu')]);
+ if(!st.n)m.push(['wa',T('start')]);else{if(!errs().length)m.unshift(['ok',T('ok')]);if(st.miss.length)m.push(['wa',T('need',{a:st.miss.join(', ')})])}
+ h+=m.map(function(x){return '<div class="msg '+x[0]+'">'+esc(x[1])+'</div>'}).join('');
+ if(st.done&&reveal){var tot=total();
+  h+='<div class="final"><div class="fr"><div><b>'+T('asm')+'</b><small>'+T('asmd')+'</small></div><div class="fp" style="font-size:16px">'+T('from')+' '+lei(ASM)+'</div></div>'+
+   '<div class="fr"><div><b>'+T('newp')+'</b><small>'+T('newd')+'</small></div><div class="fp"><small style="display:inline">'+T('from')+'</small> '+lei(tot)+'<small>'+T('rate')+': '+lei(tot/12).replace(' lei','')+' '+T('mo')+'</small></div></div>'+
+   '<div class="fr"><div><b>'+T('shp')+'</b><small>'+T('shd')+'</small></div><div class="fp">'+T('onreq')+'</div></div></div>'+
+   '<button class="btn" data-cart="1">'+T('cart')+'</button>'}
+ else h+='<button class="btn" data-price="1"'+(st.done?'':' disabled')+'>'+T('seeprice')+'</button>'+(st.done?'':'<div class="hint">'+T('pricehint')+'</div>');
+ h+='<button class="btn g" data-share="1"'+(st.n?'':' disabled')+'>'+T('share')+'</button>'+(st.n?'<button class="btn g" data-reset="1">'+T('reset')+'</button>':'');
+ return h}
+function panel(){var c=cur,M=models(c),bad=0,ctx=CATS.filter(function(k){return k!=c&&sel[k]}).map(function(k){return T(k)+(sel[k].sock&&(k=='cpu'||k=='mb')?' '+sel[k].sock:'')});
+ M.forEach(function(o){o.bad=null;var good=o.v.filter(function(p){return !why(p).length});if(!good.length){o.bad=why(o.v[0]);bad++}else{o.v=good;o.min=good[0].p}});
+ var fl={};M.forEach(function(o){if(o.bad&&!showBad)return;var f=facet(o);if(f)fl[f]=(fl[f]||0)+1});
+ var L=M.filter(function(o){return (showBad||!o.bad)&&(!flt||facet(o)==flt)&&(!q||(o.n+' '+o.s.join(' ')).toLowerCase().indexOf(q.toLowerCase())>-1)});
+ L.sort(function(a,b){if(!!a.bad!=!!b.bad)return a.bad?1:-1;return a.min-b.min});   /* de la simplu la puternic (după preț, fără să-l arătăm) */
+ var h='<div class="ph"><h2>'+T(c)+'<button class="x" data-close="1" aria-label="×">×</button></h2>'+(ctx.length?'<div class="why">'+T('why')+' '+esc(ctx.join(', '))+'</div>':'')+
+  '<div class="tools"><input type="search" placeholder="'+T('search')+'" value="'+esc(q)+'">'+
+  (bad?'<button class="chip" data-bad="1">'+(showBad?T('hideinc'):T('showinc')+' ('+bad+')')+'</button>':'')+'</div>';
+ var fk=Object.keys(fl).sort();if(fk.length>1)h+='<div class="fl"><button class="chip'+(flt?'':' on')+'" data-f="">'+T('all')+'</button>'+fk.map(function(f){return '<button class="chip'+(flt==f?' on':'')+'" data-f="'+esc(f)+'">'+esc(f)+' · '+fl[f]+'</button>'}).join('')+'</div>';
+ h+='</div><div class="pl"><div class="why" style="margin:0 0 10px">'+T('order')+'</div>';
+ if(!L.length)h+='<div class="emp">'+T('none')+'</div>';
+ h+=L.map(function(o){var s=o.s.filter(Boolean).join(' · '),on=sel[c]&&sel[c].mk==o.k;
+  return '<div class="mo'+(o.bad?' bad':'')+'"><div class="mh">'+ic(c)+'<div class="st"><div class="mn">'+esc(o.n)+'</div>'+(s?'<div class="ms">'+esc(s)+'</div>':'')+
+   (o.bad?'<div class="mr">'+esc(o.bad.join(' · '))+'</div>':'')+'</div>'+
+   (o.bad?'':'<button class="btn'+(on?' g':'')+'" data-pk="'+esc(o.v[0].uid)+'">'+(on?'✓ ':'')+T('pick')+'</button>')+'</div></div>'}).join('');
+ return h+'</div>'}
+function facet(o){var p=o.v[0];switch(p.c){case'cpu':return /AMD/.test(p.mn)?'AMD '+p.sock:'Intel '+p.sock;case'mb':return p.sock;case'ram':return p.ram;case'gpu':return p.ch['Producător']=='AMD'?'AMD Radeon':'NVIDIA GeForce';
+ case'sto':return o.k.split('|')[0];case'psu':return p.watt<600?'< 600 W':p.watt<800?'600–750 W':p.watt<1000?'800–950 W':'1000 W+';case'cas':return p.ch.Format||'';case'coo':return p.aio?T('aio'):T('air')}return''}
+
+/* ---------- acțiuni ---------- */
+function choose(uid){var p=P.filter(function(x){return x.uid==uid})[0];if(!p)return;sel[p.c]=p;reveal=0;cur=null;q='';flt='';showBad=false;save();draw()}
+function save(){var ids=CATS.map(function(c){return sel[c]?sel[c].uid:''}).join('.');try{history.replaceState(null,'',location.pathname+location.search+(ids.replace(/\./g,'')?'#pc='+ids:''))}catch(e){}}
+function load(){var m=location.hash.match(/pc=([\d.]+)/);if(!m)return;var ids=m[1].split('.');CATS.forEach(function(c,i){var p=P.filter(function(x){return x.uid==ids[i]&&x.c==c})[0];if(p)sel[c]=p})}
+function cart(){var tot=total(),parts=CATS.filter(function(c){return sel[c]}).map(function(c){return T(c)+': '+spec(sel[c])});
+ var name=(RU()?'Компьютер под заказ (новые детали + сборка)':'Calculator configurat (piese noi + asamblare)')+' – '+parts.join('; ');
+ if(window.tcart__addProduct)window.tcart__addProduct({name:name,price:tot,amount:tot,quantity:1,uid:'pcb-'+CATS.map(function(c){return sel[c]?sel[c].uid:''}).join('-').slice(0,60),sku:'PC-CONFIG',link:location.href});
+ var b=root.querySelectorAll('[data-cart]');for(var i=0;i<b.length;i++)b[i].textContent=T('added');
+ setTimeout(function(){for(var i=0;i<b.length;i++)b[i].textContent=T('cart')},2200)}
+/* configurații gata: alegem automat după reguli simple, din ce e în stoc */
+var PRE={p1:{cpu:/i5-1[24]400\b|Ryzen 5 8600G|Ryzen 5 8500G|Ultra 5 225\b/,ram:[16,32],sto:['SSD NVMe M.2',500,1000],gpu:null,coo:0},
+ p2:{mbc:/B650|B850|B760|B860|A620|B840/,cpu:/Ryzen 5 7500F|Ryzen 5 7600|i5-14400F|i5-13400F|Ultra 5 225F/,gpu:/RTX 5060\b|RX 9060 XT/,ram:[32,32],sto:['SSD NVMe M.2',1000,1000]},
+ p3:{mbc:/B650|B850|X670|X870|B760|Z790|B860|Z890/,cpu:/Ryzen 7 7800X3D|Ryzen 7 9850X3D|Ryzen 7 9700X|i7-14700K/,gpu:/RTX 5070 Ti|RX 9070 XT|RTX 5070\b/,ram:[32,32],sto:['SSD NVMe M.2',2000,2000]},
+ p4:{mbc:/B650|B850|X670|X870|Z790|B860|Z890/,cpu:/Ryzen 9 9900X3D|Ryzen 9 7950X|Ultra 9 285K|i9-14900K|Ultra 7 265K/,gpu:/RTX 5070 Ti|RTX 5080/,ram:[64,64],sto:['SSD NVMe M.2',2000,4000]}};
+function preset(k){var R=PRE[k];sel={};var low=function(L){return L.sort(function(a,b){return a.p-b.p})[0]};
+ var cpus=(BY.cpu||[]).filter(function(p){return R.cpu.test(p.mn)});sel.cpu=low(cpus);if(!sel.cpu)return;
+ if(R.gpu)sel.gpu=low((BY.gpu||[]).filter(function(p){return R.gpu.test(p.mn)}));
+ var ok=function(c,f){return (BY[c]||[]).filter(function(p){return (!f||f(p))&&!why(p).length})};
+ sel.mb=low(ok('mb',function(p){return R.mbc&&!R.mbc.test(p.chip)?false:k=='p1'?p.fmt=='Micro-ATX':p.fmt=='ATX'||p.fmt=='Micro-ATX'}))||low(ok('mb'));
+ sel.ram=low(ok('ram',function(p){return p.cap>=R.ram[0]&&p.cap<=R.ram[1]&&(k=='p1'||/^2×/.test(p.mn.split('(')[1]||''))}))||low(ok('ram'));
+ sel.sto=low(ok('sto',function(p){return p.mk.split('|')[0]==R.sto[0]&&p.cap>=R.sto[1]&&p.cap<=R.sto[2]}))||low(ok('sto'));
+ sel.cas=low(ok('cas',function(p){return !p.psuin}));
+ sel.psu=low(ok('psu',function(p){return k=='p1'||/gold|platinum/i.test(p.mn)}))||low(ok('psu'));
+ if(!sel.cpu.cool)sel.coo=low(ok('coo',function(p){return sel.cpu.w>=150?p.aio:!p.aio&&(k=='p1'||p.p>=450)}))||low(ok('coo'));
+ CATS.forEach(function(c){if(!sel[c])delete sel[c]});reveal=0;save();draw()}
+
+root.addEventListener('click',function(e){var t=e.target,a;
+ if(a=t.closest('[data-x]')){delete sel[a.getAttribute('data-x')];reveal=0;save();draw();return}
+ if(a=t.closest('[data-pk]')){choose(a.getAttribute('data-pk'));return}
+ if(a=t.closest('[data-pre]')){preset(a.getAttribute('data-pre'));return}
+ if(t.closest('[data-close]')){cur=null;q='';flt='';showBad=false;draw();return}
+ if(t.closest('[data-cart]')){cart();return}
+ if(a=t.closest('[data-price]')){if(!a.disabled){reveal=2;draw()}return}
+ if(t.closest('[data-reset]')){sel={};reveal=0;save();draw();return}
+ if(a=t.closest('[data-share]')){var u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){a.textContent=T('copied')},function(){prompt('',u)});return}
+ if(a=t.closest('[data-bad]')){showBad=!showBad;draw();return}
+ if((a=t.closest('[data-f]'))&&a.classList.contains('chip')){flt=a.getAttribute('data-f');draw();return}
+ if(a=t.closest('.slot')){cur=a.getAttribute('data-c');draw();return}
+});
+root.addEventListener('input',function(e){if(e.target.matches('.tools input')){q=e.target.value;draw()}});
+document.addEventListener('keydown',function(e){if(e.key=='Escape'&&cur){cur=null;draw()}});
+if(window.MutationObserver)new MutationObserver(function(){if(P.length){P.forEach(function(p,i){P[i]=Object.assign(p,classify(p.raw)||{})});draw()}}).observe(H,{attributes:true,attributeFilter:['lang','data-ffx-lang']});
+
+root.innerHTML='<div class="load">'+T('load')+'</div>';
+fetch(root.getAttribute('data-index')).then(function(r){return r.json()}).then(function(d){
+ (d.p||[]).forEach(function(r){var p=classify(r);if(p){p.raw=r;P.push(p);(BY[p.c]=BY[p.c]||[]).push(p)}});
+ /* scoatem procesoarele fără nicio placă de bază în stoc și invers */
+ var sk=function(c){var o={};(BY[c]||[]).forEach(function(p){o[p.sock]=1});return o},sc=sk('cpu'),sm=sk('mb');
+ ['cpu','mb'].forEach(function(c){var o=c=='cpu'?sm:sc;BY[c]=(BY[c]||[]).filter(function(p){return o[p.sock]})});
+ P=[];CATS.forEach(function(c){P=P.concat(BY[c]||[])});
+ load();draw()}).catch(function(){root.innerHTML='<div class="load">'+T('err')+'</div>'});
+})();
+</script>

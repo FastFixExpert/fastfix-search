@@ -1,0 +1,73 @@
+<!-- FastFix Expert – banner animat „Configurează-ți PC-ul” (bloc T123). Link: /configurator-pc (RU: ?lang=ru) -->
+<div class="ffx-cfgb"><a class="ffx-cfgb-in" href="/configurator-pc">
+ <div class="ffx-cfgb-tx">
+  <div class="ffx-cfgb-k" data-ro="Nou în FastFix" data-ru="Новинка в FastFix">Nou în FastFix</div>
+  <div class="ffx-cfgb-h" data-ro="Construiește-ți calculatorul" data-ru="Соберите свой компьютер">Construiește-ți calculatorul</div>
+  <div class="ffx-cfgb-p" data-ro="Alegi piesele, noi verificăm compatibilitatea și îl asamblăm. Cu piese noi sau second-hand." data-ru="Вы выбираете детали, мы проверяем совместимость и собираем. С новыми деталями или б/у.">Alegi piesele, noi verificăm compatibilitatea și îl asamblăm. Cu piese noi sau second-hand.</div>
+  <span class="ffx-cfgb-b" data-ro="Configurează acum →" data-ru="Собрать сейчас →">Configurează acum →</span>
+ </div>
+ <svg class="ffx-cfgb-pc" viewBox="0 0 240 260" aria-hidden="true">
+  <defs><linearGradient id="ffxg" x1="0" x2="1"><stop offset="0" stop-color="#ff3d24"/><stop offset=".5" stop-color="#ffb020"/><stop offset="1" stop-color="#ff3d24"/></linearGradient></defs>
+  <rect class="c-case" x="30" y="10" width="180" height="240" rx="14"/>
+  <rect class="c-glass" x="42" y="22" width="156" height="216" rx="8"/>
+  <g class="c-mb"><rect x="58" y="34" width="110" height="140" rx="4"/><path d="M66 150h60M66 158h44" /></g>
+  <g class="c-cpu"><rect x="92" y="52" width="34" height="34" rx="3"/><rect x="100" y="60" width="18" height="18" rx="2" class="core"/></g>
+  <g class="c-ram"><rect x="136" y="44" width="7" height="56" rx="1.5"/><rect x="148" y="44" width="7" height="56" rx="1.5"/></g>
+  <g class="c-gpu"><rect x="56" y="112" width="128" height="30" rx="5"/><circle cx="84" cy="127" r="10" class="fan"/><circle cx="118" cy="127" r="10" class="fan"/><path class="led" d="M150 120h26"/></g>
+  <g class="c-psu"><rect x="56" y="198" width="80" height="30" rx="4"/><circle cx="80" cy="213" r="9" class="fan"/></g>
+  <g class="c-ssd"><rect x="148" y="200" width="36" height="22" rx="3"/></g>
+  <g class="c-fan"><circle cx="181" cy="60" r="11" class="fan big"/><circle cx="181" cy="92" r="11" class="fan big"/></g>
+  <rect class="c-rgb" x="42" y="22" width="156" height="216" rx="8"/>
+  <path class="c-ok" d="M96 190l14 14 30-30"/>
+ </svg>
+</a></div>
+<style>
+.ffx-cfgb,.ffx-cfgb *{box-sizing:border-box}.ffx-cfgb{padding:20px 16px;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.ffx-cfgb-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#111;color:#fff;border-radius:20px;padding:28px 40px;text-decoration:none;overflow:hidden;position:relative}
+.ffx-cfgb-in:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 75% 50%,rgba(208,36,14,.45),transparent 45%);animation:ffxglow 6s ease-in-out infinite;pointer-events:none}
+.ffx-cfgb-tx{position:relative;max-width:560px}
+.ffx-cfgb-k{display:inline-block;background:#D0240E;color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.ffx-cfgb-h{font-size:36px;line-height:1.1;font-weight:800;margin:12px 0 8px}
+.ffx-cfgb-p{font-size:16px;line-height:1.45;color:#c9cbd0;margin-bottom:18px}
+.ffx-cfgb-b{display:inline-block;background:#D0240E;color:#fff;font-weight:800;padding:13px 20px;border-radius:12px;transition:transform .15s,background .15s}
+.ffx-cfgb-in:hover .ffx-cfgb-b{background:#B01E0B;transform:translateX(4px)}
+.ffx-cfgb-pc{position:relative;width:220px;height:240px;flex:0 0 220px}
+.ffx-cfgb-pc *{fill:none;stroke:#e9eaee;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.ffx-cfgb-pc .c-case{stroke:#6b6f78}.ffx-cfgb-pc .c-glass{stroke:#2c2f36;fill:#16181c}
+.ffx-cfgb-pc .c-mb rect{fill:#1d2026;stroke:#4b4f58}.ffx-cfgb-pc .c-mb path{stroke:#4b4f58}
+.ffx-cfgb-pc .c-cpu rect{fill:#2a2d34}.ffx-cfgb-pc .core{fill:#D0240E!important;stroke:none!important}
+.ffx-cfgb-pc .c-ram rect{fill:#2a2d34;stroke:#ffb020}
+.ffx-cfgb-pc .c-gpu rect{fill:#24272e}.ffx-cfgb-pc .led{stroke:url(#ffxg);stroke-width:4}
+.ffx-cfgb-pc .c-psu rect,.ffx-cfgb-pc .c-ssd rect{fill:#24272e}
+.ffx-cfgb-pc .fan{stroke-dasharray:6 4;transform-box:fill-box;transform-origin:center}
+.ffx-cfgb-pc .c-rgb{stroke:url(#ffxg);stroke-width:3;opacity:0}
+.ffx-cfgb-pc .c-ok{stroke:#3ddc84;stroke-width:6;stroke-dasharray:70;stroke-dashoffset:70;opacity:0}
+/* asamblare în buclă: 7 s */
+.ffx-cfgb-pc g{opacity:0;animation-duration:7s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.ffx-cfgb-pc .c-mb{animation-name:ffx1}.ffx-cfgb-pc .c-cpu{animation-name:ffx2}.ffx-cfgb-pc .c-ram{animation-name:ffx3}.ffx-cfgb-pc .c-gpu{animation-name:ffx4}
+.ffx-cfgb-pc .c-ssd{animation-name:ffx5}.ffx-cfgb-pc .c-psu{animation-name:ffx6}.ffx-cfgb-pc .c-fan{animation-name:ffx7}
+.ffx-cfgb-pc .c-rgb{animation:ffxrgb 7s infinite}.ffx-cfgb-pc .c-ok{animation:ffxok 7s infinite}
+.ffx-cfgb-pc .fan{animation:ffxspin 1s linear infinite}
+@keyframes ffx1{0%,4%{opacity:0;transform:translateY(-40px)}12%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ffx2{0%,12%{opacity:0;transform:translateY(-70px)}20%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ffx3{0%,20%{opacity:0;transform:translateY(-70px)}28%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ffx4{0%,28%{opacity:0;transform:translateX(-120px)}38%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ffx5{0%,38%{opacity:0;transform:translateX(80px)}45%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ffx6{0%,45%{opacity:0;transform:translateY(60px)}53%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ffx7{0%,53%{opacity:0;transform:scale(.3)}60%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ffxrgb{0%,62%{opacity:0}68%,92%{opacity:1}100%{opacity:0}}
+@keyframes ffxok{0%,70%{opacity:0;stroke-dashoffset:70}78%{opacity:1;stroke-dashoffset:0}88%{opacity:1;stroke-dashoffset:0}94%,100%{opacity:0}}
+@keyframes ffxspin{to{transform:rotate(360deg)}}
+@keyframes ffxglow{0%,100%{transform:translateX(0)}50%{transform:translateX(-8%)}}
+@media (prefers-reduced-motion:reduce){.ffx-cfgb-pc g,.ffx-cfgb-pc .c-rgb{animation:none!important;opacity:1}.ffx-cfgb-pc .fan,.ffx-cfgb-in:before{animation:none!important}}
+@media (max-width:700px){.ffx-cfgb-in{flex-direction:column-reverse;align-items:flex-start;padding:22px 20px;gap:8px}.ffx-cfgb-h{font-size:26px}.ffx-cfgb-p{font-size:14.5px}
+ .ffx-cfgb-pc{width:150px;height:164px;flex-basis:auto;align-self:center}.ffx-cfgb-b{width:100%;text-align:center}.ffx-cfgb-tx{width:100%}}
+</style>
+<script>
+(function(){var H=document.documentElement;
+ function ru(){return /^ru/i.test(H.getAttribute('data-ffx-lang')||H.lang||'')||/[?&]lang=ru/i.test(location.search)}
+ function apply(){var r=ru();document.querySelectorAll('.ffx-cfgb [data-ro]').forEach(function(e){var t=e.getAttribute(r?'data-ru':'data-ro');if(e.textContent!==t)e.textContent=t});
+  document.querySelectorAll('.ffx-cfgb-in').forEach(function(a){a.href='/configurator-pc'+(r?'?lang=ru':'')})}
+ apply();if(window.MutationObserver)new MutationObserver(apply).observe(H,{attributes:true,attributeFilter:['lang','data-ffx-lang']});
+})();
+</script>

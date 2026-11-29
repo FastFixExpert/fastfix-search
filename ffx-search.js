@@ -232,7 +232,7 @@
     st.textContent = '.ffxs{position:fixed;z-index:100000;background:#fff;border:1px solid #ddd;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14);font-family:inherit;font-size:14px;line-height:1.3;color:#111;max-height:70vh;overflow-y:auto}' +
       '.ffxs a{display:flex;gap:10px;align-items:center;padding:8px 12px;color:#111!important;text-decoration:none!important}.ffxs a:hover,.ffxs a.on{background:#f4f4f4}' +
       '.ffxs img{width:44px;height:44px;object-fit:contain;flex:none;border-radius:6px;background:#fff}.ffxs span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}' +
-      '.ffxs b{white-space:nowrap;font-weight:700}.ffxs .ffxs__all{justify-content:center;font-weight:700;border-top:1px solid #eee;color:#E5352B!important}.ffxs .ffxs__nf{padding:12px;color:#666}';
+      '.ffxs b{white-space:nowrap;font-weight:700}.ffxs .ffxs__all{justify-content:center;font-weight:700;border-top:1px solid #eee;color:#E5352B!important}.ffxs .ffxs__nf{padding:12px;color:#666}.ffxs .ffxs__cfg{background:#111;color:#fff!important;font-weight:700;border-radius:8px;margin:4px}.ffxs .ffxs__cfg:hover,.ffxs .ffxs__cfg.on{background:#D0240E}';
     document.head.appendChild(st);
   }
   function attach(inp) {
@@ -246,8 +246,10 @@
       load().then(function (ok) {
         if (!ok || inp.value.trim() !== q) { if (!ok) box.hidden = true; return; }
         var RU = isRU(), TX = RU ? TXT.ru : TXT.ro, r = search(q, { limit: 6 }), url = '/catalog?q=' + encodeURIComponent(q) + (RU ? '&lang=ru' : '');
-        box.innerHTML = r.items.length ? r.items.map(function (p) { return '<a href="' + esc(p.u) + '"><img src="' + esc(TH(p.img, 100)) + '" alt="" loading="lazy"><span>' + esc(p.t) + '</span><b>' + fmt(p.p) + ' ' + TX.lei + '</b></a>'; }).join('') +
-          '<a class="ffxs__all" href="' + url + '">' + TX.all + ' (' + r.total + ') →</a>' : '<div class="ffxs__nf">' + TX.nf + '</div>';
+        // configuratorul PC: rând fix sus când cineva caută un calculator / asamblare
+        var cfg = /configur|asambl|constru|calculat|\bpc\b|desktop|компьют|собра|сбор|конфигур|(^|\s)пк($|\s)/i.test(q) ? '<a class="ffxs__cfg" href="/configurator-pc' + (RU ? '?lang=ru' : '') + '">' + (RU ? '🛠 Соберите свой компьютер →' : '🛠 Configurează-ți calculatorul →') + '</a>' : '';
+        box.innerHTML = cfg + (r.items.length ? r.items.map(function (p) { return '<a href="' + esc(p.u) + '"><img src="' + esc(TH(p.img, 100)) + '" alt="" loading="lazy"><span>' + esc(p.t) + '</span><b>' + fmt(p.p) + ' ' + TX.lei + '</b></a>'; }).join('') +
+          '<a class="ffxs__all" href="' + url + '">' + TX.all + ' (' + r.total + ') →</a>' : '<div class="ffxs__nf">' + TX.nf + '</div>');
         box.hidden = false; place();
       });
     }
