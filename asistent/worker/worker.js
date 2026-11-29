@@ -42,7 +42,7 @@ function validate(messages, maxTurns) {
     for (const b of blocks) {
       if (m.role === "user") {
         if (b.type === "text") {
-          if (typeof b.text !== "string" || b.text.length > MAX_USER_TEXT + 200) return "text_length";
+          if (typeof b.text !== "string" || b.text.length > MAX_USER_TEXT + 600) return "text_length";
           userTexts++;
         } else if (b.type === "tool_result") {
           if (typeof b.tool_use_id !== "string") return "tool_result";
