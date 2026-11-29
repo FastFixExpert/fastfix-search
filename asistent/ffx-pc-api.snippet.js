@@ -1,6 +1,6 @@
 /* ---------- API pentru asistentul AI (asistent/ffx-asistent.js) ----------
    Se lipește ÎN INTERIORUL funcției configuratorului (ffx-configurator.html),
-   chiar înainte de rândul  root.innerHTML='<div class="load">'+T('load')+'</div>';
+   chiar înainte de rândul care pune mesajul de încărcare (root.innerHTML = ... T('load') ...).
    Nu schimbă nimic din comportamentul configuratorului: doar expune window.ffxPC,
    pe care îl folosește asistentul ca să caute piese și să completeze configurația pe ecran. */
 window.ffxPC=(function(){
@@ -35,8 +35,10 @@ window.ffxPC=(function(){
   return {category:c,found:n,shown:out.length,items:out,hint:n>out.length?'Sunt mai multe; restrânge cu query sau max_price.':undefined}}
  function setPart(a){var id=String(a.id||''),p=P.filter(function(x){return x.uid==id})[0];if(!p)throw new Error('Nu există piesa cu id '+id+'. Caută din nou cu search_parts.');
   var r=why(p);if(r.length&&!a.replace_incompatible)throw new Error('Incompatibilă cu configurația: '+r.join('; ')+'. Repetă cu replace_incompatible=true ca să înlocuiești piesele care nu se potrivesc.');
+  /* disc în plus: îl punem în primul loc liber sto2–sto4 (dacă configuratorul le are) */
+  if(a.extra_drive&&p.c=='sto'&&typeof XST!='undefined'){var k=XST.filter(function(x){return !sel[x]})[0];if(!k)throw new Error('Sunt deja 4 discuri.');cur=k}
   choose(p.uid,!!a.second_hand||p.old,!!a.replace_incompatible);return config()}
- function removePart(a){var c=a.category;if(!sel[c])return config();if(LAST)LAST.cats=LAST.cats.filter(function(x){return x!=c});delete sel[c];delete SH[c];reveal=0;save();draw();return config()}
+ function removePart(a){var c=a.category;if(CATS.indexOf(c)<0)throw new Error('category necunoscută');if(!sel[c])return config();if(LAST)LAST.cats=LAST.cats.filter(function(x){return x!=c});delete sel[c];delete SH[c];reveal=0;save();draw();return config()}
  var PURS={game:1,work:1,office:1},STYS={pq:1,prem:1,eco:1};
  function auto(a){var pu=PURS[a.purpose]?a.purpose:PUR,st=STYS[a.style]?a.style:STY;PUR=pu;STY=st;autoFill(pu,st);return config()}
  var MYALT=null;

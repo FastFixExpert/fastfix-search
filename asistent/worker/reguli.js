@@ -85,6 +85,7 @@ export const TOOLS = [
         id: { type: "string" },
         second_hand: { type: "boolean", description: "true = varianta second-hand (6 luni garanție)." },
         replace_incompatible: { type: "boolean" },
+        extra_drive: { type: "boolean", description: "true = pentru SSD/HDD, adaugă-l ca disc în plus, fără să-l înlocuiască pe cel principal." },
       },
       required: ["id"],
       additionalProperties: false,
@@ -92,8 +93,13 @@ export const TOOLS = [
   },
   {
     name: "remove_part",
-    description: "Scoate de pe ecran piesa dintr-o categorie. Returnează configurația nouă.",
-    input_schema: { type: "object", properties: { category: CATEGORY }, required: ["category"], additionalProperties: false },
+    description: "Scoate de pe ecran piesa dintr-o categorie (sto2, sto3, sto4 = discurile în plus). Returnează configurația nouă.",
+    input_schema: {
+      type: "object",
+      properties: { category: { type: "string", enum: ["cpu", "mb", "ram", "gpu", "sto", "sto2", "sto3", "sto4", "psu", "cas", "coo"] } },
+      required: ["category"],
+      additionalProperties: false,
+    },
   },
   {
     name: "build_for_budget",
