@@ -594,7 +594,7 @@ window.ffxPC=(function(){
    var tx=nz(o.n+' '+(o.s||[]).join(' ')+' '+o.k+' '+v.map(function(p){return p.t}).join(' '));
    if(words.length&&!words.every(function(w){return !w||tx.indexOf(w)>-1}))return;
    var nw=v.filter(function(p){return !p.x}),first=nw[0]||v[0],old=!!first.old,
-    pn=old?null:(nw[0]?nw[0].p:(EST[c+'|'+o.k]||first.p)),ps=shp(c,o.k,o.min,first);
+    pn=old?null:(nw[0]?nw[0].p:(EST[c+'|'+o.k]||first.p)),ps=nw.length?shOf(nw[0].p,c,nw[0]):shp(c,o.k,o.min,first);/* în stoc: din prețul real, nu din tabelul orientativ EST */
    if(max&&Math.min(pn||1e12,ps)>max)return;
    out.push({id:first.uid,model:[o.n].concat((o.s||[]).filter(Boolean)).join(' · '),product:nw[0]?clean(nw[0].t):null,
     new_price:pn,new_in_stock:!!nw.length,new_variants_in_stock:nw.length,second_hand_price_from:ps,only_second_hand:old,
