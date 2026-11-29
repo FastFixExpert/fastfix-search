@@ -10,7 +10,7 @@ Chat în pagina /configurator-pc: clientul scrie ce vrea (scop, buget, întrebă
 - `build-proba.py` – face pagina de probă (configurator + chat) care folosește contul claude.ai al celui care o deschide în loc de server: `python3 asistent/build-proba.py configurator/ffx-configurator.html <out>/index.html` + `ffx-cfg-index.json` alături.
 
 ## Regulile magazinului (în `worker/reguli.js`)
-Nou 24 luni garanție; second-hand 6 luni, „de la”, ~−25%, la comandă; asamblare de la 750 lei; rate 0% doar cu toate piesele noi; comanda din configurator sau la +373 78 348 348; nu cere date personale; prețuri doar din unelte.
+Nou 24 luni garanție; second-hand 6 luni, „de la”, ~−25% la CPU/GPU/placă de bază, −50% la restul (SHK în configurator), la comandă; asamblare de la 750 lei; rate 0% doar cu toate piesele noi; comanda din configurator sau la +373 78 348 348; nu cere date personale; prețuri doar din unelte.
 
 ## Ce trebuie pentru lansare (de la ION)
 1. Cont la Anthropic (console.anthropic.com), card, limită lunară de cheltuieli, cheie API.
