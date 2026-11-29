@@ -119,7 +119,7 @@ ro:{h1:'Configurează-ți calculatorul',sub:'Alege piesele în ce ordine vrei. D
  cpu:'Procesor',mb:'Placă de bază',ram:'Memorie RAM',gpu:'Placă video',sto:'Stocare (SSD / HDD)',psu:'Sursă de alimentare',cas:'Carcasă',coo:'Răcire procesor',
  ord:'la comandă',unk:'Prețul pentru {a} îl confirmăm la telefon.',ownq:'Nu găsești modelul?',ownd:'Scrie-l și îl căutăm noi, nou sau second-hand. Compatibilitatea o verificăm noi.',ownph:'ex.: RTX 3060 Ti, i7-9700K…',ownadd:'Adaugă',ownnote:'scris de tine, verificăm noi',
  choose:'Alege',change:'Schimbă',empty:'Nealeasă',yourpc:'Calculatorul tău',parts:'piese alese',chosen:'piese alese',seeprice:'Vezi prețul',pricehint:'Prețul final, cu piese noi și second-hand, apare după ce alegi toate piesele necesare.',newp:'Cu piese noi',newd:'piese + asamblare, garanție 24 de luni',asm:'Asamblare și testare FastFix',asmd:'inclusă în preț',shp:'Cu piese second-hand',shd:'verificate în service-ul FastFix, garanție 6 luni',onreq:'la cerere',order:'Ordonate de la cele mai simple la cele mai puternice.',total:'Total configurație',rate:'sau în rate 0%',mo:'lei/lună',pw:'Consum estimat',psuw:'Sursă aleasă',rec:'recomandat minim',
- cart:'Comandă cu piese noi',shs:'second-hand',sofar:'Până acum, cu piese noi',withasm:'cu asamblare',estn:'Prețul pentru {a} e orientativ (la comandă), îl confirmăm la telefon.',cartsh:'Comandă cu piese second-hand',added:'Adăugat în coș',share:'Copiază linkul configurației',copied:'Link copiat',reset:'Începe de la zero',
+ cart:'Comandă cu piese noi',shs2:'Second-hand',onlysh:'doar second-hand, la comandă',nonew:'Cu piese noi nu se poate: {a} se găsește doar second-hand.',shs:'second-hand',sofar:'Până acum, cu piese noi',withasm:'cu asamblare',estn:'Prețul pentru {a} e orientativ (la comandă), îl confirmăm la telefon.',cartsh:'Comandă cu piese second-hand',added:'Adăugat în coș',share:'Copiază linkul configurației',copied:'Link copiat',reset:'Începe de la zero',
  from:'de la',var:'variante',var1:'variantă',pick:'Alege',pickc:'Alege cel mai ieftin',show:'Vezi modelele concrete',hide:'Ascunde',
  search:'Caută în listă…',sort1:'Preț crescător',sort2:'Preț descrescător',sort3:'Popularitate',all:'Toate',
  incomp:'incompatibile ascunse',showinc:'Arată și incompatibilele',hideinc:'Ascunde incompatibilele',why:'Arătăm doar ce se potrivește cu:',
@@ -137,7 +137,7 @@ ru:{h1:'Соберите свой компьютер',sub:'Выбирайте к
  cpu:'Процессор',mb:'Материнская плата',ram:'Оперативная память',gpu:'Видеокарта',sto:'Накопитель (SSD / HDD)',psu:'Блок питания',cas:'Корпус',coo:'Охлаждение процессора',
  ord:'под заказ',unk:'Цену для {a} подтвердим по телефону.',ownq:'Не нашли модель?',ownd:'Напишите её, мы найдём новую или б/у. Совместимость проверим сами.',ownph:'напр.: RTX 3060 Ti, i7-9700K…',ownadd:'Добавить',ownnote:'вы указали, мы проверим',
  choose:'Выбрать',change:'Изменить',empty:'Не выбрано',yourpc:'Ваш компьютер',parts:'деталей выбрано',chosen:'деталей выбрано',seeprice:'Узнать цену',pricehint:'Итоговая цена, с новыми и б/у деталями, появится, когда выберете все нужные детали.',newp:'С новыми деталями',newd:'детали + сборка, гарантия 24 месяца',asm:'Сборка и тестирование FastFix',asmd:'включены в цену',shp:'С деталями б/у',shd:'проверены в сервисе FastFix, гарантия 6 месяцев',onreq:'по запросу',order:'От простых к самым мощным.',total:'Итого за сборку',rate:'или в рассрочку 0%',mo:'лей/мес.',pw:'Расчётное потребление',psuw:'Выбранный БП',rec:'рекомендуем минимум',
- cart:'Заказать с новыми деталями',shs:'б/у',sofar:'Пока что, с новыми деталями',withasm:'со сборкой',estn:'Цена для {a} ориентировочная (под заказ), подтвердим по телефону.',cartsh:'Заказать с деталями б/у',added:'Добавлено в корзину',share:'Скопировать ссылку на сборку',copied:'Ссылка скопирована',reset:'Начать заново',
+ cart:'Заказать с новыми деталями',shs2:'Б/у',onlysh:'только б/у, под заказ',nonew:'С новыми деталями нельзя: {a} есть только б/у.',shs:'б/у',sofar:'Пока что, с новыми деталями',withasm:'со сборкой',estn:'Цена для {a} ориентировочная (под заказ), подтвердим по телефону.',cartsh:'Заказать с деталями б/у',added:'Добавлено в корзину',share:'Скопировать ссылку на сборку',copied:'Ссылка скопирована',reset:'Начать заново',
  from:'от',var:'вариантов',var1:'вариант',pick:'Выбрать',pickc:'Выбрать самый дешёвый',show:'Посмотреть конкретные модели',hide:'Скрыть',
  search:'Поиск в списке…',sort1:'Сначала дешёвые',sort2:'Сначала дорогие',sort3:'Популярные',all:'Все',
  incomp:'несовместимых скрыто',showinc:'Показать и несовместимые',hideinc:'Скрыть несовместимые',why:'Показываем только то, что подходит к:',
@@ -180,7 +180,12 @@ var cpuTdp=function(n){if(/FX-9/.test(n))return 220;if(/FX-/.test(n))return 125;
  if(/Intel/.test(n)&&/\dK/.test(n))return hi?250:mid?220:150;if(/X3D/.test(n))return hi?170:120;if(/\d{4}X/.test(n))return hi?170:105;return hi?125:65};
 var GPUW={'GT 710':20,'GT 730':25,'GT 1030':30,'RTX 3050':130,'RTX 3060':170,'RTX 4060':115,'RTX 4060 Ti':165,'RTX 5060':145,'RTX 5060 Ti':180,'RTX 4070':200,'RTX 5070':250,'RTX 5070 Ti':300,'RTX 5080':360,'RTX 5090':575,'RX 7600':165,'RX 9060 XT':160,'RX 9070 GRE':220,'RX 9070':220,'RX 9070 XT':304};
 var cpuRam=function(sock){return /AM5|LGA1851/.test(sock)?'DDR5':/AM4|LGA1200|LGA1151 v2|LGA2011-3/.test(sock)?'DDR4':/LGA115[056]|AM3|FM2/.test(sock)?'DDR3':''};
-function classify(r){var t=r[1],ch=r[11]||{},sub=ch.Subcategorie||'',tip=r[10]||'',p={uid:r[0],t:t.replace(/\s*,?\s*\|\s*/g,' ').replace(/,\s*,/g,',').replace(/,\s*$/,''),sku:r[2],p:r[3],o:r[4],img:img(r[5]),u:r[6],br:r[8]||'',ch:ch,pop:0};
+function classify(r){var p=classify0(r);if(p)p.old=p.x&&isOld(p);return p}
+/* piese care nu se mai vând noi: doar preț second-hand */
+function isOld(p){var k=p.mk||'';if(p.c=='cpu'||p.c=='mb'){if(/LGA115|LGA1200|AM3/.test(p.sock))return true;return p.c=='cpu'?/Ryzen \d [123]\d{3}/.test(k):/^(A320|B350|X470)$/.test(p.chip)}
+ if(p.c=='ram')return p.ram=='DDR3';if(p.c=='gpu')return /^GTX|^RTX 20|^RX [45]\d\d\b|^RX 5\d{3}|Vega|^RTX 30[789]0|^RX 6[89]\d0/.test(k);return false}
+function olds(){return CATS.filter(function(c){return sel[c]&&sel[c].old}).map(function(c){return sel[c].mn})}
+function classify0(r){var t=r[1],ch=r[11]||{},sub=ch.Subcategorie||'',tip=r[10]||'',p={uid:r[0],t:t.replace(/\s*,?\s*\|\s*/g,' ').replace(/,\s*,/g,',').replace(/,\s*$/,''),sku:r[2],p:r[3],o:r[4],img:img(r[5]),u:r[6],br:r[8]||'',ch:ch,pop:0};
  if(!(p.p>0))return null;p.x=/^x-/.test(p.uid);
  if(sub=='Procesoare'){var n=cpuModel(t);p.c='cpu';p.sock=ch.Socket||'';p.ig=ch['Grafică integrată']!='Nu'&&!/F\b|KF\b|Fără grafic/i.test(n+' '+t);p.cool=/box/i.test(ch.Ambalaj||'')&&!/fără cooler/i.test(t);p.w=cpuTdp(n);
   p.mk=n;p.mn=n;p.ms=[p.sock,(ch.Nuclee?ch.Nuclee+' '+T('cores'):''),p.ig?T('igpu'):T('noigpu')];p.vn=(ch.Ambalaj||'')+(p.cool?'':' · '+(RU()?'без кулера':'fără cooler'));return p}
@@ -294,7 +299,7 @@ function draw(){
  h+='<div class="sum">'+summary()+'</div></div></div>';
  var st=state();
  var shown=st.done&&reveal;
- h+='<div class="mbar"><div class="t">'+(shown?lei(total()):st.n+' / '+st.of)+'<small>'+(shown?T('newp'):T('chosen'))+'</small></div>'+(shown?'<button class="btn" data-cart="1">'+T('cart')+'</button>':'<button class="btn" data-price="1"'+(st.done?'':' disabled')+'>'+T('seeprice')+'</button>')+'</div>';
+ h+='<div class="mbar"><div class="t">'+(shown?lei(olds().length?shTot():total()):st.n+' / '+st.of)+'<small>'+(shown?T(olds().length?'shp':'newp'):T('chosen'))+'</small></div>'+(shown?(olds().length?'<button class="btn" data-cart="2">'+T('cartsh')+'</button>':'<button class="btn" data-cart="1">'+T('cart')+'</button>'):'<button class="btn" data-price="1"'+(st.done?'':' disabled')+'>'+T('seeprice')+'</button>')+'</div>';
  h+='<div class="pick'+(cur?' open':'')+'"><div class="ov" data-close="1"></div><div class="pan">'+(cur?panel():'')+'</div></div>';
  root.innerHTML=h;
  if(cur){var inp=root.querySelector('.tools input');if(inp&&q){inp.focus();inp.setSelectionRange(q.length,q.length)}}
@@ -319,7 +324,7 @@ function errs(){var SEL=window.__ffxsel=sel0(),m=[],sel={};CATS.forEach(function
  if(sel.psu&&(sel.cpu||sel.gpu)&&sel.psu.watt<needW(sel))m.push(T('wPsu',{a:sel.psu.watt,b:needW(sel)}));
  return m}
 function summary(){var st=state(),m=[];
- var h='<div class="sl">'+T('yourpc')+'</div><div class="tot" style="font-size:22px">'+st.n+' / '+st.of+' '+T('parts')+'</div><div class="bar" style="margin-bottom:12px"><i style="width:'+Math.round(st.n/Math.max(st.of,1)*100)+'%"></i></div>'+(st.n&&!(st.done&&reveal)?'<div class="pw">'+T('sofar')+': <b>'+T('from')+' '+lei(total())+'</b> <small>('+T('withasm')+')</small><br>'+T('shs')+': <b>'+T('from')+' '+lei(shTot())+'</b></div>':'');
+ var h='<div class="sl">'+T('yourpc')+'</div><div class="tot" style="font-size:22px">'+st.n+' / '+st.of+' '+T('parts')+'</div><div class="bar" style="margin-bottom:12px"><i style="width:'+Math.round(st.n/Math.max(st.of,1)*100)+'%"></i></div>'+(st.n&&!(st.done&&reveal)?'<div class="pw">'+(olds().length?'':T('sofar')+': <b>'+T('from')+' '+lei(total())+'</b> <small>('+T('withasm')+')</small><br>')+T('shs')+': <b>'+T('from')+' '+lei(shTot())+'</b>'+(olds().length?' <small>('+T('withasm')+')</small>':'')+'</div>':'');
  if(sel.cpu||sel.gpu){var need=needW(sel),use=60+(sel.cpu?sel.cpu.w:90)+(sel.gpu?sel.gpu.w:0);
   h+='<div class="pw">'+T('pw')+': <b>~'+use+' W</b> · '+T('rec')+' <b>'+need+' W</b>'+(sel.psu&&sel.psu.watt?'<br>'+T('psuw')+': <b>'+sel.psu.watt+' W</b>':'')+'</div>'}
  errs().forEach(function(x){m.push(['er',x])});
@@ -330,16 +335,20 @@ function summary(){var st=state(),m=[];
  h+=m.map(function(x){return '<div class="msg '+x[0]+'">'+esc(x[1])+'</div>'}).join('');
  if(st.done&&reveal){var tot=total();
   h+='<div class="final"><div class="fr"><div><b>'+T('asm')+'</b><small>'+T('asmd')+'</small></div><div class="fp" style="font-size:16px">'+T('from')+' '+lei(ASM)+'</div></div>'+
-   '<div class="fr"><div><b>'+T('newp')+'</b><small>'+T('newd')+'</small></div><div class="fp"><small style="display:inline">'+T('from')+'</small> '+lei(tot)+'<small>'+T('rate')+': '+lei(tot/12).replace(/ (lei|лей)$/,'')+' '+T('mo')+'</small></div></div>'+(unknown().length?'<div class="msg wa" style="margin:0 0 8px">'+esc(T('unk',{a:unknown().join(', ')}))+'</div>':'')+(estd().length?'<div class="msg wa" style="margin:0 0 8px">'+esc(T('estn',{a:estd().join(', ')}))+'</div>':'')+
+   (olds().length?'<div class="msg wa" style="margin:8px 0">'+esc(T('nonew',{a:olds().join(', ')}))+'</div>':'<div class="fr"><div><b>'+T('newp')+'</b><small>'+T('newd')+'</small></div><div class="fp"><small style="display:inline">'+T('from')+'</small> '+lei(tot)+'<small>'+T('rate')+': '+lei(tot/12).replace(/ (lei|лей)$/,'')+' '+T('mo')+'</small></div></div>')+(unknown().length?'<div class="msg wa" style="margin:0 0 8px">'+esc(T('unk',{a:unknown().join(', ')}))+'</div>':'')+(estd().length?'<div class="msg wa" style="margin:0 0 8px">'+esc(T('estn',{a:estd().join(', ')}))+'</div>':'')+
    '<div class="fr"><div><b>'+T('shp')+'</b><small>'+T('shd')+'</small></div><div class="fp"><small style="display:inline">'+T('from')+'</small> '+lei(shTot())+'</div></div></div>'+
-   '<button class="btn" data-cart="1">'+T('cart')+'</button><button class="btn g" data-cart="2">'+T('cartsh')+'</button>'}
+   (olds().length?'<button class="btn" data-cart="2">'+T('cartsh')+'</button>':'<button class="btn" data-cart="1">'+T('cart')+'</button><button class="btn g" data-cart="2">'+T('cartsh')+'</button>')}
  else h+='<button class="btn" data-price="1"'+(st.done?'':' disabled')+'>'+T('seeprice')+'</button>'+(st.done?'':'<div class="hint">'+T('pricehint')+'</div>');
  h+='<button class="btn g" data-share="1"'+(st.n?'':' disabled')+'>'+T('share')+'</button>'+(st.n?'<button class="btn g" data-reset="1">'+T('reset')+'</button>':'');
  return h}
+/* căutare tolerantă: „i5 12400” găsește „i5-12400F”, fără spații/cratime/majuscule/diacritice */
+function nz(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9а-яё]+/g,'')}
+function match(o){if(!q)return true;var tx=o._nz||(o._nz=nz(o.n+' '+o.s.join(' ')+' '+o.k+' '+o.v.map(function(p){return p.t}).join(' ')));
+ return q.split(/[\s,;]+/).every(function(w){w=nz(w);return !w||tx.indexOf(w)>-1})}
 function panel(){var c=cur,M=models(c),bad=0,ctx=CATS.filter(function(k){return k!=c&&sel[k]}).map(function(k){return T(k)+(sel[k].sock&&(k=='cpu'||k=='mb')?' '+sel[k].sock:'')});
  M.forEach(function(o){o.bad=null;var good=o.v.filter(function(p){return !why(p).length});if(!good.length){o.bad=why(o.v[0]);bad++}else{o.v=good;o.min=good[0].p}});
  var fl={};M.forEach(function(o){if(o.bad&&!showBad)return;var f=facet(o);if(f)fl[f]=(fl[f]||0)+1});
- var L=M.filter(function(o){return (showBad||!o.bad)&&(!flt||facet(o)==flt)&&(!q||(o.n+' '+o.s.join(' ')).toLowerCase().indexOf(q.toLowerCase())>-1)});
+ var L=M.filter(function(o){return (showBad||!o.bad)&&(!flt||facet(o)==flt)&&match(o)});
  L.sort(function(a,b){if(!!a.bad!=!!b.bad)return a.bad?1:-1;var sk=function(o){return (c=='gpu'||c=='cpu')&&EST[c+'|'+o.k]||o.min};return sk(a)-sk(b)});   /* de la simplu la puternic (după preț, fără să-l arătăm) */
  var h='<div class="ph"><h2>'+T(c)+'<button class="x" data-close="1" aria-label="×">×</button></h2>'+(ctx.length?'<div class="why">'+T('why')+' '+esc(ctx.join(', '))+'</div>':'')+
   '<div class="tools"><input type="search" placeholder="'+T('search')+'" value="'+esc(q)+'">'+
@@ -349,7 +358,7 @@ function panel(){var c=cur,M=models(c),bad=0,ctx=CATS.filter(function(k){return 
  if(!L.length)h+='<div class="emp">'+T('none')+'</div>';
  h+=L.map(function(o){var s=o.s.filter(Boolean).join(' · '),on=sel[c]&&sel[c].mk==o.k;
   return '<div class="mo'+(o.bad?' bad':'')+'"><div class="mh">'+ic(c)+'<div class="st"><div class="mn">'+esc(o.n)+'</div>'+(s?'<div class="ms">'+esc(s)+'</div>':'')+
-   (o.bad?'<div class="mr">'+esc(o.bad.join(' · '))+'</div>':'')+'<div class="mpr">'+T('from')+' '+lei(o.min)+' <small>· '+T('shs')+' '+T('from')+' '+lei(shOf(o.min))+'</small></div>'+(o.v.every(function(p){return p.x})?'<div class="ms"><span class="tg">'+T('ord')+'</span></div>':'')+'</div>'+
+   (o.bad?'<div class="mr">'+esc(o.bad.join(' · '))+'</div>':'')+(o.v.every(function(p){return p.old})?'<div class="mpr">'+T('shs2')+' '+T('from')+' '+lei(shOf(o.min))+'</div>':'<div class="mpr">'+T('from')+' '+lei(o.min)+' <small>· '+T('shs')+' '+T('from')+' '+lei(shOf(o.min))+'</small></div>')+(o.v.every(function(p){return p.x})?'<div class="ms"><span class="tg">'+T(o.v.every(function(p){return p.old})?'onlysh':'ord')+'</span></div>':'')+'</div>'+
    (o.bad?'':'<button class="btn'+(on?' g':'')+'" data-pk="'+esc(o.v[0].uid)+'">'+(on?'✓ ':'')+T('pick')+'</button>')+'</div></div>'}).join('');
  h+='<div class="own"><div class="mn" style="font-size:15px">'+T('ownq')+'</div><div class="ms">'+T('ownd')+'</div><div class="tools"><input class="own-in" maxlength="80" placeholder="'+T('ownph')+'"><button class="btn" data-own="1">'+T('ownadd')+'</button></div></div>';
  return h+'</div>'}
@@ -396,7 +405,9 @@ root.addEventListener('click',function(e){var t=e.target,a;
  if((a=t.closest('[data-f]'))&&a.classList.contains('chip')){flt=a.getAttribute('data-f');draw();return}
  if(a=t.closest('.slot')){cur=a.getAttribute('data-c');draw();return}
 });
-root.addEventListener('input',function(e){if(e.target.matches('.tools input:not(.own-in)')){q=e.target.value;draw()}});
+/* la tastare actualizăm doar lista, nu și câmpul (altfel pe telefon tastatura revine la litere) */
+root.addEventListener('input',function(e){if(e.target.matches('.tools input:not(.own-in)')){q=e.target.value;var pan=root.querySelector('.pan');if(!pan||!cur){draw();return}
+ var tmp=document.createElement('div');tmp.innerHTML=panel();['.pl','.fl'].forEach(function(k){var o=pan.querySelector(k),n=tmp.querySelector(k);if(o&&n)o.replaceWith(n);else if(o)o.remove();else if(n){var ph=pan.querySelector('.ph');if(ph)ph.appendChild(n)}})}});
 root.addEventListener('keydown',function(e){if(e.key=='Enter'&&e.target.matches('.own-in')){var b=root.querySelector('[data-own]');if(b)b.click()}});
 document.addEventListener('keydown',function(e){if(e.key=='Escape'&&cur){cur=null;draw()}});
 if(window.MutationObserver)new MutationObserver(function(){if(P.length){P.forEach(function(p,i){P[i]=Object.assign(p,classify(p.raw)||{})});draw()}}).observe(H,{attributes:true,attributeFilter:['lang','data-ffx-lang']});
