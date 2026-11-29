@@ -292,8 +292,8 @@ X('Coolere și ventilatoare','Cooler procesor',350,{},'Cooler procesor');
 [[120,900],[420,2800]].forEach(function(a){X('Coolere și ventilatoare','Cooler procesor AIO '+a[0],a[1],{},'Răcire cu lichid (AIO)')});
 /* ---------- stare ---------- */
 var P=[],BY={},sel={},SEL=null,cur=null,showBad=false,q='',flt='',reveal=0,SH={},PREF='new',tab='new';
-/* fiecare piesă e nouă (din magazin) sau second-hand (SH[c]=1, preț −25%) */
-function pp(c){var p=sel[c];return !p||p.custom?0:SH[c]?shOf(p.p):p.p}
+/* fiecare piesă e nouă (din magazin) sau second-hand (SH[c]=1, preț −25% / −50%, vezi SHK) */
+function pp(c){var p=sel[c];return !p||p.custom?0:SH[c]?shOf(p.p,c):p.p}
 function anySh(){return CATS.some(function(c){return sel[c]&&!sel[c].custom&&SH[c]})}
 function anyNew(){return CATS.some(function(c){return sel[c]&&!sel[c].custom&&!SH[c]})}
 function sumOf(sh){var s=0;CATS.forEach(function(c){if(sel[c]&&!sel[c].custom&&!!SH[c]==sh)s+=pp(c)});return s}
@@ -340,9 +340,10 @@ function draw(){
 var ASM=750;   /* asamblare FastFix, de la (lei) */
 function sel0(){return sel}
 function total(){var s=ASM;CATS.forEach(function(c){s+=pp(c)});return s}
-function shOf(v){return Math.round(v*0.75/10)*10}
+/* second-hand (ION): procesor, placă video, placă de bază −25%; RAM, SSD/HDD, sursă, carcasă, cooler −50% */
+var SHK={cpu:.75,gpu:.75,mb:.75,ram:.5,sto:.5,psu:.5,cas:.5,coo:.5};function shOf(v,c){return Math.round(v*(SHK[base(c||'')]||.75)/10)*10}
 function estd(){return CATS.filter(function(c){return sel[c]&&sel[c].x&&!sel[c].custom}).map(function(c){return sel[c].mn})}
-function shTot(){return shOf(total()-ASM)+ASM}
+function shTot(){var s=ASM;CATS.forEach(function(c){var p=sel[c];if(p&&!p.custom)s+=shOf(p.p,c)});return s}
 function unknown(){return CATS.filter(function(c){return sel[c]&&sel[c].custom}).map(function(c){return sel[c].mn})}
 /* piese obligatorii: placa video doar dacă procesorul nu are grafică, sursa doar dacă nu e în carcasă, răcirea doar dacă procesorul vine fără cooler */
 function state(){var miss=[],n=0,of=0;CATS.forEach(function(c){var opt=XST.indexOf(c)>=0||(c=='gpu'&&sel.cpu&&sel.cpu.ig)||(c=='psu'&&sel.cas&&sel.cas.psuin)||(c=='coo'&&sel.cpu&&sel.cpu.cool);
@@ -399,7 +400,7 @@ function panel(){var c=cur,bad=0,ctx=CATS.filter(function(k){return k!=c&&sel[k]
  var vis=L.filter(function(o){return !o.bad}).length;if(bad&&!showBad&&vis<=5)L.push({hint:1});
  h+=L.map(function(o){if(o.hint)return '<div class="mo hint"><div class="mh"><div class="st"><div class="mn">'+T('morehint',{n:bad})+'</div><div class="ms">'+T('morehintd')+'</div></div><button class="btn" data-bad="1">'+T('showinc')+'</button></div></div>';var s=o.s.filter(Boolean).join(' · '),p0=o.v[0],on=sel[c]&&(nw?(!SH[c]&&sel[c].uid==p0.uid):(SH[c]&&sel[c].mk==o.k));
   var pic=nw&&p0.img?'<div class="ic big"><img src="'+esc(p0.img)+'" alt="" loading="lazy"></div>':ic(c);
-  var pr=nw?'<div class="mpr">'+lei(o.min)+'</div>':'<div class="mpr">'+T('shs2')+' '+T('from')+' '+lei(shOf(o.min))+'</div>';
+  var pr=nw?'<div class="mpr">'+lei(o.min)+'</div>':'<div class="mpr">'+T('shs2')+' '+T('from')+' '+lei(shOf(o.min,c))+'</div>';
   return '<div class="mo'+(o.bad?' bad':'')+'"><div class="mh">'+pic+'<div class="st"><div class="mn">'+esc(o.n)+'</div>'+(s?'<div class="ms">'+esc(s)+'</div>':'')+
    (o.bad?'<div class="mr">'+esc(o.bad.join(' · '))+'</div>':'')+pr+(!nw?'<div class="ms"><span class="tg">'+T('ord')+'</span></div>':'')+'</div>'+
    (o.bad?'<button class="btn g" data-pk="'+esc(p0.uid)+'" data-sh="'+(nw?0:1)+'" data-force="1">'+T('pickrep')+'</button>':'<button class="btn'+(on?' g':'')+'" data-pk="'+esc(p0.uid)+'" data-sh="'+(nw?0:1)+'">'+(on?'✓ ':'')+T('pick')+'</button>')+'</div></div>'}).join('');
@@ -478,7 +479,7 @@ function build(pur,sty,k,sz){
  /* procesor și placă video: după nivel (scor), nu după preț */
  var tier=function(c,tg,f,sc){if(sel[c])return;var C=[];
   var addN=function(){okNew(c,f).forEach(function(p){C.push({p:p,sh:0,d:Math.abs(sc(p)-tg),v:p.p})})};
-  var addS=function(){shList(c,f).forEach(function(o){var p=o.v[0];C.push({p:p,sh:1,d:Math.abs(sc(p)-tg),v:shOf(o.min)})})};
+  var addS=function(){shList(c,f).forEach(function(o){var p=o.v[0];C.push({p:p,sh:1,d:Math.abs(sc(p)-tg),v:shOf(o.min,c)})})};
   var bu=eco||(sel.cpu&&SH.cpu)||(sel.gpu&&SH.gpu);if(bu)addS();else addN();var best=Math.min.apply(null,C.map(function(x){return x.d}).concat([9]));
   if(best>.25){if(bu)addN();else if(lv=='eco'||best>.8||!C.length)addS();best=Math.min.apply(null,C.map(function(x){return x.d}).concat([9]))}
   if(!C.length)return;C=C.filter(function(x){return x.d<=best+.35});C.sort(function(a,b){return a.v-b.v});
