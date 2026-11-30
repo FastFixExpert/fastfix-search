@@ -1,0 +1,22 @@
+# Serverul asistentului AI FastFix (Cloudflare Workers, plan gratuit: 100 000 de cereri pe zi)
+name = "ffx-asistent"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Modelul AI. claude-opus-5-5 = cel mai bun; claude-sonnet-5-5 = de ~2 ori mai ieftin; claude-haiku-5-5 = de ~40 de ori mai ieftin.
+MODEL = "claude-opus-5-5"
+EFFORT = "low"
+# Paginile care au voie să folosească asistentul
+ALLOWED_ORIGINS = "https://fastfix.md,https://www.fastfix.md"
+# Câte mesaje poate scrie un client într-o conversație
+MAX_TURNS = "20"
+
+# Cel mult 20 de cereri pe minut de la același client (IP)
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
+
+# Cheia AI NU se scrie aici. Se pune o singură dată, secret:
+#   npx wrangler secret put ANTHROPIC_API_KEY
