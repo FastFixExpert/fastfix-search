@@ -341,17 +341,36 @@ var ASM=750;   /* asamblare FastFix, de la (lei) */
 function sel0(){return sel}
 function total(){var s=ASM;CATS.forEach(function(c){s+=pp(c)});return s}
 /* second-hand (ION): procesor, placă video, placă de bază −25%; RAM, SSD/HDD, sursă, carcasă, cooler −50% */
-var SHK={cpu:.75,gpu:.75,mb:.75,ram:.5,sto:.5,psu:.5,cas:.5,coo:.5};/* discuri foarte mari: nu le oferim second-hand (nu se găsesc realist) */
+var SHK={cpu:.75,gpu:.7,mb:.7,ram:.5,sto:.5,psu:.5,cas:.5,coo:.5};/* discuri foarte mari: nu le oferim second-hand (nu se găsesc realist) */
 function noSh(p,c){return base(c||p.c)=='sto'&&p.cap>=(/HDD/.test(p.mk)?10000:8000)}
-/* prețuri second-hand de piață pe capacitate (reper ION: SSD 512 GB b/u = 700 lei); se folosește cel mai mic dintre tabel și procent */
-var SHM={ssd:[[128,250],[256,400],[512,700],[1000,1200],[2000,2200],[4000,4200],[8000,8400]],hdd:[[500,250],[1000,400],[2000,650],[3000,900],[4000,1200],[6000,1800],[8000,2400],[12000,3600]],
- DDR3:[[4,100],[8,200],[16,400],[32,800]],DDR4:[[4,200],[8,350],[16,700],[32,1400],[64,2800],[128,5600]],DDR5:[[8,500],[16,900],[24,1350],[32,1800],[48,2700],[64,3600],[96,5400],[128,7200]]};
-/* plăci video: preț de piață pentru nou (aprox. MSRP + TVA, lei); second-hand = 75% din el dacă e mai mic decât în magazin */
-var GM={'GT 710':900,'GT 730':1100,'GT 1030':1400,'RTX 3050':4300,'RTX 3060':5500,'RTX 4060':6000,'RTX 4060 Ti':7500,'RTX 5050':5000,'RTX 5060':6500,'RTX 5060 Ti':8000,'RTX 5070':11500,'RTX 5070 Ti':16000,'RTX 5080':22000,'RTX 5090':45000,'RX 6600':4500,'RX 7600':5500,'RX 9060 XT':7200,'RX 9070 GRE':10500,'RX 9070':11500,'RX 9070 XT':13500,'Arc A380':2300,'Arc B580':5800};
-function shMkt(p,c){if(!p)return 0;var b=base(c||p.c);if(b=='cpu'||b=='gpu'){var ref=EST[b+'|'+p.mk]||(b=='gpu'?GM[(p.mk||'').split('|')[0]]:0);return ref?Math.round(ref*.75/10)*10:0}var T=b=='sto'?(/HDD/.test(p.mk)?SHM.hdd:SHM.ssd):b=='ram'?SHM[p.ram]:null,x=p.cap;if(!T||!x)return 0;
- for(var i=0;i<T.length;i++){if(x<=T[i][0]){if(!i)return Math.round(T[0][1]*x/T[0][0]/10)*10;var a=T[i-1],z=T[i];return Math.round((a[1]+(z[1]-a[1])*(x-a[0])/(z[0]-a[0]))/10)*10}}
- var l=T[T.length-1];return Math.round(l[1]*x/l[0]/10)*10}
-function shOf(v,c,p){var s=Math.round(v*(SHK[base(c||'')]||.75)/10)*10,m=shMkt(p,c);return m&&m<s?m:s}
+/* ---------- prețuri second-hand după 999.md (30.11.2026): mediana anunțurilor b/u, pe model / capacitate; unde erau puține anunțuri, completat după nivelul vecinilor ---------- */
+var BU={
+ gpu:{'GT 710':300,'GT 730':400,'GT 1030':800,'GTX 750 Ti':500,'GTX 950':600,'GTX 960':700,'GTX 970':1100,'GTX 980':1400,'GTX 980 Ti':1900,'GTX 1050':800,'GTX 1050 Ti':1000,'GTX 1060|3 GB':1200,'GTX 1060':1500,'GTX 1070':2500,'GTX 1070 Ti':2800,'GTX 1080':2950,'GTX 1080 Ti':4000,'GTX 1650':1500,'GTX 1660':2200,'GTX 1660 Super':2500,'GTX 1660 Ti':2500,
+  'RTX 2060':3900,'RTX 2060 Super':4300,'RTX 2070':4000,'RTX 2070 Super':4500,'RTX 2080':5500,'RTX 2080 Super':5800,'RTX 2080 Ti':7000,'RTX 3050':4500,'RTX 3060':6000,'RTX 3060 Ti':7000,'RTX 3070':8000,'RTX 3070 Ti':8800,'RTX 3080':11000,'RTX 3080 Ti':13000,'RTX 3090':19600,
+  'RTX 4060':7500,'RTX 4060 Ti':10000,'RTX 4070':13000,'RTX 4070 Super':14500,'RTX 4070 Ti':15500,'RTX 4070 Ti Super':18000,'RTX 4080':24000,'RTX 4080 Super':26000,'RTX 4090':45000,
+  'RTX 5050':6500,'RTX 5060':8900,'RTX 5060 Ti|8 GB':12000,'RTX 5060 Ti':18000,'RTX 5070':17000,'RTX 5070 Ti':21000,'RTX 5080':30000,'RTX 5090':55000,
+  'RX 470':900,'RX 480':1000,'RX 570':1100,'RX 580':1400,'RX 590':1700,'RX Vega 56':1800,'RX 5500 XT':1800,'RX 5600 XT':2500,'RX 5700':3500,'RX 5700 XT':3800,'RX 6400':1500,'RX 6500 XT':2000,'RX 6600':3800,'RX 6600 XT':4300,'RX 6650 XT':4500,'RX 6700 XT':6000,'RX 6750 XT':6300,'RX 6800':9000,'RX 6800 XT':10000,'RX 6900 XT':11000,'RX 6950 XT':12000,
+  'RX 7600':6000,'RX 7600 XT':7000,'RX 7700 XT':9000,'RX 7800 XT':11500,'RX 7900 GRE':13000,'RX 7900 XT':15000,'RX 7900 XTX':20000,'RX 9060 XT|8 GB':9000,'RX 9060 XT':11000,'RX 9070 GRE':13500,'RX 9070':15500,'RX 9070 XT':18000,'Arc A380':1500,'Arc A750':3500,'Arc A770':4500,'Arc B580':6000},
+ cpu:{'i3-2120':150,'i5-2400':200,'i5-2500':250,'i5-2500K':300,'i7-2600':400,'i7-2600K':450,'i3-3220':150,'i5-3470':300,'i5-3570K':400,'i7-3770':500,'i7-3770K':600,'i3-4130':200,'i5-4460':300,'i5-4570':300,'i5-4590':350,'i5-4690K':450,'i7-4770':500,'i7-4790':650,'i7-4790K':750,
+  'i3-6100':250,'i5-6400':350,'i5-6500':400,'i5-6600K':550,'i7-6700':800,'i7-6700K':950,'i5-7400':500,'i5-7500':550,'i7-7700':1000,'i7-7700K':1100,'i3-8100':400,'i5-8400':600,'i5-8500':700,'i5-9400':700,'i5-9400F':650,'i7-8700':1200,'i7-8700K':1400,'i7-9700':1600,'i7-9700K':1800,'i9-9900K':2500,
+  'i3-10100':700,'i3-10100F':650,'i5-10400':1300,'i5-10400F':1200,'i5-11400':1600,'i5-11400F':1500,'i7-10700':2500,'i7-10700K':2700,'i7-11700K':2800,'i3-12100':1400,'i3-12100F':1300,'i5-12400':2600,'i5-12400F':2300,'i5-12600K':3200,'i5-13400':3400,'i5-13400F':3000,'i5-13600K':4200,'i5-14400':3600,'i5-14400F':3300,'i5-14600K':4800,'i7-12700':4300,'i7-12700K':4500,'i7-13700K':5500,'i7-14700K':6500,'i9-12900K':5500,'i9-13900K':6000,'i9-14900K':7000,
+  'FX-6300':200,'FX-8320':300,'FX-8350':350,'Ryzen 5 1600':450,'Ryzen 7 1700':700,'Ryzen 5 2600':1100,'Ryzen 7 2700':1300,'Ryzen 7 2700X':1400,'Ryzen 5 3600':1700,'Ryzen 7 3700X':2300,'Ryzen 9 3900X':3500,'Ryzen 5 5500':2000,'Ryzen 5 5600':2500,'Ryzen 5 5600X':2700,'Ryzen 5 5600G':2600,'Ryzen 7 5700X':3200,'Ryzen 7 5800X':3500,'Ryzen 7 5800X3D':6500,'Ryzen 9 5900X':4500,'Ryzen 9 5950X':6000,
+  'Ryzen 5 7500F':2500,'Ryzen 5 7600':3500,'Ryzen 5 7600X':3800,'Ryzen 7 7700':4000,'Ryzen 7 7700X':4200,'Ryzen 7 7800X3D':5700,'Ryzen 9 7900X':6000,'Ryzen 9 7950X':9000,'Ryzen 5 9600X':4500,'Ryzen 7 9700X':5500,'Ryzen 7 9800X3D':7800,'Ryzen 9 9950X':10000},
+ mb:{H61:400,B75:500,H81:500,B85:600,H97:800,Z97:900,H110:900,B150:1000,H270:1100,B250:1100,H310:1100,B360:1300,B365:1400,Z370:1700,Z390:1900,H410:1200,B460:1400,H470:1500,Z490:2200,H510:1400,B560:1800,Z590:2500,H610:1500,B660:1600,B760:2000,Z690:2200,Z790:2500,H810:1800,B860:3000,Z890:4500,
+  A320:900,B350:1000,X370:1300,B450:1300,X470:1600,A520:1200,B550:2200,X570:2800,A620:1800,B650:2600,B650E:3000,X670:3500,X670E:4000,B850:3600,X870:4500,X870E:5000},
+ ram:{DDR3:[[4,150],[8,300],[16,600],[32,1200]],DDR4:[[4,300],[8,600],[16,1350],[32,3000],[64,7000]],DDR5:[[8,1400],[16,2300],[24,3800],[32,8500],[48,13000],[64,17000],[96,26000],[128,34000]]},
+ ssd:[[64,200],[128,350],[256,600],[512,1000],[1000,2000],[2000,4500],[4000,8000]],hdd:[[500,400],[1000,550],[2000,1100],[3000,1600],[4000,2200],[6000,3200],[8000,4000]],
+ psu:[[400,450],[450,550],[500,700],[550,800],[600,900],[650,1000],[700,1100],[750,1200],[850,1600],[1000,2000],[1200,2600],[1300,3000],[1600,3800]]};
+function ipl(T,x){if(!T||!x)return 0;for(var i=0;i<T.length;i++){if(x<=T[i][0]){if(!i)return T[0][1]*x/T[0][0];var a=T[i-1],z=T[i];return a[1]+(z[1]-a[1])*(x-a[0])/(z[0]-a[0])}}var l=T[T.length-1];return l[1]*x/l[0]}
+function shMkt(p,c){if(!p||p.custom)return 0;var b=base(c||p.c),v=0;
+ if(b=='gpu'){var g=(p.mk||'').split('|');v=BU.gpu[g[0]+'|'+(g[1]||'')]||BU.gpu[g[0]]||0}
+ else if(b=='cpu'){var n=(p.mn||'').replace(/^(Intel\s+)?(Core\s+)?|^AMD\s+/i,'').replace(/^AMD\s+/i,'').trim();v=BU.cpu[n]||BU.cpu[n.replace(/F$/,'')]||0}
+ else if(b=='mb'){var m=(p.chip||'').toUpperCase().match(/\b([ABHXZ]\d{2,3}E?)\b/);v=m?BU.mb[m[1]]||BU.mb[m[1].replace(/E$/,'')]||0:0}
+ else if(b=='ram')v=ipl(BU.ram[p.ram],p.cap);
+ else if(b=='sto')v=ipl(/HDD/.test(p.mk)?BU.hdd:BU.ssd,p.cap);
+ else if(b=='psu')v=ipl(BU.psu,p.watt);
+ return Math.round(v/10)*10}
+function shOf(v,c,p){var m=shMkt(p,c);if(m)return p&&!p.x?Math.min(m,Math.round(v*.9/10)*10):m;return Math.round(v*(SHK[base(c||'')]||.75)/10)*10}
 function estd(){return CATS.filter(function(c){return sel[c]&&sel[c].x&&!sel[c].custom}).map(function(c){return sel[c].mn})}
 function shTot(){var s=ASM;CATS.forEach(function(c){var p=sel[c];if(p&&!p.custom)s+=shOf(p.p,c,p)});return s}
 function unknown(){return CATS.filter(function(c){return sel[c]&&sel[c].custom}).map(function(c){return sel[c].mn})}
