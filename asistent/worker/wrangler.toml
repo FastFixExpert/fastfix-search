@@ -24,13 +24,13 @@ RETAIN_DAYS = "365"
 crons = ["0 3 * * *"]
 
 # Baza de date unde se păstrează conversațiile (Cloudflare D1, gratuit, în Europa de Vest).
-# Se face o singură dată:  npx wrangler d1 create ffx-conversatii --location=weur
+# Creată în Cloudflare (D1 → ffx-conversatii). O bază nouă: npx wrangler d1 create ffx-conversatii --jurisdiction=eu
 # apoi se scrie aici database_id primit. Tabelul „mesaje” se face singur la primul mesaj.
 # Conversațiile se văd în Cloudflare: Storage & Databases → D1 → ffx-conversatii → mesaje.
 [[d1_databases]]
 binding = "DB"
 database_name = "ffx-conversatii"
-database_id = "PUNE-AICI-ID-UL-PRIMIT"
+database_id = "c75ad3c5-41e5-4ad4-a4c1-b913e9e4ad10"
 
 # Cel mult 20 de cereri pe minut de la același client (IP)
 [[ratelimits]]
