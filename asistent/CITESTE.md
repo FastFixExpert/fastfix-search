@@ -5,7 +5,7 @@ Chat în pagina /configurator-pc: clientul scrie ce vrea (scop, buget, întrebă
 ## Fișiere
 - `ffx-pc-api.snippet.js` – API `window.ffxPC`, se lipește în configurator, înainte de rândul care pune mesajul de încărcare (`root.innerHTML = … T('load') …`). Nu schimbă nimic vizibil. Funcții: `config()`, `find()`, `setPart()` (cu `extra_drive` pentru discuri în plus), `removePart()`, `auto()`, `budget()` (folosește generarea „Suma mea”: `bySum`, `UPG`, `ALT`), `applyUpgrade()`, `reset()`. Prețurile second-hand vin din configurator (`pp(c)`, `shOf(v,c,p)`).
 - `ffx-asistent.js` – fereastra de chat și bula care apare singură (max 4 ori pe vizită; se oprește dacă clientul o închide de 2 ori). RO/RU după limba paginii, max 20 de mesaje pe conversație.
-- `worker/` – serverul (Cloudflare Worker): ține cheia API, regulile magazinului (`worker/reguli.js`) și uneltele; acceptă doar originile din `ALLOWED_ORIGINS`, max 20 cereri/minut/IP. Modelul se alege în `wrangler.toml`.
+- `worker/` – serverul (Cloudflare Worker): ține cheia API, regulile magazinului (`worker/reguli.js`) și uneltele; acceptă doar originile din `ALLOWED_ORIGINS`, max 20 cereri/minut/IP. Modelul se alege în `wrangler.toml` (implicit Claude Haiku, cel mai ieftin).
 - Conversațiile (doar textul, cu data și un cod aleator al conversației; fără IP) se păstrează în baza Cloudflare D1 `ffx-conversatii` (Europa de Vest), tabelul `mesaje`, și se șterg singure după `RETAIN_DAYS` zile (implicit 365). În chat clientul vede termenul și linkul spre politica de confidențialitate.
 
 ## Lansare

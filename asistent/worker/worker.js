@@ -81,7 +81,7 @@ export default {
     const bad = validate(body.messages, +(env.MAX_TURNS || 20));
     if (bad) return json({ error: bad === "too_many_turns" ? "too_many_turns" : "bad_request", detail: bad }, 400, headers);
 
-    const model = env.MODEL || "claude-opus-5-5";
+    const model = env.MODEL || "claude-haiku-5-5";
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
 
     // Limba paginii o pune pagina în primul mesaj („[Limba paginii: ro]”), ca promptul fix să rămână în cache.

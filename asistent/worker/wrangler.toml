@@ -4,8 +4,8 @@ main = "worker.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-# Modelul AI. claude-opus-5-5 = cel mai bun; claude-sonnet-5-5 = de ~2 ori mai ieftin; claude-haiku-5-5 = de ~40 de ori mai ieftin.
-MODEL = "claude-opus-5-5"
+# Modelul AI. claude-haiku-5-5 = cel mai ieftin (~0,10 lei pe conversație); claude-sonnet-5-5 = mai bun, ~20 de ori mai scump; claude-opus-5-5 = cel mai bun, ~40 de ori mai scump.
+MODEL = "claude-haiku-5-5"
 EFFORT = "low"
 # Paginile care au voie să folosească asistentul
 ALLOWED_ORIGINS = "https://fastfix.md,https://www.fastfix.md"
