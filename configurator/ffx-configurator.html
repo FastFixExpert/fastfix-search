@@ -572,6 +572,8 @@ document.addEventListener('keydown',function(e){if(e.key=='Escape'&&cur){cur=nul
 if(window.MutationObserver)new MutationObserver(function(){if(P.length){P.forEach(function(p,i){P[i]=Object.assign(p,classify(p.raw)||{})});draw()}}).observe(H,{attributes:true,attributeFilter:['lang','data-ffx-lang']});
 
 root.innerHTML='<div class="load">'+T('load')+'</div>';
+function fixCart(){var ch=0;try{var o=JSON.parse(localStorage.getItem('tcart')||'null');if(o&&o.products&&o.products.length){var a=o.products.filter(function(p){return !/^pc-/.test(String(p.uid||''))&&!/^PC-CONFIG/.test(String(p.sku||''))});a.forEach(function(p){if(!p.recid&&p.lid){p.recid=STREC;p.gen_uid=p.gen_uid||p.lid;ch=1}});if(a.length!=o.products.length)ch=1;if(ch){o.products=a;var s=0,q=0;a.forEach(function(p){p.amount=(parseFloat(p.price)||0)*(parseInt(p.quantity,10)||1);s+=p.amount;q+=parseInt(p.quantity,10)||1});o.amount=s;o.prodamount=s;o.prodamount_withdyndiscount=s;o.total=q;localStorage.setItem('tcart',JSON.stringify(o));if(window.tcart&&window.tcart.products){window.tcart.products=a;window.tcart.amount=s;window.tcart.prodamount=s;window.tcart.prodamount_withdyndiscount=s;window.tcart.total=q;try{window.tcart__reDrawCartIcon&&window.tcart__reDrawCartIcon();window.tcart__reDrawProducts&&window.tcart__reDrawProducts();window.tcart__reDrawTotal&&window.tcart__reDrawTotal()}catch(e){}}}}}catch(e){}}
+fixCart();setTimeout(fixCart,1500);
 var IXU=root.getAttribute('data-index');
 fetch(IXU).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch(IXU.replace('ffx-cfg-index','ffx-search-index')).then(function(r){return r.json()})}).then(function(d){
  (d.p||[]).forEach(function(r){var p=classify(r);if(p){p.raw=r;P.push(p);(BY[p.c]=BY[p.c]||[]).push(p)}});
