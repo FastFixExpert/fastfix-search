@@ -1,5 +1,6 @@
 // FastFix – serverul mic al asistentului AI (Cloudflare Worker).
-// Ține cheia AI ascunsă, adaugă regulile magazinului și uneltele, și trimite conversația la Claude.
+// Ține cheia AI ascunsă, adaugă regulile magazinului și uneltele, și trimite conversația la AI
+// (implicit Google Gemini; cu PROVIDER = "anthropic", la Claude).
 // Uneltele (căutare piese, completare configurație) rulează în pagina clientului, nu aici:
 // serverul doar întoarce răspunsul modelului, iar pagina execută uneltele și trimite rezultatul înapoi.
 
@@ -81,43 +82,20 @@ export default {
     const bad = validate(body.messages, +(env.MAX_TURNS || 20));
     if (bad) return json({ error: bad === "too_many_turns" ? "too_many_turns" : "bad_request", detail: bad }, 400, headers);
 
-    const model = env.MODEL || "claude-haiku-5-5";
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
-
-    // Limba paginii o pune pagina în primul mesaj („[Limba paginii: ro]”), ca promptul fix să rămână în cache.
-    const messages = body.messages;
-
-    const params = {
-      model,
-      max_tokens: 4000,
-      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
-      tools: TOOLS,
-      messages,
-      cache_control: { type: "ephemeral" },
-      output_config: { effort: env.EFFORT || "low" },
-    };
-    // modelele Opus/Sonnet 5.5: dacă modelul refuză din greșeală, cererea trece automat pe alt model
-    const fallback = !/haiku/i.test(model);
+    const provider = (env.PROVIDER || "gemini").toLowerCase();
     try {
-      const msg = await client.beta.messages.create({
-        ...params,
-        ...(fallback ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : {}),
-      });
-      const u = msg.usage || {};
-      console.log(JSON.stringify({ ip_hash: await hash(ip), model: msg.model, stop: msg.stop_reason, in: u.input_tokens, cache_read: u.cache_read_input_tokens, cache_write: u.cache_creation_input_tokens, out: u.output_tokens }));
-      if (env.DB) ctx.waitUntil(store(env, body, msg).catch((e) => console.log("store_error", String(e))));
-      return json({ content: msg.content, stop_reason: msg.stop_reason }, 200, headers);
+      // Uneltele sunt aceleași pe toate paginile (conversația merge cu clientul de la o pagină la alta);
+      // în afara configuratorului, uneltele lui răspund cu o eroare care îi spune modelului să dea linkul spre configurator.
+      const tools = TOOLS;
+      const out = provider === "anthropic" ? await viaAnthropic(env, body.messages, tools) : await viaGemini(env, body.messages, tools);
+      console.log(JSON.stringify({ ip_hash: await hash(ip), ...out.log }));
+      if (env.DB) ctx.waitUntil(store(env, body, out.content).catch((e) => console.log("store_error", String(e))));
+      return json({ content: out.content, stop_reason: out.stop_reason }, 200, headers);
     } catch (e) {
-      if (e instanceof Anthropic.RateLimitError) return json({ error: "busy" }, 429, headers);
-      if (e instanceof Anthropic.BadRequestError) {
-        console.log("bad_request", e.message);
-        return json({ error: "bad_request" }, 400, headers);
-      }
-      if (e instanceof Anthropic.APIError) {
-        console.log("api_error", e.status, e.message);
-        return json({ error: "upstream" }, 502, headers);
-      }
-      console.log("error", String(e));
+      const st = e && e.status;
+      console.log("upstream_error", provider, st || "", String((e && e.message) || e).slice(0, 500));
+      if (st === 429) return json({ error: "busy" }, 429, headers);
+      if (st === 400) return json({ error: "bad_request" }, 400, headers);
       return json({ error: "upstream" }, 502, headers);
     }
   },
@@ -127,6 +105,128 @@ export default {
     ctx.waitUntil(cleanup(env));
   },
 };
+
+// ---------- AI: Google Gemini (implicit) ----------
+// Pagina și serverul vorbesc între ele în același format simplu (blocuri text / tool_use / tool_result).
+// Aici îl traducem în formatul Gemini și înapoi. „sig” = semnătura de gândire a modelului, care trebuie
+// trimisă înapoi neschimbată la următoarea cerere (o cere Gemini 3).
+// Gemini acceptă în „parameters” un subset al schemei JSON: scoatem additionalProperties.
+const gSchema = (o) =>
+  Array.isArray(o)
+    ? o.map(gSchema)
+    : o && typeof o === "object"
+      ? Object.fromEntries(Object.entries(o).filter(([k]) => k !== "additionalProperties").map(([k, v]) => [k, gSchema(v)]))
+      : o;
+const geminiTools = (tools) => [
+  {
+    functionDeclarations: tools.map((t) => {
+      const params = gSchema(t.input_schema);
+      return { name: t.name, description: t.description, ...(Object.keys(params.properties || {}).length ? { parameters: params } : {}) };
+    }),
+  },
+];
+
+function toGemini(messages) {
+  const names = {}; // id unealtă -> nume
+  const gids = {}; // id unealtă -> id-ul dat de Gemini
+  const contents = [];
+  for (const m of messages) {
+    const blocks = typeof m.content === "string" ? [{ type: "text", text: m.content }] : m.content;
+    const parts = [];
+    for (const b of blocks) {
+      if (m.role === "assistant") {
+        if (b.type === "text" && b.text) parts.push({ text: b.text, ...(b.sig ? { thoughtSignature: b.sig } : {}) });
+        else if (b.type === "tool_use") {
+          names[b.id] = b.name;
+          if (b.gid) gids[b.id] = b.gid;
+          parts.push({ functionCall: { ...(b.gid ? { id: b.gid } : {}), name: b.name, args: b.input || {} }, ...(b.sig ? { thoughtSignature: b.sig } : {}) });
+        }
+      } else if (b.type === "text") parts.push({ text: b.text });
+      else if (b.type === "tool_result") {
+        let r = typeof b.content === "string" ? b.content : JSON.stringify(b.content);
+        try {
+          r = JSON.parse(r);
+        } catch {}
+        parts.push({ functionResponse: { ...(gids[b.tool_use_id] ? { id: gids[b.tool_use_id] } : {}), name: names[b.tool_use_id] || "unknown", response: b.is_error ? { error: r } : { result: r } } });
+      }
+    }
+    if (parts.length) contents.push({ role: m.role === "assistant" ? "model" : "user", parts });
+  }
+  return contents;
+}
+
+async function viaGemini(env, messages, tools) {
+  const model = env.MODEL || "gemini-3.8-flash";
+  const base = env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com";
+  const res = await fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY || "" },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents: toGemini(messages),
+      tools: geminiTools(tools),
+      toolConfig: { functionCallingConfig: { mode: "AUTO" } },
+      generationConfig: { maxOutputTokens: 4000, thinkingConfig: { thinkingLevel: env.EFFORT || "low" } },
+    }),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw { status: res.status, message: JSON.stringify(j.error || j).slice(0, 500) };
+  const cand = (j.candidates || [])[0] || {};
+  const content = [];
+  let n = 0;
+  for (const p of (cand.content && cand.content.parts) || []) {
+    if (p.thought) continue; // rezumatul gândirii nu se arată clientului
+    if (p.functionCall)
+      content.push({
+        type: "tool_use",
+        id: "g" + Date.now().toString(36) + n++,
+        ...(p.functionCall.id ? { gid: String(p.functionCall.id) } : {}),
+        name: p.functionCall.name,
+        input: p.functionCall.args || {},
+        ...(p.thoughtSignature ? { sig: p.thoughtSignature } : {}),
+      });
+    else if (typeof p.text === "string" && p.text.trim()) content.push({ type: "text", text: p.text, ...(p.thoughtSignature ? { sig: p.thoughtSignature } : {}) });
+  }
+  const uses = content.some((b) => b.type === "tool_use");
+  const u = j.usageMetadata || {};
+  return {
+    content,
+    stop_reason: uses ? "tool_use" : "end_turn",
+    log: { model, finish: cand.finishReason, in: u.promptTokenCount, cached: u.cachedContentTokenCount, out: u.candidatesTokenCount, think: u.thoughtsTokenCount },
+  };
+}
+
+// ---------- AI: Claude (Anthropic), dacă PROVIDER = "anthropic" ----------
+async function viaAnthropic(env, messages, tools) {
+  const model = env.MODEL || "claude-haiku-5-5";
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
+  // „sig” e doar pentru Gemini; Claude nu-l cunoaște
+  const msgs = messages.map((m) =>
+    m.role === "assistant" && Array.isArray(m.content) ? { ...m, content: m.content.map(({ sig, gid, ...b }) => b) } : m
+  );
+  const fallback = !/haiku/i.test(model);
+  try {
+    const msg = await client.beta.messages.create({
+      model,
+      max_tokens: 4000,
+      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
+      tools,
+      messages: msgs,
+      cache_control: { type: "ephemeral" },
+      output_config: { effort: env.EFFORT || "low" },
+      ...(fallback ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : {}),
+    });
+    const u = msg.usage || {};
+    return {
+      content: msg.content,
+      stop_reason: msg.stop_reason,
+      log: { model: msg.model, stop: msg.stop_reason, in: u.input_tokens, cache_read: u.cache_read_input_tokens, out: u.output_tokens },
+    };
+  } catch (e) {
+    if (e instanceof Anthropic.APIError) throw { status: e.status, message: e.message };
+    throw e;
+  }
+}
 
 // ---------- păstrarea conversațiilor (Cloudflare D1, baza de date „DB”) ----------
 // Se păstrează doar textul: ce a scris clientul și ce a răspuns consultantul, cu data și un cod aleator
@@ -151,7 +251,7 @@ const textOf = (content) =>
     .filter(Boolean)
     .join("\n\n");
 
-async function store(env, body, msg) {
+async function store(env, body, answerBlocks) {
   const conv = typeof body.conv === "string" && /^[A-Za-z0-9-]{8,64}$/.test(body.conv) ? body.conv : null;
   if (!conv) return;
   await ensureTable(env.DB);
@@ -163,8 +263,9 @@ async function store(env, body, msg) {
   const m = userText.match(/^\[Limba paginii: (ro|ru)\]\n?/);
   const lang = m ? m[1] : null;
   if (m) userText = userText.slice(m[0].length);
+  userText = userText.replace(/^\[Pagina: [^\]\n]*\]\n?/, "");
   if (userText) rows.push([body.auto ? "pagina" : "client", userText]);
-  const answer = textOf(msg.content);
+  const answer = textOf(answerBlocks);
   if (answer) rows.push(["consultant", answer]);
   if (!rows.length) return;
   const st = env.DB.prepare("INSERT INTO mesaje (conversatie, data, limba, cine, text) VALUES (?, ?, ?, ?, ?)");

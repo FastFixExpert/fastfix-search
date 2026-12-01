@@ -9,32 +9,53 @@ var CFG=window.FFX_AI||{},H=document.documentElement,MAXU=+CFG.maxTurns||20,PHON
 var RU=function(){return /^ru/i.test(H.getAttribute('data-ffx-lang')||H.lang||'')||/[?&]lang=ru/i.test(location.search)};
 var TX={ro:{btn:'Consultant FastFix EXPERT',title:'Consultant FastFix EXPERT',sub:'Te ajută să alegi piesele și completează configurația pe ecran',
   hi:'Bună! Spune-mi pentru ce vrei calculatorul și ce buget ai, iar eu îți pun în configurator piesele potrivite. Poți scrie în română sau rusă.',
-  ph:'Scrie întrebarea…',send:'Trimite',think:'Mă gândesc…',tools:{search_parts:'Caut piese…',build_for_budget:'Fac configurația pentru bugetul tău…',set_part:'Pun piesa în configurator…',auto_complete:'Completez configurația…',apply_upgrade:'Pun varianta mai bună…',remove_part:'Scot piesa…',reset_configuration:'Golesc configurația…',get_configuration:'Mă uit la configurația ta…'},
+  ph:'Scrie întrebarea…',send:'Trimite',think:'Mă gândesc…',tools:{search_products:'Caut în magazin…',search_parts:'Caut piese…',build_for_budget:'Fac configurația pentru bugetul tău…',set_part:'Pun piesa în configurator…',auto_complete:'Completez configurația…',apply_upgrade:'Pun varianta mai bună…',remove_part:'Scot piesa…',reset_configuration:'Golesc configurația…',get_configuration:'Mă uit la configurația ta…'},
+  sub2:'Te ajută să găsești produsul potrivit din magazin',hi2:'Bună! Spune-mi ce cauți și pentru ce, eventual și bugetul, iar eu îți arăt ce avem potrivit în magazin. Poți scrie în română sau rusă.',
+  chips2:['Laptop pentru școală până la 10 000 lei','Monitor bun pentru jocuri','Vreau un calculator asamblat pe piese','Ce garanție aveți?'],
   chips:['Calculator pentru jocuri până la 15 000 lei','Calculator de birou, buget 8 000 lei','Ce placă video merge cu procesorul ales?','Nou sau second-hand: ce merită?'],
   note:'Răspunsurile pot avea greșeli; prețul final îl confirmăm la comandă. Conversația se păstrează '+(+CFG.keepMonths||12)+' luni, nu scrieți date personale.',priv:'Detalii',err:'Nu am putut răspunde acum. Încearcă din nou peste un minut sau sună-ne la '+PHONE+'.',
   busy:'Sunt multe întrebări acum. Încearcă din nou peste un minut.',limit:'Am ajuns la limita de mesaje pentru o conversație. Pentru alte întrebări sună-ne la '+PHONE+' sau apasă „Începe din nou”.',
   wait:'Configuratorul încă se încarcă…',look:'Mă uit la configurația ta…',talk:'Discută cu consultantul',newc:'Începe din nou',close:'Închide',stop:'Oprește'},
  ru:{btn:'Консультант FastFix EXPERT',title:'Консультант FastFix EXPERT',sub:'Поможет подобрать детали и сам заполнит конфигуратор',
   hi:'Здравствуйте! Напишите, для чего нужен компьютер и какой у вас бюджет, а я подберу детали прямо в конфигураторе. Можно писать по-русски или по-румынски.',
-  ph:'Напишите вопрос…',send:'Отправить',think:'Думаю…',tools:{search_parts:'Ищу детали…',build_for_budget:'Собираю конфигурацию под ваш бюджет…',set_part:'Ставлю деталь в конфигуратор…',auto_complete:'Заполняю конфигурацию…',apply_upgrade:'Ставлю более мощный вариант…',remove_part:'Убираю деталь…',reset_configuration:'Очищаю конфигурацию…',get_configuration:'Смотрю вашу конфигурацию…'},
+  ph:'Напишите вопрос…',send:'Отправить',think:'Думаю…',tools:{search_products:'Ищу в магазине…',search_parts:'Ищу детали…',build_for_budget:'Собираю конфигурацию под ваш бюджет…',set_part:'Ставлю деталь в конфигуратор…',auto_complete:'Заполняю конфигурацию…',apply_upgrade:'Ставлю более мощный вариант…',remove_part:'Убираю деталь…',reset_configuration:'Очищаю конфигурацию…',get_configuration:'Смотрю вашу конфигурацию…'},
+  sub2:'Поможет найти подходящий товар в магазине',hi2:'Здравствуйте! Напишите, что ищете и для чего, можно и бюджет, а я покажу подходящие товары из магазина. Можно писать по-русски или по-румынски.',
+  chips2:['Ноутбук для учёбы до 10 000 лей','Хороший монитор для игр','Хочу собрать компьютер','Какая у вас гарантия?'],
   chips:['Игровой ПК до 15 000 лей','Офисный ПК за 8 000 лей','Какая видеокарта подойдёт к моему процессору?','Новое или б/у: что выгоднее?'],
   note:'В ответах возможны ошибки, итоговую цену подтвердим при заказе. Переписка хранится '+(+CFG.keepMonths||12)+' мес., не пишите личные данные.',priv:'Подробнее',err:'Не удалось ответить. Попробуйте через минуту или позвоните нам: '+PHONE+'.',
   busy:'Сейчас много вопросов. Попробуйте через минуту.',limit:'Достигнут лимит сообщений в одном разговоре. Позвоните нам: '+PHONE+' или нажмите «Начать заново».',
   wait:'Конфигуратор ещё загружается…',look:'Смотрю вашу конфигурацию…',talk:'Спросить консультанта',newc:'Начать заново',close:'Закрыть',stop:'Стоп'}};
-var T=function(k){var o=RU()?TX.ru:TX.ro;return o[k]};
+var CFGPAGE=function(){return !!(window.ffxPC||document.getElementById('ffx-pcb'))};
+var T=function(k){var o=RU()?TX.ru:TX.ro;if(!CFGPAGE()&&o[k+'2'])return o[k+'2'];return o[k]};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 /* text simplu → HTML sigur: **îngroșat**, liste cu „- ”, rânduri noi */
 function md(s){var L=esc(s).split(/\n/),h='',ul=0;L.forEach(function(l){var m=l.match(/^\s*[-•*]\s+(.*)/);
  if(m){if(!ul){h+='<ul>';ul=1}h+='<li>'+m[1]+'</li>'}else{if(ul){h+='</ul>';ul=0}if(l.trim())h+='<p>'+l+'</p>'}});if(ul)h+='</ul>';
- return h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\+373 ?78 ?348 ?348/g,'<a href="tel:+37378348348">$&</a>')}
+ return h.replace(/\[([^\]\n]{1,120})\]\((https:\/\/(?:www\.)?fastfix\.md(?:\/[^\s()<>"]*)?)\)/g,'<a href="$2">$1</a>')
+  .replace(/(^|[\s(>])(https:\/\/(?:www\.)?fastfix\.md(?:\/[^\s()<>"]*)?)/g,function(m,a,u){var t=u.replace(/^https:\/\/(www\.)?/,'');return a+'<a href="'+u+'">'+(t.length>40?t.slice(0,38)+'…':t)+'</a>'})
+  .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\+373 ?78 ?348 ?348/g,'<a href="tel:+37378348348">$&</a>')}
 
 /* ---------- unelte: rulează în pagină, pe configurator ---------- */
-var RUN={get_configuration:function(){return pc().config()},search_parts:function(a){return pc().find(a)},set_part:function(a){return pc().setPart(a)},
+var RUN={search_products:function(a){return products(a)},get_configuration:function(){return pc().config()},search_parts:function(a){return pc().find(a)},set_part:function(a){return pc().setPart(a)},
  remove_part:function(a){return pc().removePart(a)},build_for_budget:function(a){return pc().budget(a)},apply_upgrade:function(a){return pc().applyUpgrade(a)},
  auto_complete:function(a){return pc().auto(a)},reset_configuration:function(){return pc().reset()}};
-function pc(){if(!window.ffxPC||!ffxPC.isReady())throw new Error('Configuratorul nu s-a încărcat încă.');return ffxPC}
-function runTool(name,input){var f=RUN[name];if(!f)throw new Error('Unealtă necunoscută: '+name);var r=f(input||{});var s=JSON.stringify(r);
- if(s.length>24000)s=s.slice(0,24000)+'…(tăiat)';return s}
+function pc(){if(!CFGPAGE())throw new Error('Clientul nu e pe pagina configuratorului, aici nu poți completa configurația. Dă-i linkul https://fastfix.md/configurator-pc sau caută produse cu search_products.');
+ if(!window.ffxPC||!ffxPC.isReady())throw new Error('Configuratorul nu s-a încărcat încă.');return ffxPC}
+/* căutarea în tot magazinul: folosește căutarea site-ului (window.FFXSearch); dacă nu e pe pagină, o încarcă */
+var SRCH=null;
+function searchReady(){if(window.FFXSearch)return FFXSearch.load();if(SRCH)return SRCH;
+ SRCH=new Promise(function(ok){var s=document.createElement('script');s.src=CFG.searchScript||'https://fastfixexpert.github.io/fastfix-search/ffx-search.js';
+  s.setAttribute('data-index',CFG.searchIndex||'https://fastfixexpert.github.io/fastfix-search/ffx-search-index.json');
+  s.onload=function(){ok(window.FFXSearch?FFXSearch.load():false)};s.onerror=function(){ok(false)};document.head.appendChild(s)});
+ SRCH.then(function(r){if(!r)SRCH=null});return SRCH}
+function products(a){var q=String(a.query||'').slice(0,100),lim=Math.max(1,Math.min(15,+a.limit||8)),mx=+a.max_price||0,mn=+a.min_price||0;
+ return searchReady().then(function(ok){if(!ok||!window.FFXSearch)throw new Error('Căutarea în magazin nu e disponibilă acum. Spune-i clientului să caute pe site sau să sune.');
+  var r=FFXSearch.search(q,{limit:200}),L=r.items.filter(function(p){return p.p>0&&(!mx||p.p<=mx)&&(!mn||p.p>=mn)});
+  return {query:q,found:L.length,approximate:!!r.approx,note:L.length?'Doar produse în stoc acum. Prețuri în lei.':'Nimic în stoc pentru această căutare'+(mx||mn?' și acest preț':'')+'. Încearcă alte cuvinte (mai puține sau mai generale).',
+   products:L.slice(0,lim).map(function(p){var ch={};Object.keys(p.ch||{}).forEach(function(k){if(k!='Subcategorie'&&Object.keys(ch).length<6)ch[k]=p.ch[k]});
+    return {name:p.t,price_lei:p.p,old_price_lei:p.o>p.p?p.o:undefined,brand:p.b||undefined,category:(p.tp||(window.FFXSearch.label&&FFXSearch.label(p.c,RU()))||undefined),label:p.m||undefined,specs:ch,link:String(p.u||'').replace(/^https?:\/\/[^\/]+/,'https://fastfix.md')}})}})}
+function runTool(name,input){var f=RUN[name];if(!f)return Promise.reject(new Error('Unealtă necunoscută: '+name));
+ return Promise.resolve().then(function(){return f(input||{})}).then(function(r){var s=JSON.stringify(r);if(s.length>24000)s=s.slice(0,24000)+'…(tăiat)';return s})}
 
 /* ---------- interfață ---------- */
 var css='#ffx-ai{--r:#D0240E;--rd:#B01E0B;--k:#111;--m:#5B5F66;--l:#E6E7EA;--bg:#F5F6F8;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--k)}'+
@@ -114,27 +135,27 @@ function ask(text,hidden){if(busy)return;CFG=window.FFX_AI||CFG;text=String(text
  var done=function(){busy=false;ctl=null;unstatus();SEEN=sig();keep();render()};
  var go=function(){(CFG.sample?viaSample(text):viaServer(text,hidden)).then(function(ans){if(hidden&&PEEK&&ans){PEEK={t:ans,anim:1}}if(ans)say('a',ans);done()},function(err){
   if(hidden)PEEK=null;unstatus();if(!(err&&err.code=='cancelled'))V.push({r:'e',t:err&&err.code=='busy'?T('busy'):err&&err.code=='limit'?T('limit'):err&&err.code=='na'&&CFG.naText?(RU()?CFG.naText.ru:CFG.naText.ro):T('err')});done()})};
- if(window.ffxPC&&ffxPC.isReady())go();else{status(T('wait'));(function w(n){if(window.ffxPC&&ffxPC.isReady()){status(T('think'));go()}else if(n>75){unstatus();V.push({r:'e',t:T('err')});done()}else setTimeout(function(){w(n+1)},200)})(0)}}
+ if(!CFGPAGE()||window.ffxPC&&ffxPC.isReady())go();else{status(T('wait'));(function w(n){if(window.ffxPC&&ffxPC.isReady()){status(T('think'));go()}else if(n>75){unstatus();V.push({r:'e',t:T('err')});done()}else setTimeout(function(){w(n+1)},200)})(0)}}
 
 /* ---------- mod real: serverul nostru (worker) ținе cheia; uneltele rulează aici ---------- */
 function viaServer(text,hidden){ctl=new AbortController();var sig=ctl.signal;
- var first=!API.length,blocks=[{type:'text',text:(first?'[Limba paginii: '+(RU()?'ru':'ro')+']\n':'')+text}];
+ var first=!API.length,blocks=[{type:'text',text:(first?'[Limba paginii: '+(RU()?'ru':'ro')+']\n':'')+'[Pagina: '+(CFGPAGE()?'configurator':location.pathname.slice(0,80))+']\n'+text}];
  var hist=API.concat([{role:'user',content:blocks}]),rounds=0,said=[];
- var post=function(){return fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist,conv:CID,auto:!!hidden}),signal:sig})
+ var post=function(){return fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist,conv:CID,auto:!!hidden,page:CFGPAGE()?'config':'site'}),signal:sig})
   .then(function(r){return r.json().then(function(j){if(!r.ok){throw {code:j.error=='too_many_turns'?'limit':(r.status==429?'busy':'err')}}return j})})};
  var step=function(){return post().then(function(j){var c=j.content||[];hist.push({role:'assistant',content:c});
   c.forEach(function(b){if(b.type=='text'&&b.text.trim())said.push(b.text.trim())});
   var uses=c.filter(function(b){return b.type=='tool_use'});
   if(j.stop_reason=='tool_use'&&uses.length&&rounds++<8){
    status((T('tools')[uses[uses.length-1].name])||T('think'));
-   var res=uses.map(function(u){try{return {type:'tool_result',tool_use_id:u.id,content:runTool(u.name,u.input)}}catch(e){return {type:'tool_result',tool_use_id:u.id,content:'Error: '+(e&&e.message||e),is_error:true}}});
-   hist.push({role:'user',content:res});return step()}
+   return Promise.all(uses.map(function(u){return runTool(u.name,u.input).then(function(c){return {type:'tool_result',tool_use_id:u.id,content:c}},function(e){return {type:'tool_result',tool_use_id:u.id,content:'Error: '+(e&&e.message||e),is_error:true}})}))
+    .then(function(res){if(sig.aborted)throw {code:'cancelled'};hist.push({role:'user',content:res});return step()})}
   API=hist;return said.join('\n\n')||T('err')})};
  return step().catch(function(e){if(sig.aborted)throw {code:'cancelled'};throw e})}
 
 /* ---------- mod local de probă: funcția sample dată de pagină, fără server ---------- */
 function viaSample(text){ctl=new AbortController();
- var turns=[{role:'user',content:CFG.rules+'\n\n[Limba paginii: '+(RU()?'ru':'ro')+']\n\nÎncepe conversația cu clientul. Primul lui mesaj urmează.'},{role:'assistant',content:'Am înțeles.'}];
+ var turns=[{role:'user',content:CFG.rules+'\n\n[Limba paginii: '+(RU()?'ru':'ro')+']\n[Pagina: '+(CFGPAGE()?'configurator':location.pathname.slice(0,80))+']\n\nÎncepe conversația cu clientul. Primul lui mesaj urmează.'},{role:'assistant',content:'Am înțeles.'}];
  V.forEach(function(m){if(m.r=='u'||m.r=='h')turns.push({role:'user',content:m.t});else if(m.r=='a')turns.push({role:'assistant',content:m.t})});
  turns=turns.reduce(function(o,t){var p=o[o.length-1];if(p&&p.role==t.role)p.content+='\n\n'+t.content;else o.push({role:t.role,content:t.content});return o},[]);
  var tools=(CFG.tools||[]).map(function(t){return {name:t.name,description:t.description,inputSchema:t.input_schema,execute:function(input){status((T('tools')[t.name])||T('think'));return runTool(t.name,input)}}});

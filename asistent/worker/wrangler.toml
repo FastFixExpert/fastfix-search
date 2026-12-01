@@ -4,8 +4,12 @@ main = "worker.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-# Modelul AI. claude-haiku-5-5 = cel mai ieftin (~0,10 lei pe conversație); claude-sonnet-5-5 = mai bun, ~20 de ori mai scump; claude-opus-5-5 = cel mai bun, ~40 de ori mai scump.
-MODEL = "claude-haiku-5-5"
+# Ce AI folosim: "gemini" (Google, are variantă gratuită) sau "anthropic" (Claude, cu plată).
+PROVIDER = "gemini"
+# Modelul. Pentru Gemini: numele exact din Google AI Studio (ex. gemini-3.8-flash).
+# Pentru Claude: claude-haiku-5-5 (ieftin), claude-sonnet-5-5, claude-opus-5-5 (cel mai bun).
+MODEL = "gemini-3.8-flash"
+# Cât „se gândește” modelul înainte să răspundă: low = rapid și ieftin
 EFFORT = "low"
 # Paginile care au voie să folosească asistentul
 ALLOWED_ORIGINS = "https://fastfix.md,https://www.fastfix.md"
@@ -34,4 +38,5 @@ namespace_id = "1001"
 simple = { limit = 20, period = 60 }
 
 # Cheia AI NU se scrie aici. Se pune o singură dată, secret:
-#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put GEMINI_API_KEY        (cheia din Google AI Studio)
+#   (sau ANTHROPIC_API_KEY, dacă PROVIDER = "anthropic")
