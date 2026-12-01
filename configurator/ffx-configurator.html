@@ -494,11 +494,11 @@ function build(pur,sty,k,sz){
  var shList=function(c,f){var M=models(c).map(function(o){return {k:o.k,v:o.v.filter(function(p){return (!f||f(p))&&!why(p).length}).sort(function(a,b){return a.p-b.p})}}).filter(function(o){return o.v.length});
   M.forEach(function(o){o.min=EST[c+'|'+o.k]||o.v[0].p});M.sort(function(a,b){return a.min-b.min});return M};
  var shPick=function(c,pct,f){var M=shList(c,f),o=M[pickIdx(M.length,pct)];if(o)put(c,o.v[0],1)};
- var any=function(c,pct,f){if(sel[c])return;if(eco&&/cpu|mb|ram|gpu/.test(c))shPick(c,pct,f);else newPick(c,pct,f);if(!sel[c]&&f)any(c,pct);if(!sel[c])shPick(c,pct)};
+ var any=function(c,pct,f){if(sel[c])return;if((eco||PREF=='sh')&&/cpu|mb|ram|gpu/.test(c))shPick(c,pct,f);else newPick(c,pct,f);if(!sel[c]&&f)any(c,pct);if(!sel[c])shPick(c,pct)};
  var tier=function(c,tg,f,sc){if(sel[c])return;var C=[];
   var addN=function(){okNew(c,f).forEach(function(p){C.push({p:p,sh:0,d:Math.abs(sc(p)-tg),v:p.p})})};
   var addS=function(){shList(c,f).forEach(function(o){var p=o.v[0];C.push({p:p,sh:1,d:Math.abs(sc(p)-tg),v:shOf(o.min,c,o.v[0])})})};
-  var bu=eco||(sel.cpu&&SH.cpu)||(sel.gpu&&SH.gpu);if(bu)addS();else addN();var best=Math.min.apply(null,C.map(function(x){return x.d}).concat([9]));
+  var bu=eco||PREF=='sh'||(sel.cpu&&SH.cpu)||(sel.gpu&&SH.gpu);if(bu)addS();else addN();var best=Math.min.apply(null,C.map(function(x){return x.d}).concat([9]));
   if(best>.25){if(bu)addN();else if(lv=='eco'||best>.8||!C.length)addS();best=Math.min.apply(null,C.map(function(x){return x.d}).concat([9]))}
   if(!C.length)return;C=C.filter(function(x){return x.d<=best+.35});C.sort(function(a,b){return a.v-b.v});
   var n=C.length,i=eco?Math.floor(Math.random()*Math.min(n,Math.max(1,Math.ceil(n/2)))):prem?n-1-Math.floor(Math.random()*Math.min(n,Math.max(1,Math.ceil(n/2)))):Math.floor(Math.random()*n);
@@ -520,7 +520,7 @@ function build(pur,sty,k,sz){
  any('cas',pur=='office'?.15:LP?.75:.35,function(p){return !p.psuin});
  if(!sel.psu&&!(sel.cas&&sel.cas.psuin)){var need=needW(sel);newPick('psu',LP?.6:.2,function(p){return p.watt>=need&&(LP?/gold|platinum/i.test(p.mn):true)});if(!sel.psu)newPick('psu',.2,function(p){return p.watt>=need})}
  if(!sel.coo&&sel.cpu&&!(sel.cpu.cool&&!prem&&sel.cpu.w<120)){var hot=sel.cpu.w>=150||pur=='work'&&prem&&sel.cpu.w>=120;newPick('coo',LP?.6:.3,function(p){return hot?p.aio:!p.aio})}
- return filled}
+ if(PREF=='sh')filled.forEach(function(c){if(sel[c]&&!sel[c].custom&&!noSh(sel[c],c))SH[c]=1});return filled}
 var PRE={p1:{cpu:/i5-1[24]400\b|Ryzen 5 8600G|Ryzen 5 8500G|Ultra 5 225\b/,ram:[16,32],sto:['SSD NVMe M.2',500,1000],gpu:null,coo:0},
  p2:{mbc:/B650|B850|B760|B860|A620|B840/,cpu:/Ryzen 5 7500F|Ryzen 5 7600|i5-14400F|i5-13400F|Ultra 5 225F/,gpu:/RTX 5060\b|RX 9060 XT/,ram:[32,32],sto:['SSD NVMe M.2',1000,1000]},
  p3:{mbc:/B650|B850|X670|X870|B760|Z790|B860|Z890/,cpu:/Ryzen 7 7800X3D|Ryzen 7 9850X3D|Ryzen 7 9700X|i7-14700K/,gpu:/RTX 5070 Ti|RX 9070 XT|RTX 5070\b/,ram:[32,32],sto:['SSD NVMe M.2',2000,2000]},
