@@ -1,0 +1,43 @@
+# Serverul asistentului AI FastFix (Cloudflare Workers, plan gratuit: 100 000 de cereri pe zi)
+name = "ffx-asistent"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Ce AI folosim: "gemini" (Google, are variantă gratuită) sau "anthropic" (Claude, cu plată).
+PROVIDER = "gemini"
+# Modelul. Pentru Gemini: numele exact din Google AI Studio. Poate fi o listă separată prin virgulă:
+# dacă primul e supraîncărcat, se folosește următorul.
+# Pentru Claude: claude-haiku-5-5 (ieftin), claude-sonnet-5-5, claude-opus-5-5 (cel mai bun).
+MODEL = "gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.6-flash"
+# Cât „se gândește” modelul înainte să răspundă: low = rapid și ieftin
+EFFORT = "low"
+# Paginile care au voie să folosească asistentul
+ALLOWED_ORIGINS = "https://fastfix.md,https://www.fastfix.md"
+# Câte mesaje poate scrie un client într-o conversație
+MAX_TURNS = "20"
+# Câte zile se păstrează conversațiile (365 = 12 luni). După asta se șterg singure.
+RETAIN_DAYS = "365"
+
+# Ștergerea automată a conversațiilor vechi: în fiecare zi la 03:00 (ora UTC)
+[triggers]
+crons = ["0 3 * * *"]
+
+# Baza de date unde se păstrează conversațiile (Cloudflare D1, gratuit, în Europa de Vest).
+# Creată în Cloudflare (D1 → ffx-conversatii). O bază nouă: npx wrangler d1 create ffx-conversatii --jurisdiction=eu
+# apoi se scrie aici database_id primit. Tabelul „mesaje” se face singur la primul mesaj.
+# Conversațiile se văd în Cloudflare: Storage & Databases → D1 → ffx-conversatii → mesaje.
+[[d1_databases]]
+binding = "DB"
+database_name = "ffx-conversatii"
+database_id = "c75ad3c5-41e5-4ad4-a4c1-b913e9e4ad10"
+
+# Cel mult 20 de cereri pe minut de la același client (IP)
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
+
+# Cheia AI NU se scrie aici. Se pune o singură dată, secret:
+#   npx wrangler secret put GEMINI_API_KEY        (cheia din Google AI Studio)
+#   (sau ANTHROPIC_API_KEY, dacă PROVIDER = "anthropic")
