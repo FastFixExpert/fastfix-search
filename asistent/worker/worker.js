@@ -105,6 +105,7 @@ export default {
       });
       const u = msg.usage || {};
       console.log(JSON.stringify({ ip_hash: await hash(ip), model: msg.model, stop: msg.stop_reason, in: u.input_tokens, cache_read: u.cache_read_input_tokens, cache_write: u.cache_creation_input_tokens, out: u.output_tokens }));
+      if (env.DB) ctx.waitUntil(store(env, body, msg).catch((e) => console.log("store_error", String(e))));
       return json({ content: msg.content, stop_reason: msg.stop_reason }, 200, headers);
     } catch (e) {
       if (e instanceof Anthropic.RateLimitError) return json({ error: "busy" }, 429, headers);
@@ -120,7 +121,64 @@ export default {
       return json({ error: "upstream" }, 502, headers);
     }
   },
+
+  // o dată pe zi (vezi [triggers] în wrangler.toml): șterge conversațiile mai vechi decât termenul
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(cleanup(env));
+  },
 };
+
+// ---------- păstrarea conversațiilor (Cloudflare D1, baza de date „DB”) ----------
+// Se păstrează doar textul: ce a scris clientul și ce a răspuns consultantul, cu data și un cod aleator
+// al conversației. Fără IP, fără nume. Rândurile mai vechi de RETAIN_DAYS se șterg singure (o dată pe zi).
+let tableReady = false;
+async function ensureTable(db) {
+  if (tableReady) return;
+  await db.batch([
+    db.prepare(
+      "CREATE TABLE IF NOT EXISTS mesaje (id INTEGER PRIMARY KEY AUTOINCREMENT, conversatie TEXT NOT NULL, data TEXT NOT NULL, limba TEXT, cine TEXT NOT NULL, text TEXT NOT NULL)"
+    ),
+    db.prepare("CREATE INDEX IF NOT EXISTS mesaje_conv ON mesaje (conversatie, id)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS mesaje_data ON mesaje (data)"),
+  ]);
+  tableReady = true;
+}
+
+const textOf = (content) =>
+  (typeof content === "string" ? [{ type: "text", text: content }] : content || [])
+    .filter((b) => b.type === "text" && typeof b.text === "string")
+    .map((b) => b.text.trim())
+    .filter(Boolean)
+    .join("\n\n");
+
+async function store(env, body, msg) {
+  const conv = typeof body.conv === "string" && /^[A-Za-z0-9-]{8,64}$/.test(body.conv) ? body.conv : null;
+  if (!conv) return;
+  await ensureTable(env.DB);
+  const now = new Date().toISOString();
+  const rows = [];
+  // ultimul mesaj din conversație: textul nou al clientului (sau doar rezultate de unelte, care nu se păstrează)
+  const lastUser = body.messages[body.messages.length - 1];
+  let userText = textOf(lastUser.content);
+  const m = userText.match(/^\[Limba paginii: (ro|ru)\]\n?/);
+  const lang = m ? m[1] : null;
+  if (m) userText = userText.slice(m[0].length);
+  if (userText) rows.push([body.auto ? "pagina" : "client", userText]);
+  const answer = textOf(msg.content);
+  if (answer) rows.push(["consultant", answer]);
+  if (!rows.length) return;
+  const st = env.DB.prepare("INSERT INTO mesaje (conversatie, data, limba, cine, text) VALUES (?, ?, ?, ?, ?)");
+  await env.DB.batch(rows.map(([cine, text]) => st.bind(conv, now, lang, cine, text.slice(0, 8000))));
+}
+
+async function cleanup(env) {
+  if (!env.DB) return;
+  await ensureTable(env.DB);
+  const days = Math.max(1, +(env.RETAIN_DAYS || 365));
+  const limit = new Date(Date.now() - days * 86400_000).toISOString();
+  const r = await env.DB.prepare("DELETE FROM mesaje WHERE data < ?").bind(limit).run();
+  console.log(JSON.stringify({ cleanup: true, deleted: r.meta && r.meta.changes, older_than: limit }));
+}
 
 async function hash(s) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));

@@ -1,4 +1,4 @@
-/* FastFix Expert – Consultant AI în configuratorul de PC.
+/* FastFix Expert – Consultant FastFix EXPERT în configuratorul de PC.
    Se pune pe pagina /configurator-pc după blocul configuratorului (vezi CITESTE.md):
      window.FFX_AI={endpoint:'https://ffx-asistent.CONT.workers.dev/chat'}  și apoi acest fișier.
    Folosește window.ffxPC (API-ul configuratorului) ca să caute piese și să completeze configurația pe ecran.
@@ -7,18 +7,18 @@
 if(window.__ffxAI)return;window.__ffxAI=1;
 var CFG=window.FFX_AI||{},H=document.documentElement,MAXU=+CFG.maxTurns||20,PHONE='+373 78 348 348';
 var RU=function(){return /^ru/i.test(H.getAttribute('data-ffx-lang')||H.lang||'')||/[?&]lang=ru/i.test(location.search)};
-var TX={ro:{btn:'Consultant AI',title:'Consultantul FastFix',sub:'Te ajută să alegi piesele și completează configurația pe ecran',
+var TX={ro:{btn:'Consultant FastFix EXPERT',title:'Consultant FastFix EXPERT',sub:'Te ajută să alegi piesele și completează configurația pe ecran',
   hi:'Bună! Spune-mi pentru ce vrei calculatorul și ce buget ai, iar eu îți pun în configurator piesele potrivite. Poți scrie în română sau rusă.',
   ph:'Scrie întrebarea…',send:'Trimite',think:'Mă gândesc…',tools:{search_parts:'Caut piese…',build_for_budget:'Fac configurația pentru bugetul tău…',set_part:'Pun piesa în configurator…',auto_complete:'Completez configurația…',apply_upgrade:'Pun varianta mai bună…',remove_part:'Scot piesa…',reset_configuration:'Golesc configurația…',get_configuration:'Mă uit la configurația ta…'},
   chips:['Calculator pentru jocuri până la 15 000 lei','Calculator de birou, buget 8 000 lei','Ce placă video merge cu procesorul ales?','Nou sau second-hand: ce merită?'],
-  note:'Consultant AI: poate greși. Prețul final îl confirmăm la comandă.',err:'Nu am putut răspunde acum. Încearcă din nou peste un minut sau sună-ne la '+PHONE+'.',
+  note:'Răspunsurile pot avea greșeli; prețul final îl confirmăm la comandă. Conversația se păstrează '+(+CFG.keepMonths||12)+' luni, nu scrieți date personale.',priv:'Detalii',err:'Nu am putut răspunde acum. Încearcă din nou peste un minut sau sună-ne la '+PHONE+'.',
   busy:'Sunt multe întrebări acum. Încearcă din nou peste un minut.',limit:'Am ajuns la limita de mesaje pentru o conversație. Pentru alte întrebări sună-ne la '+PHONE+' sau apasă „Începe din nou”.',
   wait:'Configuratorul încă se încarcă…',look:'Mă uit la configurația ta…',talk:'Discută cu consultantul',newc:'Începe din nou',close:'Închide',stop:'Oprește'},
- ru:{btn:'AI-консультант',title:'Консультант FastFix',sub:'Поможет подобрать детали и сам заполнит конфигуратор',
+ ru:{btn:'Консультант FastFix EXPERT',title:'Консультант FastFix EXPERT',sub:'Поможет подобрать детали и сам заполнит конфигуратор',
   hi:'Здравствуйте! Напишите, для чего нужен компьютер и какой у вас бюджет, а я подберу детали прямо в конфигураторе. Можно писать по-русски или по-румынски.',
   ph:'Напишите вопрос…',send:'Отправить',think:'Думаю…',tools:{search_parts:'Ищу детали…',build_for_budget:'Собираю конфигурацию под ваш бюджет…',set_part:'Ставлю деталь в конфигуратор…',auto_complete:'Заполняю конфигурацию…',apply_upgrade:'Ставлю более мощный вариант…',remove_part:'Убираю деталь…',reset_configuration:'Очищаю конфигурацию…',get_configuration:'Смотрю вашу конфигурацию…'},
   chips:['Игровой ПК до 15 000 лей','Офисный ПК за 8 000 лей','Какая видеокарта подойдёт к моему процессору?','Новое или б/у: что выгоднее?'],
-  note:'AI-консультант может ошибаться. Итоговую цену подтвердим при заказе.',err:'Не удалось ответить. Попробуйте через минуту или позвоните нам: '+PHONE+'.',
+  note:'В ответах возможны ошибки, итоговую цену подтвердим при заказе. Переписка хранится '+(+CFG.keepMonths||12)+' мес., не пишите личные данные.',priv:'Подробнее',err:'Не удалось ответить. Попробуйте через минуту или позвоните нам: '+PHONE+'.',
   busy:'Сейчас много вопросов. Попробуйте через минуту.',limit:'Достигнут лимит сообщений в одном разговоре. Позвоните нам: '+PHONE+' или нажмите «Начать заново».',
   wait:'Конфигуратор ещё загружается…',look:'Смотрю вашу конфигурацию…',talk:'Спросить консультанта',newc:'Начать заново',close:'Закрыть',stop:'Стоп'}};
 var T=function(k){var o=RU()?TX.ru:TX.ro;return o[k]};
@@ -55,7 +55,7 @@ var css='#ffx-ai{--r:#D0240E;--rd:#B01E0B;--k:#111;--m:#5B5F66;--l:#E6E7EA;--bg:
 '#ffx-ai .ch{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;background:var(--bg)}#ffx-ai .ch button{border:1px solid #f3c9c1;background:#fff6f4;color:var(--k);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left}#ffx-ai .ch button:hover{border-color:var(--r)}'+
 '#ffx-ai form{display:flex;gap:8px;padding:10px 12px 4px;border-top:1px solid var(--l);background:#fff}#ffx-ai textarea{flex:1;resize:none;border:1px solid var(--l);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;max-height:120px;min-height:44px;outline:none}#ffx-ai textarea:focus{border-color:var(--r)}'+
 '#ffx-ai .go{border:0;border-radius:12px;background:var(--r);color:#fff;width:46px;flex:0 0 46px;cursor:pointer;display:flex;align-items:center;justify-content:center}#ffx-ai .go:disabled{opacity:.4;cursor:default}#ffx-ai .go svg{width:20px;height:20px}#ffx-ai .go.stop{background:var(--k)}'+
-'#ffx-ai .nt{font-size:11.5px;color:var(--m);text-align:center;padding:2px 12px 10px;background:#fff}'+
+'#ffx-ai .nt{font-size:11.5px;color:var(--m);text-align:center;padding:2px 12px 10px;background:#fff}#ffx-ai .nt a{color:inherit;text-decoration:underline}'+
 '#ffx-ai .pk{position:fixed;right:18px;bottom:84px;z-index:99982;width:340px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--l);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:14px 14px 12px;font-size:14.5px;line-height:1.45}'+
 '#ffx-ai .pk.in{animation:ffxin .45s cubic-bezier(.2,.9,.3,1.2) both}@keyframes ffxin{from{opacity:0;transform:translateY(18px) scale(.94)}}'+
 '#ffx-ai .pk:after{content:"";position:absolute;right:34px;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid var(--l);border-bottom:1px solid var(--l);transform:rotate(45deg)}'+
@@ -75,9 +75,11 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 var W=document.createElement('div');W.id='ffx-ai';document.body.appendChild(W);
 
 /* starea conversației: ce vede clientul (V) și ce trimitem la AI (API) */
-var V=[],API=[],busy=false,ctl=null,KEY='ffx_ai_v1',PEEK=null,SEEN='',AUTO=0,SHUT=0;
-try{var sv=JSON.parse(sessionStorage.getItem(KEY)||'null');if(sv&&sv.V){V=sv.V;API=sv.API||[];SEEN=sv.SEEN||'';AUTO=sv.AUTO||0;SHUT=sv.SHUT||0}}catch(e){}
-function keep(){try{sessionStorage.setItem(KEY,JSON.stringify({V:V,API:API,SEEN:SEEN,AUTO:AUTO,SHUT:SHUT}))}catch(e){}}
+var V=[],API=[],busy=false,ctl=null,KEY='ffx_ai_v1',PEEK=null,SEEN='',AUTO=0,SHUT=0,CID='';
+function newId(){try{return crypto.randomUUID()}catch(e){return (Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,32)}}
+try{var sv=JSON.parse(sessionStorage.getItem(KEY)||'null');if(sv&&sv.V){V=sv.V;API=sv.API||[];SEEN=sv.SEEN||'';AUTO=sv.AUTO||0;SHUT=sv.SHUT||0;CID=sv.CID||''}}catch(e){}
+if(!CID)CID=newId();
+function keep(){try{sessionStorage.setItem(KEY,JSON.stringify({V:V,API:API,SEEN:SEEN,AUTO:AUTO,SHUT:SHUT,CID:CID}))}catch(e){}}
 var users=function(){return V.filter(function(m){return m.r=='u'}).length};
 
 function render(){var open=W.classList.contains('open');
@@ -87,7 +89,7 @@ function render(){var open=W.classList.contains('open');
  '<div class="ms" aria-live="polite"><div class="m a">'+md(T('hi'))+'</div>'+V.filter(function(m){return m.r!='h'}).map(function(m){return '<div class="m '+m.r+'">'+(m.r=='s'?'<i></i>'+esc(m.t):m.r=='u'?esc(m.t).replace(/\n/g,'<br>'):md(m.t))+'</div>'}).join('')+'</div>'+
  (!V.length?'<div class="ch">'+T('chips').map(function(c){return '<button type="button" data-chip>'+esc(c)+'</button>'}).join('')+'</div>':'')+
  '<form><textarea rows="1" maxlength="1000" placeholder="'+esc(T('ph'))+'"></textarea><button class="go'+(busy?' stop':'')+'" type="submit" aria-label="'+esc(busy?T('stop'):T('send'))+'">'+(busy?IC.stop:IC.send)+'</button></form>'+
- '<div class="nt">'+esc(T('note'))+'</div></div>'+
+ '<div class="nt">'+esc(T('note'))+' <a href="'+esc(CFG.privacy||'https://fastfix.md/politica-de-confidentialitate')+'" target="_blank" rel="noopener">'+esc(T('priv'))+'</a></div></div>'+
  (PEEK?'<div class="pk'+(PEEK.anim?' in':'')+'" role="status" aria-live="polite"><div class="ph"><div class="av">'+IC.bot+'</div><b>'+esc(T('title'))+'</b><button class="ib" type="button" data-pkx aria-label="'+esc(T('close'))+'">'+IC.x+'</button></div>'+
   (PEEK.t?'<div class="tx">'+md(PEEK.t)+'</div><div class="pb"><button type="button" data-open>'+esc(T('talk'))+'</button></div>':'<div class="dots">'+esc(T('look'))+'<i><b></b><b></b><b></b></i></div>')+'</div>':'');
  if(PEEK)PEEK.anim=0;
@@ -100,7 +102,7 @@ W.addEventListener('click',function(e){var t=e.target,a;
  if(t.closest('[data-pkx]')){PEEK=null;SHUT++;keep();render();return}
  if(t.closest('[data-open]')){PEEK=null;W.classList.add('open');render();var ta=W.querySelector('textarea');if(ta&&window.innerWidth>640)ta.focus();return}
  if(t.closest('[data-close]')){W.classList.remove('open');render();return}
- if(t.closest('[data-new]')){if(ctl)ctl.abort();V=[];API=[];busy=false;keep();render();return}
+ if(t.closest('[data-new]')){if(ctl)ctl.abort();V=[];API=[];CID=newId();busy=false;keep();render();return}
  if(a=t.closest('[data-chip]')){ask(a.textContent);return}});
 W.addEventListener('submit',function(e){e.preventDefault();if(busy){if(ctl)ctl.abort();return}var ta=W.querySelector('textarea');var v=ta.value.trim();if(v)ask(v)});
 W.addEventListener('keydown',function(e){if(e.key=='Enter'&&!e.shiftKey&&e.target.matches('textarea')){e.preventDefault();W.querySelector('form').requestSubmit?W.querySelector('form').requestSubmit():W.querySelector('.go').click()}});
@@ -110,15 +112,15 @@ function ask(text,hidden){if(busy)return;CFG=window.FFX_AI||CFG;text=String(text
  if(!hidden&&users()>=MAXU){say('e',T('limit'));return}
  V.push({r:hidden?'h':'u',t:text});busy=true;keep();if(hidden&&!W.classList.contains('open')){PEEK={anim:1};render()}else status(T('think'));
  var done=function(){busy=false;ctl=null;unstatus();SEEN=sig();keep();render()};
- var go=function(){(CFG.sample?viaSample(text):viaServer(text)).then(function(ans){if(hidden&&PEEK&&ans){PEEK={t:ans,anim:1}}if(ans)say('a',ans);done()},function(err){
+ var go=function(){(CFG.sample?viaSample(text):viaServer(text,hidden)).then(function(ans){if(hidden&&PEEK&&ans){PEEK={t:ans,anim:1}}if(ans)say('a',ans);done()},function(err){
   if(hidden)PEEK=null;unstatus();if(!(err&&err.code=='cancelled'))V.push({r:'e',t:err&&err.code=='busy'?T('busy'):err&&err.code=='limit'?T('limit'):err&&err.code=='na'&&CFG.naText?(RU()?CFG.naText.ru:CFG.naText.ro):T('err')});done()})};
  if(window.ffxPC&&ffxPC.isReady())go();else{status(T('wait'));(function w(n){if(window.ffxPC&&ffxPC.isReady()){status(T('think'));go()}else if(n>75){unstatus();V.push({r:'e',t:T('err')});done()}else setTimeout(function(){w(n+1)},200)})(0)}}
 
 /* ---------- mod real: serverul nostru (worker) ținе cheia; uneltele rulează aici ---------- */
-function viaServer(text){ctl=new AbortController();var sig=ctl.signal;
+function viaServer(text,hidden){ctl=new AbortController();var sig=ctl.signal;
  var first=!API.length,blocks=[{type:'text',text:(first?'[Limba paginii: '+(RU()?'ru':'ro')+']\n':'')+text}];
  var hist=API.concat([{role:'user',content:blocks}]),rounds=0,said=[];
- var post=function(){return fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist}),signal:sig})
+ var post=function(){return fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist,conv:CID,auto:!!hidden}),signal:sig})
   .then(function(r){return r.json().then(function(j){if(!r.ok){throw {code:j.error=='too_many_turns'?'limit':(r.status==429?'busy':'err')}}return j})})};
  var step=function(){return post().then(function(j){var c=j.content||[];hist.push({role:'assistant',content:c});
   c.forEach(function(b){if(b.type=='text'&&b.text.trim())said.push(b.text.trim())});

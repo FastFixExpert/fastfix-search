@@ -11,6 +11,21 @@ EFFORT = "low"
 ALLOWED_ORIGINS = "https://fastfix.md,https://www.fastfix.md"
 # Câte mesaje poate scrie un client într-o conversație
 MAX_TURNS = "20"
+# Câte zile se păstrează conversațiile (365 = 12 luni). După asta se șterg singure.
+RETAIN_DAYS = "365"
+
+# Ștergerea automată a conversațiilor vechi: în fiecare zi la 03:00 (ora UTC)
+[triggers]
+crons = ["0 3 * * *"]
+
+# Baza de date unde se păstrează conversațiile (Cloudflare D1, gratuit, în Europa de Vest).
+# Se face o singură dată:  npx wrangler d1 create ffx-conversatii --location=weur
+# apoi se scrie aici database_id primit. Tabelul „mesaje” se face singur la primul mesaj.
+# Conversațiile se văd în Cloudflare: Storage & Databases → D1 → ffx-conversatii → mesaje.
+[[d1_databases]]
+binding = "DB"
+database_name = "ffx-conversatii"
+database_id = "PUNE-AICI-ID-UL-PRIMIT"
 
 # Cel mult 20 de cereri pe minut de la același client (IP)
 [[ratelimits]]
