@@ -10,7 +10,7 @@ window.ffxPC=(function(){
  var score=function(){return (sel.cpu?cpuS(sel.cpu):0)+(sel.gpu?gpuS(sel.gpu):0)};
  function part(c){var p=sel[c];if(!p)return null;
   return {category:c,category_name:T(c),id:p.uid||null,name:label(c),model:spec(p),second_hand:!!SH[c],
-   price:curPrice(c),in_stock:!p.x,only_second_hand:!!p.old,written_by_customer:!!p.custom,warranty_months:SH[c]?6:24}}
+   price:curPrice(c),in_stock:!p.x,only_second_hand:!!p.old,written_by_customer:!!p.custom,warranty_months:SH[c]?12:24}}
  function config(){var st=state(),parts=[];CATS.forEach(function(c){var x=part(c);if(x)parts.push(x)});
   return {language:RU()?'ru':'ro',parts:parts,missing:st.miss,problems:errs(),complete:st.done,
    assembly_from:ASM,total_from:total(),power_supply_needed_w:needW(sel),
@@ -53,7 +53,7 @@ window.ffxPC=(function(){
    else if(a.new_only&&anySh())r.note='Doar cu piese noi nu încape o configurație completă în acest buget; am pus nou + second-hand.';
    var sc0=score(),scOf=function(X){return (X.sel.cpu?cpuS(X.sel.cpu):0)+(pu0=='office'?0:(X.sel.gpu?gpuS(X.sel.gpu):0))},perf=function(X){var d=scOf(X)-sc0;return d>=.7?'clar mai puternic':d>=.2?'puțin mai puternic':d>-.2?'cam la fel de puternic':'puțin mai slab'};
    if(UPG)r.upgrade_option={extra_lei:Math.max(0,B+UPG.d-total()),total_from:B+UPG.d,all_new:!!UPG.nw,performance:perf(UPG),changes:chg(UPG.ch),how:'Dacă clientul vrea, apelează apply_upgrade cu which=upgrade.'};
-   if(ALT)r.second_hand_option={total_from:ALT.tot,performance:perf(ALT),changes:chg(ALT.ch),note:'Pe aceeași sumă, cu unele piese second-hand (6 luni garanție), mult mai puternic. apply_upgrade cu which=second_hand.'};
+   if(ALT)r.second_hand_option={total_from:ALT.tot,performance:perf(ALT),changes:chg(ALT.ch),note:'Pe aceeași sumă, cu unele piese second-hand (12 luni garanție), mult mai puternic. apply_upgrade cu which=second_hand.'};
    return r}
   var pu=PURS[a.purpose]?a.purpose:PUR,sts=STYS[a.style]?[a.style]:['eco','pq','prem'],start=snap(),fit=[],best=null,up=null,cheap=null;
   var keep={};CATS.forEach(function(c){if(start.sel[c]&&!(start.LAST&&start.LAST.cats.indexOf(c)>-1))keep[c]=1});
