@@ -126,7 +126,9 @@ const geminiTools = (tools) => [
   },
 ];
 
-function toGemini(messages) {
+function toGemini(messages, model) {
+  // semnătura e valabilă doar pentru modelul care a scris-o; pentru alt model (rezervă) folosim valoarea „sari peste” din documentația Gemini
+  const sigFor = (b) => (b.sig ? (b.gm && b.gm !== model ? "skip_thought_signature_validator" : b.sig) : null);
   const names = {}; // id unealtă -> nume
   const gids = {}; // id unealtă -> id-ul dat de Gemini
   const contents = [];
@@ -135,11 +137,11 @@ function toGemini(messages) {
     const parts = [];
     for (const b of blocks) {
       if (m.role === "assistant") {
-        if (b.type === "text" && b.text) parts.push({ text: b.text, ...(b.sig ? { thoughtSignature: b.sig } : {}) });
+        if (b.type === "text" && b.text) parts.push({ text: b.text, ...(b.sig && (!b.gm || b.gm === model) ? { thoughtSignature: b.sig } : {}) });
         else if (b.type === "tool_use") {
           names[b.id] = b.name;
           if (b.gid) gids[b.id] = b.gid;
-          parts.push({ functionCall: { ...(b.gid ? { id: b.gid } : {}), name: b.name, args: b.input || {} }, ...(b.sig ? { thoughtSignature: b.sig } : {}) });
+          parts.push({ functionCall: { ...(b.gid ? { id: b.gid } : {}), name: b.name, args: b.input || {} }, ...(sigFor(b) ? { thoughtSignature: sigFor(b) } : {}) });
         }
       } else if (b.type === "text") parts.push({ text: b.text });
       else if (b.type === "tool_result") {
@@ -155,15 +157,31 @@ function toGemini(messages) {
   return contents;
 }
 
+// MODEL poate fi o listă: „model1,model2,…”. Dacă primul e supraîncărcat (503/429/500) sau nu mai există (404),
+// cererea trece la următorul.
 async function viaGemini(env, messages, tools) {
-  const model = env.MODEL || "gemini-3.8-flash";
+  const models = (env.MODEL || "gemini-3.8-flash").split(",").map((x) => x.trim()).filter(Boolean);
+  let last;
+  for (const model of models) {
+    try {
+      return await geminiOnce(env, messages, tools, model);
+    } catch (e) {
+      last = e;
+      if (![404, 429, 500, 503].includes(e && e.status)) throw e;
+      console.log("gemini_fallback", model, e.status);
+    }
+  }
+  throw last;
+}
+
+async function geminiOnce(env, messages, tools, model) {
   const base = env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com";
   const res = await fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY || "" },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM }] },
-      contents: toGemini(messages),
+      contents: toGemini(messages, model),
       tools: geminiTools(tools),
       toolConfig: { functionCallingConfig: { mode: "AUTO" } },
       generationConfig: { maxOutputTokens: 4000, thinkingConfig: { thinkingLevel: env.EFFORT || "low" } },
@@ -183,9 +201,9 @@ async function viaGemini(env, messages, tools) {
         ...(p.functionCall.id ? { gid: String(p.functionCall.id) } : {}),
         name: p.functionCall.name,
         input: p.functionCall.args || {},
-        ...(p.thoughtSignature ? { sig: p.thoughtSignature } : {}),
+        ...(p.thoughtSignature ? { sig: p.thoughtSignature, gm: model } : {}),
       });
-    else if (typeof p.text === "string" && p.text.trim()) content.push({ type: "text", text: p.text, ...(p.thoughtSignature ? { sig: p.thoughtSignature } : {}) });
+    else if (typeof p.text === "string" && p.text.trim()) content.push({ type: "text", text: p.text, ...(p.thoughtSignature ? { sig: p.thoughtSignature, gm: model } : {}) });
   }
   const uses = content.some((b) => b.type === "tool_use");
   const u = j.usageMetadata || {};
@@ -202,7 +220,7 @@ async function viaAnthropic(env, messages, tools) {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
   // „sig” e doar pentru Gemini; Claude nu-l cunoaște
   const msgs = messages.map((m) =>
-    m.role === "assistant" && Array.isArray(m.content) ? { ...m, content: m.content.map(({ sig, gid, ...b }) => b) } : m
+    m.role === "assistant" && Array.isArray(m.content) ? { ...m, content: m.content.map(({ sig, gid, gm, ...b }) => b) } : m
   );
   const fallback = !/haiku/i.test(model);
   try {

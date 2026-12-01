@@ -6,9 +6,10 @@ compatibility_date = "2026-11-01"
 [vars]
 # Ce AI folosim: "gemini" (Google, are variantă gratuită) sau "anthropic" (Claude, cu plată).
 PROVIDER = "gemini"
-# Modelul. Pentru Gemini: numele exact din Google AI Studio (ex. gemini-3.8-flash).
+# Modelul. Pentru Gemini: numele exact din Google AI Studio. Poate fi o listă separată prin virgulă:
+# dacă primul e supraîncărcat, se folosește următorul.
 # Pentru Claude: claude-haiku-5-5 (ieftin), claude-sonnet-5-5, claude-opus-5-5 (cel mai bun).
-MODEL = "gemini-3.8-flash"
+MODEL = "gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.6-flash"
 # Cât „se gândește” modelul înainte să răspundă: low = rapid și ieftin
 EFFORT = "low"
 # Paginile care au voie să folosească asistentul
