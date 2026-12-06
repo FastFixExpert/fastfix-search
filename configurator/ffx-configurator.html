@@ -357,7 +357,8 @@ function shMkt(p,c){if(!p||p.custom)return 0;var b=base(c||p.c),v=0;
  else if(b=='sto')v=ipl(/HDD/.test(p.mk)?BU.hdd:BU.ssd,p.cap);
  else if(b=='psu')v=ipl(BU.psu,p.watt);
  return Math.round(v/10)*10}
-function shOf(v,c,p){var m=shMkt(p,c);if(m)return p&&!p.x?Math.min(m,Math.round(v*.9/10)*10):m;return Math.round(v*(SHK[base(c||'')]||.75)/10)*10}
+var SHX=1.015;function shOf(v,c,p){return Math.round(shB(v,c,p)*SHX)}
+function shB(v,c,p){var m=shMkt(p,c);if(m)return p&&!p.x?Math.min(m,Math.round(v*.9/10)*10):m;return Math.round(v*(SHK[base(c||'')]||.75)/10)*10}
 function estd(){return CATS.filter(function(c){return sel[c]&&sel[c].x&&!sel[c].custom}).map(function(c){return sel[c].mn})}
 function shTot(){var s=ASM;CATS.forEach(function(c){var p=sel[c];if(p&&!p.custom)s+=shOf(p.p,c,p)});return s}
 function unknown(){return CATS.filter(function(c){return sel[c]&&sel[c].custom}).map(function(c){return sel[c].mn})}
