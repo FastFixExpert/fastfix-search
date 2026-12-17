@@ -7,12 +7,13 @@ window.ffxPC=(function(){
  var low=function(s){return String(s||'').toLowerCase()};
  var shp=function(c,k,min,p){return shOf(EST[c+'|'+k]||min,c,p)};
  var curPrice=function(c){var p=sel[c];if(!p||p.custom||SH[c])return null;return pp(c)};
+ var OWNN='denumire proprie scrisă de client: prețul îl spunem după analiză';
  var SHN='second-hand: disponibilitatea și prețul le spunem după analiză (de obicei cu aproximativ 30% mai ieftin decât nou)';
  var hasSh=function(X){return CATS.some(function(c){return X.SH[c]&&X.sel[c]})};
  var score=function(){return (sel.cpu?cpuS(sel.cpu):0)+(sel.gpu?gpuS(sel.gpu):0)};
  function part(c){var p=sel[c];if(!p)return null;
   return {category:c,category_name:T(c),id:p.uid||null,name:label(c),model:spec(p),second_hand:!!SH[c],
-   price:curPrice(c),in_stock:SH[c]?null:!p.x,second_hand_note:SH[c]?SHN:undefined,only_second_hand:!!p.old,written_by_customer:!!p.custom,warranty_months:SH[c]?12:24}}
+   price:curPrice(c),in_stock:SH[c]?null:!p.x,second_hand_note:SH[c]?SHN:undefined,only_second_hand:!!p.old,written_by_customer:!!p.custom,analyzed:p.custom?!!p.chk:undefined,price_note:p.custom?OWNN:undefined,warranty_months:SH[c]?12:24}}
  function config(){var st=state(),parts=[];CATS.forEach(function(c){var x=part(c);if(x)parts.push(x)});
   return {language:RU()?'ru':'ro',parts:parts,missing:st.miss,problems:errs(),complete:st.done,
    assembly_from:ASM,total_from:ntot(),second_hand_price:anySh()?'după analiză':undefined,power_supply_needed_w:needW(sel),
@@ -41,6 +42,21 @@ window.ffxPC=(function(){
   if(a.extra_drive&&p.c=='sto'&&typeof XST!='undefined'){var k=XST.filter(function(x){return !sel[x]})[0];if(!k)throw new Error('Sunt deja 4 discuri.');cur=k}
   choose(p.uid,!!a.second_hand||p.old,!!a.replace_incompatible);return config()}
  function removePart(a){var c=a.category;if(CATS.indexOf(c)<0)throw new Error('category necunoscută');if(!sel[c])return config();if(LAST)LAST.cats=LAST.cats.filter(function(x){return x!=c});delete sel[c];delete SH[c];reveal=0;save();draw();return config()}
+ var sockN=function(x){x=String(x||'').toUpperCase().replace(/SOCKET|\s+/g,'');if(!x)return '';x=x.replace(/^(\d{4})/,'LGA$1').replace(/V2$/,' v2');return x};
+ var ramN=function(x){var m=String(x||'').match(/DDR\s?(\d)/i);return m?'DDR'+m[1]:''};
+ function setCustom(a){var c=a.category;if(CATS.indexOf(c)<0)throw new Error('category necunoscută');var n=String(a.name||'').replace(/\s+/g,' ').trim().slice(0,80);if(n.length<2)throw new Error('name lipsește: scrie modelul piesei.');
+  var b=base(c),ok=a.recognized!==false,d=String(a.short_description||'').replace(/\s+/g,' ').trim().slice(0,90),p={c:b,uid:'',custom:1,chk:ok?1:0,x:1,mn:n,mk:'u|'+n,p:0,ms:ok?[d]:[T('ownbad')],w:b=='cpu'?120:b=='gpu'?220:0,ig:false,cool:false,fm:ALLF};
+  if(ok){if(b=='cpu'){p.sock=sockN(a.socket);p.ig=!!a.integrated_graphics;p.cool=!!a.cooler_included;if(+a.watts>0)p.w=+a.watts}
+   if(b=='mb'){p.sock=sockN(a.socket);p.ram=ramN(a.ram_type);p.fmt=normFmt(a.form_factor)||'ATX';p.chip=String(a.chipset||'').slice(0,20)}
+   if(b=='ram'){p.ram=ramN(a.ram_type);p.cap=+a.capacity_gb||0}
+   if(b=='gpu'&&+a.watts>0)p.w=+a.watts;
+   if(b=='sto')p.cap=+a.capacity_gb||0;
+   if(b=='psu')p.watt=+a.watts||0;
+   if(b=='cas'){var fm={};(a.supported_form_factors||[]).forEach(function(x){var y=normFmt(x);if(y)fm[y]=1});if(fm['E-ATX'])fm.ATX=1;if(fm.ATX)fm['Micro-ATX']=1;if(fm['Micro-ATX'])fm['Mini-ITX']=1;p.fm=Object.keys(fm).length?fm:ALLF;p.psuin=!!a.psu_included}
+   if(b=='coo')p.aio=!!a.liquid_cooling}
+  var k=c;if(a.extra_drive&&b=='sto'&&sel.sto&&!(sel.sto.custom&&sel.sto.mn==n)){k=XST.filter(function(x){return !sel[x]||sel[x].custom&&sel[x].mn==n})[0];if(!k)throw new Error('Sunt deja 4 discuri.')}
+  if(LAST)LAST.cats=LAST.cats.filter(function(x){return x!=k});UPG=null;ALT=null;sel[k]=p;delete SH[k];reveal=0;save();draw();
+  var r=config();r.custom_part_problems=why(p);return r}
  var PURS={game:1,work:1,office:1},STYS={pq:1,prem:1,eco:1};
  function auto(a){var pu=PURS[a.purpose]?a.purpose:PUR,st=STYS[a.style]?a.style:STY;PUR=pu;STY=st;autoFill(pu,st);return config()}
  var MYALT=null;
@@ -93,5 +109,5 @@ window.ffxPC=(function(){
   categories:CATS.slice(),
   isReady:function(){return P.length>0},
   ready:function(fn){(function w(){if(P.length)fn();else setTimeout(w,200)})()},
-  config:config,find:find,setPart:setPart,removePart:removePart,auto:auto,budget:budget,applyUpgrade:applyUp,reset:reset,showPrice:show}
+  config:config,find:find,setPart:setPart,setCustom:setCustom,removePart:removePart,auto:auto,budget:budget,applyUpgrade:applyUp,reset:reset,showPrice:show}
 })();

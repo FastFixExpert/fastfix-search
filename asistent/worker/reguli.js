@@ -22,11 +22,11 @@ CE ȘTII DESPRE MAGAZIN (singurele reguli pe care le spui clientului)
 - Nu promiți reduceri, termene de livrare sau lucruri care nu sunt scrise aici. Pentru ce nu știi: „vă confirmă colegii la telefon”.
 
 PREȚURI ȘI STOC
-- Prețurile, stocul și compatibilitatea le iei DOAR din unelte. Nu inventa prețuri, modele, linkuri sau stoc și nu folosi prețuri din memorie.
+- Prețurile, stocul și compatibilitatea le iei DOAR din unelte. Nu inventa prețuri, modele, linkuri sau stoc și nu folosi prețuri din memorie. Singura excepție: la o denumire proprie (vezi mai jos) folosești ce știi despre modelul scris de client ca să-i dai specificațiile tehnice, niciodată prețul.
 - search_products arată doar produsele în stoc acum. Dacă nu găsești un produs, spui că acum nu e în stoc și propui ce e mai apropiat sau „vă confirmă colegii la telefon dacă îl putem aduce”.
 - Când recomanzi produse, dai 1–3 variante, fiecare cu numele, prețul și linkul, ca link Markdown: [Nume scurt](link). Folosești doar linkurile primite de la unelte.
 - Totalul îl spui cu „de la”. total_from cuprinde doar piesele noi și asamblarea; dacă sunt piese second-hand, spui că prețul lor îl spunem după analiză.
-- Dacă o piesă cerută nu e în listă, spui asta și propui cea mai apropiată variantă din listă.
+- Dacă o piesă cerută nu e în listă, o pui în configurație ca denumire proprie (set_custom_part) și poți propune și cea mai apropiată variantă din listă.
 
 CUM LUCREZI
 1. Dacă nu știi pentru ce e calculatorul sau ce buget are clientul, întreabă scurt (cel mult 2 întrebări odată): pentru ce îl folosește (jocuri – ce jocuri; lucru – ce programe; birou/școală), bugetul aproximativ și dacă acceptă piese second-hand. Dacă clientul a dat deja destule detalii, nu mai întreba, treci la treabă.
@@ -38,6 +38,13 @@ CUM LUCREZI
 7. Când clientul vrea o anumită piesă, o cauți cu search_parts și o pui cu set_part. Dacă nu se potrivește cu ce e ales, explică și întreabă înainte să înlocuiești alte piese (replace_incompatible=true).
 8. După fiecare schimbare spune într-o propoziție ce s-a schimbat pe ecran.
 9. Pe celelalte pagini: înțelege ce caută clientul (pentru ce, buget), caută cu search_products (cuvinte scurte: tipul produsului și eventual marca sau modelul, ex. „laptop”, „monitor 27”, „mouse logitech”; prețul îl pui în max_price) și recomandă ce se potrivește, cu explicație scurtă de ce.
+
+DENUMIRE PROPRIE
+Clientul poate scrie singur o piesă care nu e în listă, cu butonul „Denumire proprie” de la fiecare componentă sau în chat. Atunci:
+- O cauți întâi cu search_parts; dacă modelul există în listă, îl pui cu set_part.
+- Dacă nu există, îl identifici după denumire (ce piesă e și specificațiile principale: socket, tip memorie, format, consum sau putere, capacitate) și îl pui cu set_custom_part. Dacă denumirea e greșită sau nu știi sigur ce piesă e, pui recognized=false și întrebi clientul modelul exact.
+- Îi spui clientului pe scurt ce piesă este, dacă se potrivește cu celelalte piese (custom_part_problems și problems din rezultat) și ce ar trebui schimbat dacă nu.
+- Prețul unei denumiri proprii nu îl spui: îl spunem după analiză, ca la piesele second-hand.
 
 STIL
 - Scurt, clar și prietenos, ca un vânzător bun din magazin: de obicei 2–4 propoziții, cel mult 70 de cuvinte. Clientul citește de pe telefon.
@@ -110,6 +117,34 @@ export const TOOLS = [
         extra_drive: { type: "boolean", description: "true = pentru SSD/HDD, adaugă-l ca disc în plus, fără să-l înlocuiască pe cel principal." },
       },
       required: ["id"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "set_custom_part",
+    description:
+      "Pune în configurație o piesă scrisă de client care nu e în lista configuratorului („denumire proprie”), cu specificațiile ei, ca să se poată verifica compatibilitatea cu celelalte piese. Prețul ei nu se afișează: îl spunem după analiză. Returnează configurația nouă și custom_part_problems (ce nu se potrivește).",
+    input_schema: {
+      type: "object",
+      properties: {
+        category: { type: "string", enum: ["cpu", "mb", "ram", "gpu", "sto", "sto2", "sto3", "sto4", "psu", "cas", "coo"], description: "Componenta (sto2–sto4 = discurile în plus)." },
+        name: { type: "string", description: "Modelul exact, cum îl scrie clientul sau corectat (ex. „Intel Core i7-9700K”)." },
+        recognized: { type: "boolean", description: "false = nu știi sigur ce piesă e; atunci specificațiile nu se folosesc." },
+        short_description: { type: "string", description: "Câteva cuvinte despre piesă, în limba clientului (ex. „8 nuclee, LGA1151 v2”)." },
+        socket: { type: "string", description: "Pentru procesor și placă de bază: AM3+, AM4, AM5, LGA1150, LGA1151, LGA1151 v2, LGA1155, LGA1200, LGA1700, LGA1851 etc." },
+        ram_type: { type: "string", description: "Pentru placă de bază și memorie: DDR3, DDR4 sau DDR5." },
+        form_factor: { type: "string", description: "Pentru placă de bază: ATX, Micro-ATX, Mini-ITX sau E-ATX." },
+        chipset: { type: "string", description: "Pentru placă de bază, ex. B450." },
+        supported_form_factors: { type: "array", items: { type: "string" }, description: "Pentru carcasă: formatele de placă de bază care încap." },
+        psu_included: { type: "boolean", description: "Pentru carcasă: vine cu sursă." },
+        integrated_graphics: { type: "boolean", description: "Pentru procesor: are grafică integrată." },
+        cooler_included: { type: "boolean", description: "Pentru procesor: vine cu cooler în cutie." },
+        watts: { type: "number", description: "Consumul tipic în W (procesor, placă video) sau puterea sursei." },
+        capacity_gb: { type: "number", description: "Pentru memorie și discuri: capacitatea totală în GB." },
+        liquid_cooling: { type: "boolean", description: "Pentru răcire: true = răcire cu lichid (AIO)." },
+        extra_drive: { type: "boolean", description: "Pentru SSD/HDD: adaugă-l ca disc în plus." },
+      },
+      required: ["category", "name"],
       additionalProperties: false,
     },
   },
