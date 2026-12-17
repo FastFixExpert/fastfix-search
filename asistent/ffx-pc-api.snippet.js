@@ -6,15 +6,17 @@
 window.ffxPC=(function(){
  var low=function(s){return String(s||'').toLowerCase()};
  var shp=function(c,k,min,p){return shOf(EST[c+'|'+k]||min,c,p)};
- var curPrice=function(c){var p=sel[c];if(!p||p.custom)return null;return pp(c)};
+ var curPrice=function(c){var p=sel[c];if(!p||p.custom||SH[c])return null;return pp(c)};
+ var SHN='second-hand: disponibilitatea și prețul le spunem după analiză (de obicei cu aproximativ 30% mai ieftin decât nou)';
+ var hasSh=function(X){return CATS.some(function(c){return X.SH[c]&&X.sel[c]})};
  var score=function(){return (sel.cpu?cpuS(sel.cpu):0)+(sel.gpu?gpuS(sel.gpu):0)};
  function part(c){var p=sel[c];if(!p)return null;
   return {category:c,category_name:T(c),id:p.uid||null,name:label(c),model:spec(p),second_hand:!!SH[c],
-   price:curPrice(c),in_stock:!p.x,only_second_hand:!!p.old,written_by_customer:!!p.custom,warranty_months:SH[c]?12:24}}
+   price:curPrice(c),in_stock:SH[c]?null:!p.x,second_hand_note:SH[c]?SHN:undefined,only_second_hand:!!p.old,written_by_customer:!!p.custom,warranty_months:SH[c]?12:24}}
  function config(){var st=state(),parts=[];CATS.forEach(function(c){var x=part(c);if(x)parts.push(x)});
   return {language:RU()?'ru':'ro',parts:parts,missing:st.miss,problems:errs(),complete:st.done,
-   assembly_from:ASM,total_from:total(),power_supply_needed_w:needW(sel),
-   note:'Prețurile second-hand sunt „de la”; piesele marcate in_stock=false sunt la comandă, cu preț orientativ.'}}
+   assembly_from:ASM,total_from:ntot(),second_hand_price:anySh()?'după analiză':undefined,power_supply_needed_w:needW(sel),
+   note:'total_from = piesele noi + asamblarea. Piesele second-hand nu au preț afișat: prețul îl spunem după analiza pieselor disponibile; de obicei, un calculator second-hand iese cu aproximativ 30% mai ieftin decât unul nou. Piesele noi cu in_stock=false sunt la comandă, cu preț orientativ.'}}
  function snap(){var s={},h={};CATS.forEach(function(c){if(sel[c])s[c]=sel[c];if(SH[c])h[c]=SH[c]});return {sel:s,SH:h,LAST:LAST?{pur:LAST.pur,sty:LAST.sty,cats:LAST.cats.slice()}:null}}
  function restore(z){sel={};SH={};for(var c in z.sel)sel[c]=z.sel[c];for(var d in z.SH)SH[d]=z.SH[d];LAST=z.LAST?{pur:z.LAST.pur,sty:z.LAST.sty,cats:z.LAST.cats.slice()}:null}
  /* rulează fn fără să redeseneze pagina la fiecare pas */
@@ -29,7 +31,7 @@ window.ffxPC=(function(){
     pn=old?null:(nw[0]?nw[0].p:(EST[c+'|'+o.k]||first.p)),ps=nw.length?shOf(nw[0].p,c,nw[0]):shp(c,o.k,o.min,first);/* în stoc: din prețul real, nu din tabelul orientativ EST */
    if(max&&Math.min(pn||1e12,ps)>max)return;
    out.push({id:first.uid,model:[o.n].concat((o.s||[]).filter(Boolean)).join(' · '),product:nw[0]?clean(nw[0].t):null,
-    new_price:pn,new_in_stock:!!nw.length,new_variants_in_stock:nw.length,second_hand_price_from:ps,only_second_hand:old,
+    new_price:pn,new_in_stock:!!nw.length,new_variants_in_stock:nw.length,second_hand_price:'după analiză',only_second_hand:old,
     incompatible_reason:bad||undefined,_s:(pn||ps)})});
   out.sort(function(x,y){return x._s-y._s});var n=out.length;out=out.slice(0,Math.min(+a.limit||25,40));out.forEach(function(x){delete x._s});
   return {category:c,found:n,shown:out.length,items:out,hint:n>out.length?'Sunt mai multe; restrânge cu query sau max_price.':undefined}}
@@ -52,8 +54,8 @@ window.ffxPC=(function(){
    if(over)r.note='Nu încape nicio configurație completă în acest buget; am pus cea mai ieftină variantă completă.';
    else if(a.new_only&&anySh())r.note='Doar cu piese noi nu încape o configurație completă în acest buget; am pus nou + second-hand.';
    var sc0=score(),scOf=function(X){return (X.sel.cpu?cpuS(X.sel.cpu):0)+(pu0=='office'?0:(X.sel.gpu?gpuS(X.sel.gpu):0))},perf=function(X){var d=scOf(X)-sc0;return d>=.7?'clar mai puternic':d>=.2?'puțin mai puternic':d>-.2?'cam la fel de puternic':'puțin mai slab'};
-   if(UPG)r.upgrade_option={extra_lei:Math.max(0,B+UPG.d-total()),total_from:B+UPG.d,all_new:!!UPG.nw,performance:perf(UPG),changes:chg(UPG.ch),how:'Dacă clientul vrea, apelează apply_upgrade cu which=upgrade.'};
-   if(ALT)r.second_hand_option={total_from:ALT.tot,performance:perf(ALT),changes:chg(ALT.ch),note:'Pe aceeași sumă, cu unele piese second-hand (12 luni garanție), mult mai puternic. apply_upgrade cu which=second_hand.'};
+   if(UPG)r.upgrade_option={extra_lei:anySh()||hasSh(UPG)?undefined:Math.max(0,B+UPG.d-total()),total_from:anySh()||hasSh(UPG)?undefined:B+UPG.d,all_new:!!UPG.nw,performance:perf(UPG),changes:chg(UPG.ch),how:'Dacă clientul vrea, apelează apply_upgrade cu which=upgrade.'};
+   if(ALT)r.second_hand_option={performance:perf(ALT),changes:chg(ALT.ch),note:'Pe aceeași sumă, cu unele piese second-hand (12 luni garanție), mult mai puternic. apply_upgrade cu which=second_hand.'};
    return r}
   var pu=PURS[a.purpose]?a.purpose:PUR,sts=STYS[a.style]?[a.style]:['eco','pq','prem'],start=snap(),fit=[],best=null,up=null,cheap=null;
   var keep={};CATS.forEach(function(c){if(start.sel[c]&&!(start.LAST&&start.LAST.cats.indexOf(c)>-1))keep[c]=1});
@@ -79,7 +81,7 @@ window.ffxPC=(function(){
   if(!best){restore(cheap||start);draw();save();res.fits=false;res.cheapest_possible_from=cheap?cheap.t:null;res.configuration=config();res.note='Nu am găsit o configurație completă în acest buget; am pus cea mai ieftină găsită.';return res}
   restore(best);PUR=pu;STY=best.sty;draw();save();res.fits=true;res.style_used=best.sty;res.configuration=config();
   if(up&&up.s>best.s+.2){MYALT=up;var diff=[];CATS.forEach(function(c){var x=best.sel[c],y=up.sel[c];if(y&&(!x||x.mk!=y.mk))diff.push({category:T(c),now:x?spec(x):'—',upgrade:spec(y)+(up.SH[c]?' (second-hand)':'')})});
-   res.upgrade_option={extra_lei:up.t-best.t,total_from:up.t,changes:diff,how:'Dacă clientul vrea, apelează apply_upgrade.'}}else MYALT=null;
+   res.upgrade_option={extra_lei:hasSh(best)||hasSh(up)?undefined:up.t-best.t,total_from:hasSh(best)||hasSh(up)?undefined:up.t,changes:diff,how:'Dacă clientul vrea, apelează apply_upgrade.'}}else MYALT=null;
   return res}
  function applyUp(a){var w=(a&&a.which)=='second_hand'?'sh':'up';
   if(typeof bySum=='function'){var X=w=='sh'?ALT:UPG;if(X){sel=X.sel;SH=X.SH;if(LAST)LAST.cats=X.f;UPG=null;ALT=null;reveal=0;save();draw();return config()}}
